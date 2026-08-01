@@ -24,7 +24,7 @@ export default async function HomeScreen({ locale }: { locale: Locale }) {
 
   return (
     <HorizontalTrack names={names} locale={locale} dict={dict} soundInitiallyEnabled={settings.soundEnabled}>
-      <Hero dict={dict} settings={settings} />
+      <Hero dict={dict} />
       <Perfil index={idx(dict.names.perfil)} photoUrl={settings.photoUrl} dict={dict} />
       {settings.showTrayecto && (
         <Trayecto

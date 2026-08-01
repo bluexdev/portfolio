@@ -29,7 +29,6 @@ export interface Dict {
     ctaProjects: string;
     ctaArcade: string;
     ctaContact: string;
-    cv: string;
   };
   perfil: {
     label: string;
@@ -61,6 +60,7 @@ export interface Dict {
     features: string;
     gallery: string;
     code: string;
+    demo: string;
     heroPlaceholder: string;
     imgPlaceholder: string;
     impactLabel: string;
@@ -115,7 +115,6 @@ const es: Dict = {
     ctaProjects: "[ PROYECTOS ]",
     ctaArcade: "[ ARCADE ]",
     ctaContact: "[ CONTACTO ]",
-    cv: "[ ⇩ CV.PDF ]",
   },
   perfil: {
     label: "// PERFIL",
@@ -197,6 +196,7 @@ const es: Dict = {
     features: "// CARACTERÍSTICAS",
     gallery: "// GALERÍA",
     code: "⌥ VER CÓDIGO ↗",
+    demo: "▶ VER SITIO ↗",
     heroPlaceholder: "IMAGEN PRINCIPAL · SANITY CDN",
     imgPlaceholder: "IMAGEN",
     impactLabel: "// IMPACTO",
@@ -286,7 +286,6 @@ const en: Dict = {
     ctaProjects: "[ PROJECTS ]",
     ctaArcade: "[ ARCADE ]",
     ctaContact: "[ CONTACT ]",
-    cv: "[ ⇩ RESUME.PDF ]",
   },
   perfil: {
     label: "// PROFILE",
@@ -368,6 +367,7 @@ const en: Dict = {
     features: "// FEATURES",
     gallery: "// GALLERY",
     code: "⌥ VIEW CODE ↗",
+    demo: "▶ VIEW LIVE ↗",
     heroPlaceholder: "HERO IMAGE · SANITY CDN",
     imgPlaceholder: "IMAGE",
     impactLabel: "// IMPACT",

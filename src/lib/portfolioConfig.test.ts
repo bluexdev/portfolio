@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import type { HomeData } from "./types";
 import {
   getVisibleSections,
-  isCvDownloadEnabled,
   localizeHomeData,
   normalizeSiteSettings,
+  projectExternalLinks,
   whatsappUrl,
 } from "./portfolioConfig";
 
@@ -28,6 +28,7 @@ const baseHome: HomeData = {
       metrics: [{ k: "ROL", v: "Full-stack" }],
       impactMetrics: [{ k: "LCP", v: "1.2s" }],
       repoUrl: "https://github.com/bluexdev",
+      demoUrl: "https://blujoy.vercel.app/",
       previewVariant: "shop",
       hue: 222,
       seed: 7,
@@ -48,8 +49,6 @@ const baseHome: HomeData = {
     locationEn: "Lima, Peru",
     showBlog: false,
     showTrayecto: true,
-    showCv: true,
-    cvUrl: "/carlos-alvarez-ponce-cv.pdf",
     showProjectMetrics: false,
     soundEnabled: false,
   },
@@ -70,18 +69,12 @@ describe("portfolioConfig", () => {
     expect(settings.showBlog).toBe(false);
     expect(settings.showProjectMetrics).toBe(false);
     expect(settings.soundEnabled).toBe(false);
-    expect(isCvDownloadEnabled(settings)).toBe(false);
   });
 
-  it("builds direct WhatsApp and CV actions only when enabled", () => {
+  it("builds a direct WhatsApp action", () => {
     expect(whatsappUrl(baseHome.settings)).toBe(
       "https://wa.me/51938847564?text=Hola%20Carlos%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo%20sobre%20una%20oportunidad%20o%20proyecto."
     );
-    expect(isCvDownloadEnabled(baseHome.settings)).toBe(true);
-    expect(
-      isCvDownloadEnabled({ ...baseHome.settings, showCv: false, cvUrl: "/cv.pdf" })
-    ).toBe(false);
-    expect(isCvDownloadEnabled({ ...baseHome.settings, showCv: true, cvUrl: "" })).toBe(false);
   });
 
   it("keeps optional sections and project impact metrics hidden by default", () => {
@@ -106,5 +99,22 @@ describe("portfolioConfig", () => {
     expect(localized.projects[0].summary).toBe("English summary");
     expect(localized.projects[0].bullets).toEqual(["One"]);
     expect(localized.projects[0].visibleMetrics).toEqual([]);
+  });
+
+  it("offers the live project before its source code when both links exist", () => {
+    expect(projectExternalLinks(baseHome.projects[0])).toEqual([
+      { kind: "demo", href: "https://blujoy.vercel.app/" },
+      { kind: "repo", href: "https://github.com/bluexdev" },
+    ]);
+  });
+
+  it("omits project actions that do not have a usable URL", () => {
+    expect(
+      projectExternalLinks({
+        ...baseHome.projects[0],
+        demoUrl: " ",
+        repoUrl: "#",
+      })
+    ).toEqual([]);
   });
 });

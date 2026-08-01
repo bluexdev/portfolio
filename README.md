@@ -1,6 +1,6 @@
 # CARLXSDEV — Portfolio
 
-Portfolio de Carlos Alvarez Ponce (bluexdev): scroll horizontal, estética pixel-art / arcade en azul eléctrico, minijuego Snake, quest log, logros, blog y contacto. Incluye modo ES/EN, CTAs de conversión, WhatsApp directo, CV descargable configurable, SEO estructurado y flags de contenido desde Sanity.
+Portfolio de Carlos Alvarez Ponce (bluexdev): scroll horizontal, estética pixel-art / arcade en azul eléctrico, minijuego Snake, quest log, logros, blog y contacto. Incluye modo ES/EN, CTAs de conversión, WhatsApp directo, SEO estructurado y flags de contenido desde Sanity.
 
 **Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · Sanity.io · Vercel
 
@@ -43,7 +43,7 @@ src/
 
 - **Scroll horizontal** con lerp 0.1: wheel vertical→horizontal, touch con lock de eje, flechas ←/→, nudge inicial y hint de primera visita "DESLIZA PARA EXPLORAR". Deep-links `#seccion`.
 - **HUD**: contador `0N / 08`, nombre con scramble, dots activos, barra de progreso electric→cyan.
-- **Conversión**: CTA principal sólido a Proyectos, WhatsApp `wa.me`, CV PDF descargable y botones controlables desde Sanity.
+- **Conversión**: CTA principal sólido a Proyectos, enlaces a demos y WhatsApp `wa.me`.
 - **ES/EN**: toggle en TopBar y menú móvil; `/` español, `/en` inglés.
 - **Snake**: SPACE/Enter inicia, ESC sale, flechas/WASD/D-pad; +10 pts por token, acelera cada 50; BEST en localStorage; shake + flash en game over.
 - **Sonido 8-bit opcional**: toggle en TopBar (`soundEnabled=false` por defecto).
@@ -122,8 +122,6 @@ En el documento único `siteSettings`:
 
 - `showBlog`: muestra/oculta el blog. Por defecto está en `false` para no enseñar contenido demo.
 - `showTrayecto`: muestra/oculta la sección de experiencia/logros.
-- `showCv`: muestra/oculta `[ ⇩ CV.PDF ]`. Si está activo, `cvUrl` debe apuntar a un PDF.
-- `cvUrl`: puede ser `/carlos-alvarez-ponce-cv.pdf` (archivo en `public/`) o una URL externa.
 - `showProjectMetrics`: muestra/oculta las métricas de impacto de cada proyecto. Por defecto `false`.
 - `soundEnabled`: activa sonido por defecto. Por defecto `false`; el usuario también lo puede activar/apagar desde el TopBar.
 - Campos `availabilityTextEn` y `locationEn`: versiones en inglés para `/en`.

@@ -1,7 +1,7 @@
 import AnalyticsLink from "@/components/analytics/AnalyticsLink";
 import RevealStagger from "@/components/fx/RevealStagger";
 import type { Dict } from "@/lib/i18n";
-import { isCvDownloadEnabled, whatsappUrl } from "@/lib/portfolioConfig";
+import { whatsappUrl } from "@/lib/portfolioConfig";
 import type { SiteSettings } from "@/lib/types";
 
 const LINK_HOVER = "text-cyan no-underline hover:underline";
@@ -20,7 +20,6 @@ export default function Contacto({
   const githubUser = settings.github.replace(/\/$/, "").split("/").pop() ?? settings.github;
   const waUrl = whatsappUrl(settings);
   const waDisplay = waUrl.replace("https://", "");
-  const cvEnabled = isCvDownloadEnabled(settings);
 
   return (
     <section className="cx-section py-[clamp(82px,11vh,104px)]">
@@ -145,17 +144,6 @@ export default function Contacto({
           >
             {dict.contacto.whatsapp}
           </AnalyticsLink>
-          {cvEnabled && (
-            <AnalyticsLink
-              href={settings.cvUrl}
-              download
-              event="CV Download"
-              eventProps={{ place: "contact", file: "pdf" }}
-              className="border border-electric bg-transparent px-[22px] py-3.5 font-mono text-xs tracking-[.14em] text-sky no-underline transition-all duration-200 hover:border-cyan hover:text-cyan hover:shadow-[0_0_22px_rgba(0,255,255,.35)]"
-            >
-              {dict.hero.cv}
-            </AnalyticsLink>
-          )}
           <AnalyticsLink
             href={settings.github}
             target="_blank"

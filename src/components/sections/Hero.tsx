@@ -1,9 +1,6 @@
-import AnalyticsLink from "@/components/analytics/AnalyticsLink";
 import GoButton from "@/components/fx/GoButton";
 import Scramble from "@/components/fx/Scramble";
 import type { Dict } from "@/lib/i18n";
-import { isCvDownloadEnabled } from "@/lib/portfolioConfig";
-import type { SiteSettings } from "@/lib/types";
 
 const FLOATERS = [
   { className: "left-[9%] top-[18%] size-[18px] bg-electric shadow-[0_0_18px_#0047FF]", anim: "cxd-float 5s ease-in-out infinite" },
@@ -15,9 +12,7 @@ const FLOATERS = [
 const CTA_BASE =
   "cursor-pointer px-6 py-[15px] font-mono text-xs tracking-[.16em] transition-all duration-200";
 
-export default function Hero({ dict, settings }: { dict: Dict; settings: SiteSettings }) {
-  const cvEnabled = isCvDownloadEnabled(settings);
-
+export default function Hero({ dict }: { dict: Dict }) {
   return (
     <section className="cx-section px-[clamp(20px,6vw,80px)]">
       {/* píxeles flotantes decorativos */}
@@ -49,17 +44,6 @@ export default function Hero({ dict, settings }: { dict: Dict; settings: SiteSet
           >
             {dict.hero.ctaProjects}
           </GoButton>
-          {cvEnabled && (
-            <AnalyticsLink
-              href={settings.cvUrl}
-              download
-              event="CV Download"
-              eventProps={{ place: "hero", file: "pdf" }}
-              className={`${CTA_BASE} border border-electric bg-blue/10 text-sky no-underline hover:border-cyan hover:text-cyan hover:shadow-glow`}
-            >
-              {dict.hero.cv}
-            </AnalyticsLink>
-          )}
           <GoButton
             section={dict.names.arcade}
             eventLabel="arcade"

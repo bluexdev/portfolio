@@ -78,8 +78,6 @@ async function main() {
     locationEn: FALLBACK_SETTINGS.locationEn,
     showBlog: FALLBACK_SETTINGS.showBlog,
     showTrayecto: FALLBACK_SETTINGS.showTrayecto,
-    showCv: FALLBACK_SETTINGS.showCv,
-    cvUrl: FALLBACK_SETTINGS.cvUrl,
     showProjectMetrics: FALLBACK_SETTINGS.showProjectMetrics,
     soundEnabled: FALLBACK_SETTINGS.soundEnabled,
   });

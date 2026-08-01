@@ -199,6 +199,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     stack: ["Next.js", "TypeScript", "Supabase", "Culqi", "Cloudflare R2"],
     hasDetail: true,
     repoUrl: "https://github.com/bluexdev",
+    demoUrl: "https://blujoy.vercel.app/",
     longDesc:
       "BluJoy es una tienda de regalos digitales que diseñé de extremo a extremo: modelo de datos relacional en Supabase, flujo de pago con Culqi en modo live y generación automática de assets tras la compra. Todo corre en Vercel Production con un pipeline de build y deploy probado.",
     metrics: [
@@ -237,6 +238,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     stack: ["NestJS", "React", "Prisma", "Docker", "Railway"],
     hasDetail: true,
     repoUrl: "https://github.com/bluexdev",
+    demoUrl: "https://reparaflow.tech/",
     longDesc:
       "ReparaFlow es un SaaS personal en desarrollo activo donde diseñé la arquitectura completa: API NestJS con Prisma sobre PostgreSQL, frontend React + Vite + Tailwind 4, contenerización con Docker y un pipeline CI/CD con despliegue en Railway.",
     metrics: [
@@ -263,7 +265,7 @@ export const FALLBACK_PROJECTS: Project[] = [
       "Portfolio personal pixel-art desplegado en carlxs.dev, diseñado como embudo de conversión para recruiters.",
     bullets: [
       "Next.js App Router con diseño horizontal, ES/EN y Sanity Studio",
-      "CV descargable, WhatsApp directo, analytics y metadata SEO",
+      "WhatsApp directo, analytics y metadata SEO",
       "Deploy productivo en Vercel con dominio carlxs.dev",
     ],
     stack: ["Next.js", "TypeScript", "Sanity", "Vercel", "Analytics"],
@@ -277,7 +279,7 @@ export const FALLBACK_PROJECTS: Project[] = [
       "/projects/portfolio/contact.png",
     ],
     longDesc:
-      "CARLXSDEV Portfolio es mi sitio personal llevado a producción como una experiencia pixel-art funcional: navegación horizontal, contenido bilingüe, integración con Sanity, descarga de CV, contacto por WhatsApp y eventos de conversión para medir interés real de recruiters.",
+      "CARLXSDEV Portfolio es mi sitio personal llevado a producción como una experiencia pixel-art funcional: navegación horizontal, contenido bilingüe, integración con Sanity, contacto por WhatsApp y eventos de conversión para medir interés real de recruiters.",
     metrics: [
       { k: "ROL", v: "Full-stack" },
       { k: "DEPLOY", v: "Vercel" },
@@ -286,12 +288,12 @@ export const FALLBACK_PROJECTS: Project[] = [
     impactMetrics: [
       { k: "SEO", v: "JSON-LD" },
       { k: "IDIOMAS", v: "ES/EN" },
-      { k: "CONV.", v: "CV + WA" },
+      { k: "CONV.", v: "Contacto + WA" },
     ],
     features: [
       "Sistema visual pixel-art responsive con navegación por secciones",
       "Sanity Studio personalizado para administrar contenido e imágenes",
-      "Eventos de analytics para CV, WhatsApp, proyectos y secciones vistas",
+      "Eventos de analytics para WhatsApp, proyectos y secciones vistas",
       "Metadata, sitemap, JSON-LD, OG image y favicon propio",
     ],
   },
@@ -468,8 +470,6 @@ export const FALLBACK_SETTINGS: SiteSettings = {
   locationEn: "Lima, Peru",
   showBlog: false,
   showTrayecto: true,
-  showCv: true,
-  cvUrl: "/carlos-alvarez-ponce-cv.pdf",
   showProjectMetrics: false,
   soundEnabled: false,
   photoUrl: "/profile-image.png",

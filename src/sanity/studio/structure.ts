@@ -63,14 +63,6 @@ export const structure: StructureResolver = (S) =>
                       "_type == 'post' && (!defined(title) || !defined(excerpt) || !defined(body[0]) || !defined(publishedAt))"
                     )
                 ),
-              S.listItem()
-                .title("CV pendiente")
-                .id("pendingCv")
-                .child(
-                  S.documentList()
-                    .title("CV pendiente")
-                    .filter("_type == 'siteSettings' && showCv == true && !defined(cvFile) && !defined(cvUrl)")
-                ),
             ])
         ),
       S.divider(),

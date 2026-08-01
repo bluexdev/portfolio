@@ -6,6 +6,7 @@ import PixelPreview from "@/components/fx/PixelPreview";
 import { useTrack } from "@/components/layout/HorizontalTrack";
 import type { Dict } from "@/lib/i18n";
 import { portfolioTrack } from "@/lib/analytics";
+import { projectExternalLinks } from "@/lib/portfolioConfig";
 import type { Project } from "@/lib/types";
 
 const CHIP = "border border-blue/30 px-[7px] py-1 font-mono text-[10px] text-sky";
@@ -280,17 +281,29 @@ export default function ProjectsRail({
                         </span>
                       ))}
                     </div>
-                    <a
-                      href={p.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={() =>
-                        portfolioTrack("External Link", { target: "repo", place: p.id })
-                      }
-                      className="inline-block border border-electric px-[18px] py-[11px] font-mono text-[11px] tracking-[.12em] text-cyan no-underline transition-all hover:border-cyan hover:shadow-[0_0_18px_rgba(0,255,255,.3)]"
-                    >
-                      {dict.proyectos.code}
-                    </a>
+                    <div className="flex flex-wrap gap-2.5">
+                      {projectExternalLinks(p).map((link) => (
+                        <a
+                          key={link.kind}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            portfolioTrack("External Link", {
+                              target: link.kind,
+                              place: p.id,
+                            })
+                          }
+                          className={
+                            link.kind === "demo"
+                              ? "inline-block border border-cyan bg-cyan px-[18px] py-[11px] font-mono text-[11px] font-bold tracking-[.12em] text-ink no-underline transition-all hover:bg-white hover:shadow-[0_0_18px_rgba(0,255,255,.35)]"
+                              : "inline-block border border-electric px-[18px] py-[11px] font-mono text-[11px] tracking-[.12em] text-cyan no-underline transition-all hover:border-cyan hover:shadow-[0_0_18px_rgba(0,255,255,.3)]"
+                          }
+                        >
+                          {link.kind === "demo" ? dict.proyectos.demo : dict.proyectos.code}
+                        </a>
+                      ))}
+                    </div>
                   </div>
 
                   <div className="min-w-0 flex-[1_1_240px]">

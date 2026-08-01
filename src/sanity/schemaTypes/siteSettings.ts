@@ -27,13 +27,6 @@ const siteSettings = defineType({
       initialValue: true,
     }),
     defineField({
-      name: "showCv",
-      title: "Mostrar boton Descargar CV",
-      type: "boolean",
-      group: "control",
-      initialValue: true,
-    }),
-    defineField({
       name: "showProjectMetrics",
       title: "Mostrar metricas de impacto de proyectos",
       type: "boolean",
@@ -103,22 +96,6 @@ const siteSettings = defineType({
       options: { hotspot: true },
     }),
     defineField({
-      name: "cvFile",
-      title: "CV PDF subido",
-      type: "file",
-      group: "assets",
-      description: "Opcion recomendada: sube aqui un PDF y no dependes de una URL manual.",
-      hidden: ({ parent }) => parent?.showCv === false,
-    }),
-    defineField({
-      name: "cvUrl",
-      title: "URL manual del CV PDF",
-      type: "string",
-      group: "assets",
-      description: "Fallback opcional si prefieres usar /archivo.pdf o una URL externa.",
-      hidden: ({ parent }) => parent?.showCv === false,
-    }),
-    defineField({
       name: "availabilityTextEn",
       title: "Texto de disponibilidad (EN)",
       type: "string",
@@ -135,13 +112,11 @@ const siteSettings = defineType({
     select: {
       title: "availabilityText",
       showBlog: "showBlog",
-      showCv: "showCv",
       showProjectMetrics: "showProjectMetrics",
       media: "photo",
     },
-    prepare({ title, showBlog, showCv, showProjectMetrics, media }) {
+    prepare({ title, showBlog, showProjectMetrics, media }) {
       const toggles = [
-        showCv ? "CV ON" : "CV OFF",
         showBlog ? "Blog ON" : "Blog OFF",
         showProjectMetrics ? "Metricas ON" : "Metricas OFF",
       ].join(" · ");

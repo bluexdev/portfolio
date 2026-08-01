@@ -61,9 +61,6 @@ interface RawSettings {
   photoUrl?: string | null;
   showBlog?: boolean;
   showTrayecto?: boolean;
-  showCv?: boolean;
-  cvUrl?: string;
-  cvFileUrl?: string;
   showProjectMetrics?: boolean;
   soundEnabled?: boolean;
 }
@@ -153,8 +150,6 @@ function mapSettings(s: RawSettings | null | undefined): SiteSettings {
     locationEn: s.locationEn ?? FALLBACK_SETTINGS.locationEn,
     showBlog: s.showBlog ?? false,
     showTrayecto: s.showTrayecto ?? true,
-    showCv: s.showCv ?? FALLBACK_SETTINGS.showCv,
-    cvUrl: s.cvUrl ?? s.cvFileUrl ?? FALLBACK_SETTINGS.cvUrl,
     showProjectMetrics: s.showProjectMetrics ?? false,
     soundEnabled: s.soundEnabled ?? false,
     photoUrl: FALLBACK_SETTINGS.photoUrl ?? s.photoUrl ?? null,

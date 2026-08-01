@@ -45,15 +45,15 @@ const PROJECT_EN: Record<
       "Personal pixel-art portfolio deployed on carlxs.dev and designed as a recruiter conversion funnel.",
     bullets: [
       "Next.js App Router with horizontal navigation, ES/EN content and Sanity Studio",
-      "Downloadable resume, direct WhatsApp, analytics and SEO metadata",
+      "Direct WhatsApp, analytics and SEO metadata",
       "Production deploy on Vercel with the carlxs.dev domain",
     ],
     longDesc:
-      "CARLXSDEV Portfolio is my personal site shipped as a functional pixel-art experience: horizontal navigation, bilingual content, Sanity integration, resume download, WhatsApp contact and conversion events to measure real recruiter interest.",
+      "CARLXSDEV Portfolio is my personal site shipped as a functional pixel-art experience: horizontal navigation, bilingual content, Sanity integration, WhatsApp contact and conversion events to measure real recruiter interest.",
     features: [
       "Responsive pixel-art visual system with section-based navigation",
       "Custom Sanity Studio for managing content and images",
-      "Analytics events for resume downloads, WhatsApp, projects and viewed sections",
+      "Analytics events for WhatsApp, projects and viewed sections",
       "Metadata, sitemap, JSON-LD, OG image and custom favicon",
     ],
   },
@@ -154,8 +154,6 @@ export function normalizeSiteSettings(settings: PartialSettings | null | undefin
     locationEn: source.locationEn ?? FALLBACK_SETTINGS.locationEn,
     showBlog: source.showBlog ?? false,
     showTrayecto: source.showTrayecto ?? true,
-    showCv: source.showCv ?? false,
-    cvUrl: source.cvUrl ?? "",
     showProjectMetrics: source.showProjectMetrics ?? false,
     soundEnabled: source.soundEnabled ?? false,
     photoUrl: source.photoUrl ?? null,
@@ -170,8 +168,22 @@ export function whatsappUrl(settings: Pick<SiteSettings, "phone">): string {
   return `https://wa.me/${digits}?text=${text}`;
 }
 
-export function isCvDownloadEnabled(settings: Pick<SiteSettings, "showCv" | "cvUrl">): boolean {
-  return Boolean(settings.showCv && settings.cvUrl?.trim());
+export type ProjectExternalLink = {
+  kind: "demo" | "repo";
+  href: string;
+};
+
+export function projectExternalLinks(
+  project: Pick<Project, "demoUrl" | "repoUrl">
+): ProjectExternalLink[] {
+  const links: ProjectExternalLink[] = [];
+  const demoUrl = project.demoUrl?.trim();
+  const repoUrl = project.repoUrl?.trim();
+
+  if (demoUrl && demoUrl !== "#") links.push({ kind: "demo", href: demoUrl });
+  if (repoUrl && repoUrl !== "#") links.push({ kind: "repo", href: repoUrl });
+
+  return links;
 }
 
 export function getVisibleSections(settings: SiteSettings, locale: Locale): string[] {
