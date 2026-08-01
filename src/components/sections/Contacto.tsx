@@ -154,16 +154,18 @@ export default function Contacto({
           >
             ⌥ GITHUB
           </AnalyticsLink>
-          <AnalyticsLink
-            href={settings.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            event="External Link"
-            eventProps={{ target: "linkedin", place: "contact" }}
-            className="border border-electric bg-transparent px-[22px] py-3.5 font-mono text-xs tracking-[.14em] text-sky no-underline transition-all duration-200 hover:border-cyan hover:text-cyan hover:shadow-[0_0_22px_rgba(0,255,255,.35)]"
-          >
-            in LINKEDIN
-          </AnalyticsLink>
+          {settings.showLinkedinCta && (
+            <AnalyticsLink
+              href={settings.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              event="External Link"
+              eventProps={{ target: "linkedin", place: "contact" }}
+              className="border border-electric bg-transparent px-[22px] py-3.5 font-mono text-xs tracking-[.14em] text-sky no-underline transition-all duration-200 hover:border-cyan hover:text-cyan hover:shadow-[0_0_22px_rgba(0,255,255,.35)]"
+            >
+              in LINKEDIN
+            </AnalyticsLink>
+          )}
         </div>
 
         <div className="font-mono text-[10px] tracking-[.16em] text-white/30">

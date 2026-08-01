@@ -470,6 +470,7 @@ export const FALLBACK_SETTINGS: SiteSettings = {
   locationEn: "Lima, Peru",
   showBlog: false,
   showTrayecto: true,
+  showLinkedinCta: false,
   showProjectMetrics: false,
   soundEnabled: false,
   photoUrl: "/profile-image.png",

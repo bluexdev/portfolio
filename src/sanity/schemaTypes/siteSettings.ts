@@ -27,6 +27,14 @@ const siteSettings = defineType({
       initialValue: true,
     }),
     defineField({
+      name: "showLinkedinCta",
+      title: "Mostrar boton de LinkedIn",
+      type: "boolean",
+      group: "control",
+      initialValue: false,
+      description: "El enlace del bloque de contacto permanece visible; este control solo afecta al boton CTA.",
+    }),
+    defineField({
       name: "showProjectMetrics",
       title: "Mostrar metricas de impacto de proyectos",
       type: "boolean",
@@ -112,12 +120,14 @@ const siteSettings = defineType({
     select: {
       title: "availabilityText",
       showBlog: "showBlog",
+      showLinkedinCta: "showLinkedinCta",
       showProjectMetrics: "showProjectMetrics",
       media: "photo",
     },
-    prepare({ title, showBlog, showProjectMetrics, media }) {
+    prepare({ title, showBlog, showLinkedinCta, showProjectMetrics, media }) {
       const toggles = [
         showBlog ? "Blog ON" : "Blog OFF",
+        showLinkedinCta ? "LinkedIn ON" : "LinkedIn OFF",
         showProjectMetrics ? "Metricas ON" : "Metricas OFF",
       ].join(" · ");
 

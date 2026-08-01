@@ -49,6 +49,7 @@ const baseHome: HomeData = {
     locationEn: "Lima, Peru",
     showBlog: false,
     showTrayecto: true,
+    showLinkedinCta: false,
     showProjectMetrics: false,
     soundEnabled: false,
   },
@@ -67,8 +68,13 @@ describe("portfolioConfig", () => {
     expect(settings.phone).toBe("+51938847564");
     expect(settings.phoneDisplay).toBe("+51 938 847 564");
     expect(settings.showBlog).toBe(false);
+    expect(settings.showLinkedinCta).toBe(false);
     expect(settings.showProjectMetrics).toBe(false);
     expect(settings.soundEnabled).toBe(false);
+  });
+
+  it("preserves an explicit LinkedIn CTA opt-in", () => {
+    expect(normalizeSiteSettings({ showLinkedinCta: true }).showLinkedinCta).toBe(true);
   });
 
   it("builds a direct WhatsApp action", () => {

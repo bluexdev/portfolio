@@ -154,6 +154,7 @@ export function normalizeSiteSettings(settings: PartialSettings | null | undefin
     locationEn: source.locationEn ?? FALLBACK_SETTINGS.locationEn,
     showBlog: source.showBlog ?? false,
     showTrayecto: source.showTrayecto ?? true,
+    showLinkedinCta: source.showLinkedinCta ?? false,
     showProjectMetrics: source.showProjectMetrics ?? false,
     soundEnabled: source.soundEnabled ?? false,
     photoUrl: source.photoUrl ?? null,

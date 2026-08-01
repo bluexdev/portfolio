@@ -121,6 +121,7 @@ export interface SiteSettings {
   locationEn?: string;
   showBlog: boolean;
   showTrayecto: boolean;
+  showLinkedinCta: boolean;
   showProjectMetrics: boolean;
   soundEnabled: boolean;
   photoUrl?: string | null;
