@@ -60,32 +60,32 @@ describe("track navigation gestures", () => {
       expected: false,
     },
     {
-      name: "routes downward wheel to the track at the bottom limit",
+      name: "leaves downward wheel native at a vertical container's bottom limit",
       input: {
         locked: false,
         deltaX: 0,
         deltaY: 120,
         scrollContainers: [{ scrollTop: 600, scrollHeight: 1000, clientHeight: 400 }],
       },
-      expected: true,
+      expected: false,
     },
     {
-      name: "routes upward wheel to the track at the top limit",
+      name: "leaves upward wheel native at a vertical container's top limit",
       input: {
         locked: false,
         deltaX: 0,
         deltaY: -120,
         scrollContainers: [{ scrollTop: 0, scrollHeight: 1000, clientHeight: 400 }],
       },
-      expected: true,
+      expected: false,
     },
     {
-      name: "routes a predominantly horizontal wheel to the track",
+      name: "routes a predominantly horizontal wheel on non-scrollable background to the track",
       input: {
         locked: false,
         deltaX: 120,
         deltaY: 20,
-        scrollContainers: [{ scrollTop: 100, scrollHeight: 1000, clientHeight: 400 }],
+        scrollContainers: [],
       },
       expected: true,
     },

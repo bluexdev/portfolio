@@ -57,12 +57,7 @@ export function shouldRouteWheelToTrack({
 }): boolean {
   if (locked || (deltaX === 0 && deltaY === 0)) return false;
   if (Math.abs(deltaY) <= Math.abs(deltaX)) return true;
-
-  const canScrollNatively = scrollContainers.some(({ scrollTop, scrollHeight, clientHeight }) =>
-    deltaY > 0 ? scrollTop + clientHeight < scrollHeight - 1 : scrollTop > 1
-  );
-
-  return !canScrollNatively;
+  return scrollContainers.length === 0;
 }
 
 export function getTouchNavigationAction({
