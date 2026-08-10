@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { FALLBACK_PROJECTS } from "./content";
 import {
   PROJECT_MEDIA,
   filterProjects,
@@ -57,6 +58,15 @@ const projects: Project[] = [
 ];
 
 describe("projectCatalog", () => {
+  it("ships eight categorized fallback projects with verified media", () => {
+    expect(FALLBACK_PROJECTS).toHaveLength(8);
+    expect(FALLBACK_PROJECTS[0].id).toBe("blue-ios");
+    expect(FALLBACK_PROJECTS[0].repoUrl).toBe("https://github.com/bluexdev/Blue-iOS");
+    expect(FALLBACK_PROJECTS[0].demoUrl).toBeUndefined();
+    expect(FALLBACK_PROJECTS.every((project) => Boolean(project.heroUrl))).toBe(true);
+    expect(FALLBACK_PROJECTS.every((project) => project.categories.length > 0)).toBe(true);
+  });
+
   for (const [projectId, media] of Object.entries(PROJECT_MEDIA)) {
     it(`${projectId} has checked-in project media`, () => {
       expect(media.hero.startsWith("/projects/")).toBe(true);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { FALLBACK_PROJECTS } from "./content";
 import type { HomeData } from "./types";
 import {
   getVisibleSections,
@@ -107,6 +108,33 @@ describe("portfolioConfig", () => {
     expect(localized.projects[0].summary).toBe("English summary");
     expect(localized.projects[0].bullets).toEqual(["One"]);
     expect(localized.projects[0].visibleMetrics).toEqual([]);
+  });
+
+  it("localizes Blue iOS with complete English project content", () => {
+    const localized = localizeHomeData({ ...baseHome, projects: FALLBACK_PROJECTS }, "en");
+    const blueIos = localized.projects[0];
+
+    expect(blueIos).toMatchObject({
+      id: "blue-ios",
+      name: "Blue iOS",
+      summary:
+        "Native iOS client for talking with Blue by voice and chat, with real-time communication, secure identity, and privacy protection.",
+      bullets: [
+        "Native voice capture and playback with AVAudioEngine",
+        "Real-time WebSocket sessions with AI providers",
+        "Identity and enrollment with P256 signatures",
+        "Face ID privacy lock with automated tests",
+      ],
+      longDesc:
+        "Blue iOS is a native client for the Blue ecosystem in active development. It supports voice and chat conversations with AI services in real time through a WebSocket architecture. The app includes audio capture and playback with AVAudioEngine, an identity and enrollment layer based on P256 signatures, and privacy protection through Face ID. Its quality is verified with unit, integration, and UI tests.",
+      features: [
+        "Native audio capture and playback with AVAudioEngine",
+        "Real-time WebSocket communication with AI providers",
+        "Identity, enrollment, and P256 signatures",
+        "Face ID and LocalAuthentication privacy protection",
+        "Unit, integration, and UI tests",
+      ],
+    });
   });
 
   it("offers the live project before its source code when both links exist", () => {

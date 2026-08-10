@@ -8,6 +8,7 @@ import type {
   SkillCategory,
   Stat,
 } from "./types";
+import { PROJECT_MEDIA } from "./projectCatalog";
 
 /**
  * Contenido de respaldo (idéntico a la referencia de diseño).
@@ -181,7 +182,43 @@ export const FALLBACK_ACHIEVEMENTS: Achievement[] = [
 
 export const FALLBACK_PROJECTS: Project[] = [
   {
+    id: "blue-ios",
+    categories: ["featured", "mobile", "ai-automation", "systems"],
+    featuredOrder: 0,
+    name: "Blue iOS",
+    tag: "NATIVE / IA",
+    status: "EN DESARROLLO",
+    hue: 208,
+    seed: 26,
+    previewVariant: "chat",
+    summary:
+      "Cliente iOS nativo para conversar con Blue por voz y chat, con comunicación en tiempo real, identidad segura y protección de privacidad.",
+    bullets: [
+      "Voz nativa con captura y reproducción mediante AVAudioEngine",
+      "Sesiones realtime por WebSocket con proveedores de IA",
+      "Identidad y enrolamiento con firma P256",
+      "Bloqueo de privacidad con Face ID y pruebas automatizadas",
+    ],
+    stack: ["Swift", "SwiftUI", "Concurrency", "Observation", "Face ID", "Realtime"],
+    hasDetail: true,
+    repoUrl: "https://github.com/bluexdev/Blue-iOS",
+    heroUrl: PROJECT_MEDIA["blue-ios"].hero,
+    galleryUrls: [...PROJECT_MEDIA["blue-ios"].gallery],
+    longDesc:
+      "Blue iOS es un cliente nativo para el ecosistema Blue en desarrollo activo. Permite conversar por voz y chat con servicios de IA en tiempo real mediante una arquitectura WebSocket. La app incorpora captura y reproducción de audio con AVAudioEngine, una capa de identidad y enrolamiento basada en firmas P256, y protección de privacidad mediante Face ID. Su calidad se verifica con pruebas unitarias, de integración y de interfaz.",
+    metrics: [],
+    features: [
+      "Captura y reproducción de audio nativo con AVAudioEngine",
+      "Comunicación WebSocket en tiempo real con proveedores de IA",
+      "Identidad, enrolamiento y firmas P256",
+      "Protección de privacidad con Face ID y LocalAuthentication",
+      "Pruebas unitarias, de integración y de interfaz",
+    ],
+  },
+  {
     id: "blujoy",
+    categories: ["featured", "web-commerce"],
+    featuredOrder: 1,
     name: "BluJoy",
     tag: "E-COMMERCE",
     status: "EN EVOLUCIÓN",
@@ -200,6 +237,8 @@ export const FALLBACK_PROJECTS: Project[] = [
     hasDetail: true,
     repoUrl: "https://github.com/bluexdev",
     demoUrl: "https://blujoy.vercel.app/",
+    heroUrl: PROJECT_MEDIA.blujoy.hero,
+    galleryUrls: [...PROJECT_MEDIA.blujoy.gallery],
     longDesc:
       "BluJoy es una tienda de regalos digitales que diseñé de extremo a extremo: modelo de datos relacional en Supabase, flujo de pago con Culqi en modo live y generación automática de assets tras la compra. Todo corre en Vercel Production con un pipeline de build y deploy probado.",
     metrics: [
@@ -221,6 +260,8 @@ export const FALLBACK_PROJECTS: Project[] = [
   },
   {
     id: "reparaflow",
+    categories: ["featured", "web-commerce", "systems"],
+    featuredOrder: 2,
     name: "ReparaFlow",
     tag: "SaaS",
     status: "EN EVOLUCIÓN",
@@ -239,6 +280,8 @@ export const FALLBACK_PROJECTS: Project[] = [
     hasDetail: true,
     repoUrl: "https://github.com/bluexdev",
     demoUrl: "https://reparaflow.tech/",
+    heroUrl: PROJECT_MEDIA.reparaflow.hero,
+    galleryUrls: [...PROJECT_MEDIA.reparaflow.gallery],
     longDesc:
       "ReparaFlow es un SaaS personal en desarrollo activo donde diseñé la arquitectura completa: API NestJS con Prisma sobre PostgreSQL, frontend React + Vite + Tailwind 4, contenerización con Docker y un pipeline CI/CD con despliegue en Railway.",
     metrics: [
@@ -255,6 +298,8 @@ export const FALLBACK_PROJECTS: Project[] = [
   },
   {
     id: "portfolio",
+    categories: ["featured", "web-commerce"],
+    featuredOrder: 3,
     name: "CARLXSDEV Portfolio",
     tag: "PORTFOLIO",
     status: "COMPLETADO",
@@ -272,12 +317,8 @@ export const FALLBACK_PROJECTS: Project[] = [
     hasDetail: true,
     repoUrl: "https://github.com/bluexdev/portfolio",
     demoUrl: "https://carlxs.dev",
-    heroUrl: "/projects/portfolio/home.png",
-    galleryUrls: [
-      "/projects/portfolio/home.png",
-      "/projects/portfolio/projects.png",
-      "/projects/portfolio/contact.png",
-    ],
+    heroUrl: PROJECT_MEDIA.portfolio.hero,
+    galleryUrls: [...PROJECT_MEDIA.portfolio.gallery],
     longDesc:
       "CARLXSDEV Portfolio es mi sitio personal llevado a producción como una experiencia pixel-art funcional: navegación horizontal, contenido bilingüe, integración con Sanity, contacto por WhatsApp y eventos de conversión para medir interés real de recruiters.",
     metrics: [
@@ -299,6 +340,7 @@ export const FALLBACK_PROJECTS: Project[] = [
   },
   {
     id: "asistente",
+    categories: ["ai-automation", "systems"],
     name: "Asistente IA",
     tag: "IA / API",
     status: "COMPLETADO",
@@ -315,6 +357,8 @@ export const FALLBACK_PROJECTS: Project[] = [
     stack: ["Python", "FastAPI", "OpenAI", "PostgreSQL", "Redis"],
     hasDetail: true,
     repoUrl: "https://github.com/bluexdev",
+    heroUrl: PROJECT_MEDIA.asistente.hero,
+    galleryUrls: [...PROJECT_MEDIA.asistente.gallery],
     longDesc:
       "Asistente inteligente empresarial: una API REST en Python con FastAPI conectada al sistema de inventario, que responde consultas en lenguaje natural sobre stock, precios y disponibilidad en tiempo real usando OpenAI, con memoria de sesión en Redis.",
     metrics: [
@@ -331,6 +375,7 @@ export const FALLBACK_PROJECTS: Project[] = [
   },
   {
     id: "cotizaciones",
+    categories: ["web-commerce", "systems"],
     name: "Cotizaciones",
     tag: "DASHBOARD",
     status: "COMPLETADO",
@@ -347,12 +392,15 @@ export const FALLBACK_PROJECTS: Project[] = [
     stack: ["Node.js", "PostgreSQL", "WhatsApp API"],
     hasDetail: false,
     repoUrl: "https://github.com/bluexdev",
+    heroUrl: PROJECT_MEDIA.cotizaciones.hero,
+    galleryUrls: [...PROJECT_MEDIA.cotizaciones.gallery],
     longDesc: "",
     metrics: [],
     features: [],
   },
   {
     id: "multijugador",
+    categories: ["systems"],
     name: "MultiJugador",
     tag: "REALTIME",
     status: "COMPLETADO",
@@ -369,6 +417,8 @@ export const FALLBACK_PROJECTS: Project[] = [
     stack: ["React", "Node.js", "WebSockets", "JWT"],
     hasDetail: true,
     repoUrl: "https://github.com/bluexdev",
+    heroUrl: PROJECT_MEDIA.multijugador.hero,
+    galleryUrls: [...PROJECT_MEDIA.multijugador.gallery],
     longDesc:
       "Un juego multijugador tipo Ahorcado con salas privadas, chat en vivo y sincronización de estado entre usuarios mediante WebSockets. La autenticación JWT identifica a cada jugador y protege el acceso a las salas.",
     metrics: [
@@ -385,6 +435,7 @@ export const FALLBACK_PROJECTS: Project[] = [
   },
   {
     id: "automatizacion",
+    categories: ["ai-automation", "systems"],
     name: "Automatización",
     tag: "WORKFLOWS",
     status: "COMPLETADO",
@@ -401,6 +452,8 @@ export const FALLBACK_PROJECTS: Project[] = [
     stack: ["N8N", "Make", "Google Apps Script", "AppSheet", "Webhooks"],
     hasDetail: false,
     repoUrl: "https://github.com/bluexdev",
+    heroUrl: PROJECT_MEDIA.automatizacion.hero,
+    galleryUrls: [...PROJECT_MEDIA.automatizacion.gallery],
     longDesc: "",
     metrics: [],
     features: [],

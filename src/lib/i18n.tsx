@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { ProjectCategory } from "./types";
 
 export type Locale = "es" | "en";
 
@@ -64,6 +65,14 @@ export interface Dict {
     heroPlaceholder: string;
     imgPlaceholder: string;
     impactLabel: string;
+    categories: Record<ProjectCategory, string>;
+    previous: string;
+    next: string;
+    position: (current: number, total: number) => string;
+    openDetail: string;
+    closeDetail: string;
+    dialogLabel: (project: string) => string;
+    empty: string;
   };
   arcade: {
     label: string;
@@ -185,7 +194,7 @@ const es: Dict = {
     ),
     intro: (
       <>
-        Siete sistemas entre producción, evolución activa y proyectos culminados. Pulsa{" "}
+        Ocho sistemas entre producción, evolución activa y proyectos culminados. Pulsa{" "}
         <span className="text-cyan">VER MÁS</span> para desplegar el detalle.
       </>
     ),
@@ -200,6 +209,20 @@ const es: Dict = {
     heroPlaceholder: "IMAGEN PRINCIPAL · SANITY CDN",
     imgPlaceholder: "IMAGEN",
     impactLabel: "// IMPACTO",
+    categories: {
+      featured: "DESTACADOS",
+      mobile: "MOBILE",
+      "web-commerce": "WEB & COMMERCE",
+      "ai-automation": "IA & AUTO",
+      systems: "SYSTEMS",
+    },
+    previous: "ANTERIOR",
+    next: "SIGUIENTE",
+    position: (current, total) => `${current} DE ${total}`,
+    openDetail: "ABRIR DETALLE",
+    closeDetail: "CERRAR DETALLE",
+    dialogLabel: (project) => `Detalle del proyecto ${project}`,
+    empty: "NO HAY PROYECTOS EN ESTA CATEGORÍA.",
   },
   arcade: {
     label: "// ARCADE.EXE",
@@ -356,7 +379,7 @@ const en: Dict = {
     ),
     intro: (
       <>
-        Seven systems across production, active evolution and completed projects. Press{" "}
+        Eight systems across production, active evolution and completed projects. Press{" "}
         <span className="text-cyan">SEE MORE</span> to expand the details.
       </>
     ),
@@ -371,6 +394,20 @@ const en: Dict = {
     heroPlaceholder: "HERO IMAGE · SANITY CDN",
     imgPlaceholder: "IMAGE",
     impactLabel: "// IMPACT",
+    categories: {
+      featured: "FEATURED",
+      mobile: "MOBILE",
+      "web-commerce": "WEB & COMMERCE",
+      "ai-automation": "AI & AUTOMATION",
+      systems: "SYSTEMS",
+    },
+    previous: "PREVIOUS",
+    next: "NEXT",
+    position: (current, total) => `${current} OF ${total}`,
+    openDetail: "OPEN DETAILS",
+    closeDetail: "CLOSE DETAILS",
+    dialogLabel: (project) => `${project} project details`,
+    empty: "NO PROJECTS IN THIS CATEGORY.",
   },
   arcade: {
     label: "// ARCADE.EXE",

@@ -8,6 +8,25 @@ const PROJECT_EN: Record<
   string,
   Partial<Pick<Project, "summary" | "bullets" | "longDesc" | "features">>
 > = {
+  "blue-ios": {
+    summary:
+      "Native iOS client for talking with Blue by voice and chat, with real-time communication, secure identity, and privacy protection.",
+    bullets: [
+      "Native voice capture and playback with AVAudioEngine",
+      "Real-time WebSocket sessions with AI providers",
+      "Identity and enrollment with P256 signatures",
+      "Face ID privacy lock with automated tests",
+    ],
+    longDesc:
+      "Blue iOS is a native client for the Blue ecosystem in active development. It supports voice and chat conversations with AI services in real time through a WebSocket architecture. The app includes audio capture and playback with AVAudioEngine, an identity and enrollment layer based on P256 signatures, and privacy protection through Face ID. Its quality is verified with unit, integration, and UI tests.",
+    features: [
+      "Native audio capture and playback with AVAudioEngine",
+      "Real-time WebSocket communication with AI providers",
+      "Identity, enrollment, and P256 signatures",
+      "Face ID and LocalAuthentication privacy protection",
+      "Unit, integration, and UI tests",
+    ],
+  },
   blujoy: {
     summary: "Digital-gift e-commerce platform designed and deployed to production on Vercel.",
     bullets: [
