@@ -6,6 +6,7 @@ import {
   buildPostSeo,
   buildProfileGraph,
   buildSitemap,
+  hasEnglishPostTranslation,
 } from "./seo";
 
 const post: Post & { bodyEn: string[] } = {
@@ -30,6 +31,25 @@ const untranslatedPost: Post = {
   body: ["Este contenido solo existe en español."],
 };
 delete (untranslatedPost as Post & { bodyEn?: string[] }).bodyEn;
+
+const blankStringBodyPost: Post = {
+  ...post,
+  slug: "blank-string-body",
+  bodyEn: [" \n\t "],
+};
+
+const blankPortableTextBodyPost: Post = {
+  ...post,
+  slug: "blank-portable-text-body",
+  bodyEn: [
+    {
+      _type: "block",
+      children: [{ _type: "span", text: " \n\t ", marks: [] }],
+      markDefs: [],
+      style: "normal",
+    },
+  ],
+};
 
 describe("home SEO", () => {
   it("publishes distinct localized metadata with reciprocal absolute URLs", () => {
@@ -139,6 +159,43 @@ describe("post SEO", () => {
     expect(() => buildPostSeo(untranslatedPost.slug, "en", untranslatedPost)).toThrow(
       "English translation incomplete"
     );
+  });
+
+  it.each([
+    ["blank string", blankStringBodyPost],
+    ["blank Portable Text span", blankPortableTextBodyPost],
+  ])("rejects a %s as an English body", (_, fixture) => {
+    expect(hasEnglishPostTranslation(fixture)).toBe(false);
+
+    const spanishMetadata = buildPostSeo(fixture.slug, "es", fixture);
+    expect(spanishMetadata.alternates?.languages).not.toHaveProperty("en");
+    expect(spanishMetadata.openGraph).not.toHaveProperty("alternateLocale");
+    expect(() => buildPostSeo(fixture.slug, "en", fixture)).toThrow(
+      "English translation incomplete"
+    );
+
+    const sitemap = buildSitemap(
+      [fixture.slug],
+      hasEnglishPostTranslation(fixture) ? [fixture.slug] : []
+    );
+    expect(sitemap).toHaveLength(3);
+    expect(sitemap.some((entry) => entry.url.includes("/en/blog/"))).toBe(false);
+  });
+
+  it("accepts meaningful text nested in a Portable Text span", () => {
+    const translatedPortableTextPost: Post = {
+      ...post,
+      bodyEn: [
+        {
+          _type: "block",
+          children: [{ _type: "span", text: "Meaningful English body.", marks: [] }],
+          markDefs: [],
+          style: "normal",
+        },
+      ],
+    };
+
+    expect(hasEnglishPostTranslation(translatedPortableTextPost)).toBe(true);
   });
 });
 

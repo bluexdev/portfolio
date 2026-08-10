@@ -80,8 +80,20 @@ export function hasEnglishPostTranslation(
   post: Post
 ): post is Post & Required<Pick<Post, "titleEn" | "excerptEn" | "bodyEn">> {
   return Boolean(
-    post.titleEn?.trim() && post.excerptEn?.trim() && post.bodyEn && post.bodyEn.length > 0
+    post.titleEn?.trim() &&
+      post.excerptEn?.trim() &&
+      post.bodyEn &&
+      hasMeaningfulText(post.bodyEn)
   );
+}
+
+function hasMeaningfulText(value: unknown): boolean {
+  if (typeof value === "string") return value.trim().length > 0;
+  if (Array.isArray(value)) return value.some(hasMeaningfulText);
+  if (!value || typeof value !== "object") return false;
+
+  const portableTextNode = value as { text?: unknown; children?: unknown };
+  return hasMeaningfulText(portableTextNode.text) || hasMeaningfulText(portableTextNode.children);
 }
 
 export function buildHomeMetadata(locale: Locale): Metadata {
