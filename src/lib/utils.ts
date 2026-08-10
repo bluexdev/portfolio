@@ -31,6 +31,79 @@ export type VerticalScrollState = {
   clientHeight: number;
 };
 
+export type WheelIntentState = {
+  accumulated: number;
+  lastEventAt: number;
+  navigated: boolean;
+};
+
+const WHEEL_INTENT_THRESHOLD = 60;
+const WHEEL_GESTURE_COOLDOWN_MS = 180;
+const TOUCH_SWIPE_THRESHOLD = 48;
+
+export function getNearestSectionIndex(offset: number, offsets: number[]): number {
+  if (offsets.length === 0) return 0;
+
+  let nearest = 0;
+  let distance = Math.abs(offset - offsets[0]);
+  for (let index = 1; index < offsets.length; index++) {
+    const nextDistance = Math.abs(offset - offsets[index]);
+    if (nextDistance < distance) {
+      nearest = index;
+      distance = nextDistance;
+    }
+  }
+  return nearest;
+}
+
+export function getWheelIntent({
+  state,
+  delta,
+  now,
+}: {
+  state: WheelIntentState;
+  delta: number;
+  now: number;
+}): WheelIntentState & { direction: -1 | 0 | 1 } {
+  const isNewGesture = now - state.lastEventAt > WHEEL_GESTURE_COOLDOWN_MS;
+  const accumulated = (isNewGesture ? 0 : state.accumulated) + delta;
+  const navigated = isNewGesture ? false : state.navigated;
+
+  if (navigated || Math.abs(accumulated) < WHEEL_INTENT_THRESHOLD) {
+    return { accumulated, lastEventAt: now, navigated, direction: 0 };
+  }
+
+  return {
+    accumulated: 0,
+    lastEventAt: now,
+    navigated: true,
+    direction: accumulated > 0 ? 1 : -1,
+  };
+}
+
+export function getTouchEndSectionIndex({
+  startIndex,
+  deltaX,
+  currentOffset,
+  offsets,
+}: {
+  startIndex: number;
+  deltaX: number;
+  currentOffset: number;
+  offsets: number[];
+}): number {
+  if (offsets.length === 0) return 0;
+
+  const boundedStart = Math.max(0, Math.min(offsets.length - 1, startIndex));
+  const candidate =
+    Math.abs(deltaX) >= TOUCH_SWIPE_THRESHOLD
+      ? boundedStart + (deltaX < 0 ? 1 : -1)
+      : getNearestSectionIndex(currentOffset, offsets);
+
+  const adjacent = Math.max(boundedStart - 1, Math.min(boundedStart + 1, candidate));
+  return Math.max(0, Math.min(offsets.length - 1, adjacent));
+}
+
 export function getResizedTrackState(state: {
   activeIndex: number;
   offsets: number[];

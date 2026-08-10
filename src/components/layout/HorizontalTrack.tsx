@@ -21,10 +21,14 @@ import Konami from "@/components/fx/Konami";
 import type { Dict } from "@/lib/i18n";
 import type { Locale } from "@/lib/portfolioConfig";
 import {
+  getNearestSectionIndex,
   getResizedTrackState,
+  getTouchEndSectionIndex,
   getTouchNavigationAction,
+  getWheelIntent,
   shouldRouteWheelToTrack,
   type VerticalScrollState,
+  type WheelIntentState,
 } from "@/lib/utils";
 
 declare global {
@@ -75,7 +79,18 @@ export default function HorizontalTrack({
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const scroll = useRef({ target: 0, current: 0, max: 0, offsets: [] as number[] });
-  const touch = useRef<{ x: number; y: number; base: number; axis: "x" | "y" | null } | null>(null);
+  const touch = useRef<{
+    x: number;
+    y: number;
+    base: number;
+    startIndex: number;
+    axis: "x" | "y" | null;
+  } | null>(null);
+  const wheelIntent = useRef<WheelIntentState>({
+    accumulated: 0,
+    lastEventAt: Number.NEGATIVE_INFINITY,
+    navigated: false,
+  });
   const navigationLocked = useRef(false);
   const activeRef = useRef(0);
   const reducedRef = useRef(false);
@@ -134,10 +149,16 @@ export default function HorizontalTrack({
     [goTo]
   );
 
-  const setNavigationLocked = useCallback((locked: boolean) => {
-    navigationLocked.current = locked;
-    if (locked) scroll.current.target = scroll.current.current;
-  }, []);
+  const setNavigationLocked = useCallback(
+    (locked: boolean) => {
+      navigationLocked.current = locked;
+      if (locked) {
+        const index = getNearestSectionIndex(scroll.current.current, scroll.current.offsets);
+        scroll.current.target = clamp(scroll.current.offsets[index] ?? 0);
+      }
+    },
+    [clamp]
+  );
 
   const toggleXblue = useCallback(() => setXblue((v) => !v), []);
   const toggleSound = useCallback(() => setSoundOn((v) => !v), []);
@@ -210,14 +231,31 @@ export default function HorizontalTrack({
         return;
       }
 
-      const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      scroll.current.target = clamp(scroll.current.target + d);
-      markExplored();
+      const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      const intent = getWheelIntent({
+        state: wheelIntent.current,
+        delta,
+        now: e.timeStamp,
+      });
+      wheelIntent.current = intent;
+      if (intent.direction !== 0) {
+        const currentIndex = getNearestSectionIndex(
+          scroll.current.target,
+          scroll.current.offsets
+        );
+        goTo(currentIndex + intent.direction);
+      }
       e.preventDefault();
     };
     const onTouchStart = (e: TouchEvent) => {
       const t = e.touches[0];
-      touch.current = { x: t.clientX, y: t.clientY, base: scroll.current.target, axis: null };
+      touch.current = {
+        x: t.clientX,
+        y: t.clientY,
+        base: scroll.current.target,
+        startIndex: getNearestSectionIndex(scroll.current.target, scroll.current.offsets),
+        axis: null,
+      };
     };
     const onTouchMove = (e: TouchEvent) => {
       const tc = touch.current;
@@ -241,6 +279,22 @@ export default function HorizontalTrack({
         markExplored();
         e.preventDefault();
       }
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      const tc = touch.current;
+      touch.current = null;
+      if (!tc || tc.axis !== "x" || navigationLocked.current) return;
+
+      const endX = e.changedTouches[0]?.clientX ?? tc.x;
+      goTo(
+        getTouchEndSectionIndex({
+          startIndex: tc.startIndex,
+          deltaX: endX - tc.x,
+          currentOffset: scroll.current.target,
+          offsets: scroll.current.offsets,
+        })
+      );
+      e.preventDefault();
     };
     const onKey = (e: KeyboardEvent) => {
       if (navigationLocked.current) return;
@@ -275,6 +329,8 @@ export default function HorizontalTrack({
     vp.addEventListener("wheel", onWheel, { passive: false });
     vp.addEventListener("touchstart", onTouchStart, { passive: true });
     vp.addEventListener("touchmove", onTouchMove, { passive: false });
+    vp.addEventListener("touchend", onTouchEnd, { passive: false });
+    vp.addEventListener("touchcancel", onTouchEnd, { passive: false });
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
 
@@ -345,6 +401,8 @@ export default function HorizontalTrack({
       vp.removeEventListener("wheel", onWheel);
       vp.removeEventListener("touchstart", onTouchStart);
       vp.removeEventListener("touchmove", onTouchMove);
+      vp.removeEventListener("touchend", onTouchEnd);
+      vp.removeEventListener("touchcancel", onTouchEnd);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
     };

@@ -12,7 +12,7 @@ export default function TopBar({ locale }: { locale: Locale }) {
   const nextHref = locale === "en" ? "/" : "/en";
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-[38] flex items-center justify-between px-[clamp(18px,4vw,40px)] py-4">
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-[38] isolate flex min-w-0 items-center justify-between border-b border-blue/30 bg-ink/95 px-[clamp(18px,4vw,40px)] py-4 shadow-[0_8px_24px_rgba(5,5,12,.72)] backdrop-blur-sm">
       <div className="pointer-events-auto flex items-center gap-3.5">
         <div className="flex gap-[7px]">
           <span className="size-[11px] rounded-full bg-[#ff5f56]" />
@@ -25,7 +25,7 @@ export default function TopBar({ locale }: { locale: Locale }) {
         </span>
       </div>
 
-      <div className="pointer-events-auto hidden gap-1 nav:flex">
+      <div className="pointer-events-auto hidden min-w-0 max-w-[calc(100vw-150px)] items-center gap-1 overflow-x-auto nav:flex">
         {names.map((label, idx) => (
           <button
             key={label}

@@ -27,10 +27,34 @@ type ResizeState = (input: {
   current: number;
 }) => { target: number; current: number; offset: number };
 
+type WheelIntentState = {
+  accumulated: number;
+  lastEventAt: number;
+  navigated: boolean;
+};
+
+type WheelIntentResult = WheelIntentState & { direction: -1 | 0 | 1 };
+
+type WheelIntent = (input: {
+  state: WheelIntentState;
+  delta: number;
+  now: number;
+}) => WheelIntentResult;
+
+type TouchEndSection = (input: {
+  startIndex: number;
+  deltaX: number;
+  currentOffset: number;
+  offsets: number[];
+}) => number;
+
 const navigationModule = utilsModule as unknown as {
   shouldRouteWheelToTrack?: WheelDecision;
   getTouchNavigationAction?: TouchDecision;
   getResizedTrackState?: ResizeState;
+  getNearestSectionIndex?: (offset: number, offsets: number[]) => number;
+  getWheelIntent?: WheelIntent;
+  getTouchEndSectionIndex?: TouchEndSection;
 };
 
 describe("track navigation gestures", () => {
@@ -135,5 +159,91 @@ describe("track navigation gestures", () => {
         current: 374,
       })
     ).toEqual({ target: 1280, current: 1280, offset: 1280 });
+  });
+
+  it("resolves a free pixel offset to the nearest measured section", () => {
+    expect(navigationModule.getNearestSectionIndex).toBeTypeOf("function");
+    expect(navigationModule.getNearestSectionIndex!(2100, [0, 1366, 2732, 4098])).toBe(2);
+    expect(navigationModule.getNearestSectionIndex!(-40, [0, 1366, 2732])).toBe(0);
+  });
+
+  it("accumulates wheel intent once per momentum burst and resets after cooldown", () => {
+    expect(navigationModule.getWheelIntent).toBeTypeOf("function");
+    const initial: WheelIntentState = {
+      accumulated: 0,
+      lastEventAt: Number.NEGATIVE_INFINITY,
+      navigated: false,
+    };
+
+    const belowThreshold = navigationModule.getWheelIntent!({
+      state: initial,
+      delta: 24,
+      now: 0,
+    });
+    expect(belowThreshold).toEqual({
+      accumulated: 24,
+      lastEventAt: 0,
+      navigated: false,
+      direction: 0,
+    });
+
+    const navigated = navigationModule.getWheelIntent!({
+      state: belowThreshold,
+      delta: 40,
+      now: 40,
+    });
+    expect(navigated.direction).toBe(1);
+
+    const momentum = navigationModule.getWheelIntent!({
+      state: navigated,
+      delta: 140,
+      now: 80,
+    });
+    expect(momentum.direction).toBe(0);
+
+    const nextGesture = navigationModule.getWheelIntent!({
+      state: momentum,
+      delta: -70,
+      now: 320,
+    });
+    expect(nextGesture.direction).toBe(-1);
+  });
+
+  it("snaps horizontal touch to at most one adjacent section when the gesture ends", () => {
+    expect(navigationModule.getTouchEndSectionIndex).toBeTypeOf("function");
+    const offsets = [0, 390, 780, 1170];
+
+    expect(
+      navigationModule.getTouchEndSectionIndex!({
+        startIndex: 1,
+        deltaX: -180,
+        currentOffset: 720,
+        offsets,
+      })
+    ).toBe(2);
+    expect(
+      navigationModule.getTouchEndSectionIndex!({
+        startIndex: 2,
+        deltaX: 180,
+        currentOffset: 420,
+        offsets,
+      })
+    ).toBe(1);
+    expect(
+      navigationModule.getTouchEndSectionIndex!({
+        startIndex: 1,
+        deltaX: -20,
+        currentOffset: 410,
+        offsets,
+      })
+    ).toBe(1);
+    expect(
+      navigationModule.getTouchEndSectionIndex!({
+        startIndex: offsets.length - 1,
+        deltaX: -180,
+        currentOffset: offsets.at(-1)!,
+        offsets,
+      })
+    ).toBe(offsets.length - 1);
   });
 });
