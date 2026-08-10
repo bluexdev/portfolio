@@ -1,0 +1,60 @@
+"use client";
+
+import { useRef, type KeyboardEvent } from "react";
+import {
+  resolveProjectCategoryKey,
+  type ProjectCategoryNavigationKey,
+} from "@/lib/projectCatalog";
+import { PROJECT_CATEGORY_IDS, type ProjectCategory } from "@/lib/types";
+
+export type ProjectFiltersProps = {
+  active: ProjectCategory;
+  counts: Record<ProjectCategory, number>;
+  labels: Record<ProjectCategory, string>;
+  onChange: (category: ProjectCategory) => void;
+};
+
+const navigationKeys = new Set<string>(["ArrowLeft", "ArrowRight", "Home", "End"]);
+
+export default function ProjectFilters({
+  active,
+  counts,
+  labels,
+  onChange,
+}: ProjectFiltersProps) {
+  const tabsRef = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (!navigationKeys.has(event.key)) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const next = resolveProjectCategoryKey(active, event.key as ProjectCategoryNavigationKey);
+    tabsRef.current[PROJECT_CATEGORY_IDS.indexOf(next)]?.focus();
+    onChange(next);
+  };
+
+  return (
+    <div className="projects-catalog__filters" role="tablist">
+      {PROJECT_CATEGORY_IDS.map((category, index) => (
+        <button
+          key={category}
+          ref={(element) => {
+            tabsRef.current[index] = element;
+          }}
+          type="button"
+          role="tab"
+          aria-selected={active === category}
+          tabIndex={active === category ? 0 : -1}
+          className="projects-catalog__filter"
+          onClick={() => onChange(category)}
+          onKeyDown={handleKeyDown}
+        >
+          <span>{labels[category]}</span>
+          <span className="projects-catalog__sr-only"> ({counts[category]})</span>
+        </button>
+      ))}
+    </div>
+  );
+}

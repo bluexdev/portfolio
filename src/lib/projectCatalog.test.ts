@@ -7,6 +7,7 @@ import {
   filterProjects,
   mergeProjectsById,
   normalizeProjectIndex,
+  resolveProjectCategoryKey,
   sanitizeProjectCategories,
   stepProjectIndex,
 } from "./projectCatalog";
@@ -99,6 +100,18 @@ describe("projectCatalog", () => {
     expect(normalizeProjectIndex(-1, 2)).toBe(0);
     expect(stepProjectIndex(0, -1, 3)).toBe(0);
     expect(stepProjectIndex(2, 1, 3)).toBe(2);
+  });
+
+  it("moves category tabs with arrow keys and wraps at the ends", () => {
+    expect(resolveProjectCategoryKey("featured", "ArrowRight")).toBe("mobile");
+    expect(resolveProjectCategoryKey("mobile", "ArrowLeft")).toBe("featured");
+    expect(resolveProjectCategoryKey("featured", "ArrowLeft")).toBe("systems");
+    expect(resolveProjectCategoryKey("systems", "ArrowRight")).toBe("featured");
+  });
+
+  it("moves category tabs to their first or last option", () => {
+    expect(resolveProjectCategoryKey("web-commerce", "Home")).toBe("featured");
+    expect(resolveProjectCategoryKey("web-commerce", "End")).toBe("systems");
   });
 
   it("keeps local project presentation fields when CMS omits them", () => {

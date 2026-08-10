@@ -1,0 +1,142 @@
+"use client";
+
+import { useMemo, useRef, useState } from "react";
+import { useTrack } from "@/components/layout/HorizontalTrack";
+import type { Dict } from "@/lib/i18n";
+import { portfolioTrack } from "@/lib/analytics";
+import { filterProjects, normalizeProjectIndex, stepProjectIndex } from "@/lib/projectCatalog";
+import type { Project, ProjectCategory } from "@/lib/types";
+import ProjectCard from "./ProjectCard";
+import ProjectFilters from "./ProjectFilters";
+
+export type OpenProjectDetail = (project: Project, trigger: HTMLButtonElement) => void;
+
+export type ProjectCatalogProps = {
+  projects: Project[];
+  dict: Dict;
+  onOpenDetail?: OpenProjectDetail;
+};
+
+function countProjectsByCategory(projects: Project[]): Record<ProjectCategory, number> {
+  const counts: Record<ProjectCategory, number> = {
+    featured: 0,
+    mobile: 0,
+    "web-commerce": 0,
+    "ai-automation": 0,
+    systems: 0,
+  };
+
+  for (const project of projects) {
+    for (const category of project.categories) counts[category] += 1;
+  }
+
+  return counts;
+}
+
+export default function ProjectCatalog({ projects, dict, onOpenDetail }: ProjectCatalogProps) {
+  const { playBlip } = useTrack();
+  const [category, setCategory] = useState<ProjectCategory>("featured");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const filtered = useMemo(() => filterProjects(projects, category), [projects, category]);
+  const counts = useMemo(() => countProjectsByCategory(projects), [projects]);
+  const currentIndex = normalizeProjectIndex(activeIndex, filtered.length);
+  const currentProject = filtered[currentIndex] ?? null;
+  const nextProject = filtered[currentIndex + 1] ?? null;
+
+  const handleCategoryChange = (nextCategory: ProjectCategory) => {
+    if (nextCategory === category) return;
+
+    setCategory(nextCategory);
+    setActiveIndex(0);
+    setSelectedProject(null);
+    triggerRef.current = null;
+    portfolioTrack("Project Category", { category: nextCategory });
+    playBlip("nav");
+  };
+
+  const navigate = (direction: -1 | 1) => {
+    const nextIndex = stepProjectIndex(currentIndex, direction, filtered.length);
+    if (nextIndex === currentIndex) return;
+
+    const project = filtered[nextIndex];
+    setActiveIndex(nextIndex);
+    portfolioTrack("Project Navigate", {
+      category,
+      direction: direction === -1 ? "previous" : "next",
+      project: project.id,
+    });
+    playBlip("nav");
+  };
+
+  const openDetail = (project: Project, trigger: HTMLButtonElement) => {
+    setSelectedProject(project);
+    triggerRef.current = trigger;
+    portfolioTrack("Project Detail", { project: project.id, action: "open" });
+    playBlip("ok");
+    onOpenDetail?.(project, trigger);
+  };
+
+  return (
+    <div className="projects-catalog" data-selected-project={selectedProject?.id}>
+      <ProjectFilters
+        active={category}
+        counts={counts}
+        labels={dict.proyectos.categories}
+        onChange={handleCategoryChange}
+      />
+
+      <div className="projects-catalog__viewport" role="tabpanel">
+        {currentProject ? (
+          <div
+            className={`projects-catalog__cards${nextProject ? "" : " projects-catalog__cards--single"}`}
+          >
+            <div className="projects-catalog__primary">
+              <ProjectCard
+                project={currentProject}
+                variant="primary"
+                detailLabel={dict.proyectos.openDetail}
+                onOpenDetail={(trigger) => openDetail(currentProject, trigger)}
+              />
+            </div>
+            {nextProject ? (
+              <div className="projects-catalog__secondary">
+                <ProjectCard
+                  project={nextProject}
+                  variant="secondary"
+                  detailLabel={dict.proyectos.openDetail}
+                  onOpenDetail={(trigger) => openDetail(nextProject, trigger)}
+                />
+              </div>
+            ) : null}
+          </div>
+        ) : (
+          <p className="projects-catalog__empty">{dict.proyectos.empty}</p>
+        )}
+      </div>
+
+      <div className="projects-catalog__navigation">
+        <button
+          type="button"
+          className="projects-catalog__nav-button"
+          disabled={currentIndex <= 0 || filtered.length === 0}
+          onClick={() => navigate(-1)}
+        >
+          <span aria-hidden="true">←</span> {dict.proyectos.previous}
+        </button>
+        <span className="projects-catalog__position" aria-live="polite" aria-atomic="true">
+          {dict.proyectos.position(filtered.length === 0 ? 0 : currentIndex + 1, filtered.length)}
+        </span>
+        <button
+          type="button"
+          className="projects-catalog__nav-button"
+          disabled={currentIndex >= filtered.length - 1 || filtered.length === 0}
+          onClick={() => navigate(1)}
+        >
+          {dict.proyectos.next} <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  );
+}

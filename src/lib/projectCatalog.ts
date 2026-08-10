@@ -2,6 +2,8 @@ import { PROJECT_CATEGORY_IDS, type Project, type ProjectCategory } from "./type
 
 const projectCategorySet = new Set<string>(PROJECT_CATEGORY_IDS);
 
+export type ProjectCategoryNavigationKey = "ArrowLeft" | "ArrowRight" | "Home" | "End";
+
 export const PROJECT_MEDIA = {
   "blue-ios": {
     hero: "/projects/blue-ios/voice.webp",
@@ -77,6 +79,19 @@ export function normalizeProjectIndex(index: number, count: number): number {
 
 export function stepProjectIndex(index: number, delta: -1 | 1, count: number): number {
   return normalizeProjectIndex(index + delta, count);
+}
+
+export function resolveProjectCategoryKey(
+  active: ProjectCategory,
+  key: ProjectCategoryNavigationKey
+): ProjectCategory {
+  if (key === "Home") return PROJECT_CATEGORY_IDS[0];
+  if (key === "End") return PROJECT_CATEGORY_IDS[PROJECT_CATEGORY_IDS.length - 1];
+
+  const index = PROJECT_CATEGORY_IDS.indexOf(active);
+  const delta = key === "ArrowLeft" ? -1 : 1;
+  const nextIndex = (index + delta + PROJECT_CATEGORY_IDS.length) % PROJECT_CATEGORY_IDS.length;
+  return PROJECT_CATEGORY_IDS[nextIndex];
 }
 
 export function mergeProjectsById(fallback: Project[], cms: Project[]): Project[] {
