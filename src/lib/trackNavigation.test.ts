@@ -19,16 +19,18 @@ type TouchDecision = (input: {
   axis: "x" | "y";
 }) => "native" | "track" | "block";
 
-type ResizeOffset = (input: {
+type ResizeState = (input: {
   activeIndex: number;
   offsets: number[];
   max: number;
-}) => number;
+  target: number;
+  current: number;
+}) => { target: number; current: number; offset: number };
 
 const navigationModule = utilsModule as unknown as {
   shouldRouteWheelToTrack?: WheelDecision;
   getTouchNavigationAction?: TouchDecision;
-  getResizedSectionOffset?: ResizeOffset;
+  getResizedTrackState?: ResizeState;
 };
 
 describe("track navigation gestures", () => {
@@ -122,14 +124,16 @@ describe("track navigation gestures", () => {
     );
   });
 
-  it("repositions the active section to its new offset after a viewport resize", () => {
-    expect(navigationModule.getResizedSectionOffset).toBeTypeOf("function");
+  it("synchronizes target, current, and transform offset to the active section after resize", () => {
+    expect(navigationModule.getResizedTrackState).toBeTypeOf("function");
     expect(
-      navigationModule.getResizedSectionOffset!({
+      navigationModule.getResizedTrackState!({
         activeIndex: 4,
         offsets: [0, 320, 640, 960, 1280, 1600, 1920],
         max: 1920,
+        target: 390,
+        current: 374,
       })
-    ).toBe(1280);
+    ).toEqual({ target: 1280, current: 1280, offset: 1280 });
   });
 });

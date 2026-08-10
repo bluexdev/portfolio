@@ -242,6 +242,22 @@ describe("projectCatalog", () => {
     expect(selectProjectFocusTarget(exact, [visibleFallback])).toBe(exact);
   });
 
+  it("wraps Tab within project dialog focus targets instead of visiting the document body", () => {
+    const resolveProjectDialogTabIndex = (
+      projectCatalogModule as unknown as {
+        resolveProjectDialogTabIndex?: (input: {
+          currentIndex: number;
+          focusableCount: number;
+          shiftKey: boolean;
+        }) => number;
+      }
+    ).resolveProjectDialogTabIndex;
+
+    expect(resolveProjectDialogTabIndex).toBeTypeOf("function");
+    expect(resolveProjectDialogTabIndex!({ currentIndex: 1, focusableCount: 2, shiftKey: false })).toBe(0);
+    expect(resolveProjectDialogTabIndex!({ currentIndex: 0, focusableCount: 2, shiftKey: true })).toBe(1);
+  });
+
   it("keeps local project presentation fields when CMS omits them", () => {
     const cmsProject = {
       ...projects[0],

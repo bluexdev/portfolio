@@ -31,17 +31,17 @@ export type VerticalScrollState = {
   clientHeight: number;
 };
 
-export function getResizedSectionOffset({
-  activeIndex,
-  offsets,
-  max,
-}: {
+export function getResizedTrackState(state: {
   activeIndex: number;
   offsets: number[];
   max: number;
-}): number {
+  target: number;
+  current: number;
+}): { target: number; current: number; offset: number } {
+  const { activeIndex, offsets, max } = state;
   const offset = offsets[activeIndex] ?? offsets[0] ?? 0;
-  return Math.max(0, Math.min(max, offset));
+  const resizedOffset = Math.max(0, Math.min(max, offset));
+  return { target: resizedOffset, current: resizedOffset, offset: resizedOffset };
 }
 
 export function shouldRouteWheelToTrack({

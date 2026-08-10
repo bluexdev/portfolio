@@ -8,6 +8,7 @@ import { projectExternalLinks } from "@/lib/portfolioConfig";
 import {
   formatProjectCatalogTemplate,
   getProjectDialogHeadingId,
+  resolveProjectDialogTabIndex,
   type ProjectCatalogCopy,
 } from "@/lib/projectCatalog";
 import type { Project } from "@/lib/types";
@@ -59,6 +60,24 @@ export default function ProjectDetailDialog({
       onCancel={(event) => {
         event.preventDefault();
         onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Tab") return;
+
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+        const focusable = Array.from(
+          dialog.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]")
+        ).filter((element) => element.getClientRects().length > 0);
+        const nextIndex = resolveProjectDialogTabIndex({
+          currentIndex: focusable.indexOf(document.activeElement as HTMLElement),
+          focusableCount: focusable.length,
+          shiftKey: event.shiftKey,
+        });
+        if (nextIndex < 0) return;
+
+        event.preventDefault();
+        focusable[nextIndex]?.focus();
       }}
     >
       {project ? (

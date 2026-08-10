@@ -2,24 +2,24 @@
 
 ## Resultado ejecutivo
 
-El catálogo queda como release candidate con dos defectos responsive reproducidos y corregidos dentro del alcance. La matriz de nueve viewports queda sin overflow horizontal, clipping ni pérdida de la sección activa; filtros, card primaria, navegación y diálogo son alcanzables. ES y EN recorrieron los cinco filtros y sus límites; los ocho proyectos se abrieron desde cargas limpias en ambos idiomas y todas sus imágenes optimizadas terminaron con `complete=true` y `naturalWidth>0`.
+La ronda completa cuatro defectos reproducidos y corregidos dentro del alcance: resize del track, safe area vertical, idioma efectivo de `/en` y fuga de foco al `body` durante el ciclo Tab del diálogo. La matriz de nueve viewports conserva su evidencia 9/9; Agent Browser recorrió los ocho proyectos en ES y EN, y Chrome CDP ejecutó zoom 200% y touch emulado. Reduced motion se forzó directamente con Agent Browser.
 
-La sesión tiene tres límites de evidencia, no atribuidos como defectos de aplicación: IAB no ofrece emulación de zoom 200%, no permite forzar `prefers-reduced-motion`, y la activación secuencial del cierre de un segundo diálogo mediante sus locators fue no determinista. El cierre por Escape, el cierre por puntero físico y la restauración de foco se comprobaron aisladamente; el inventario completo de los 16 estados de diálogo se ejecutó con una navegación limpia entre proyectos.
+No se declara un resultado más amplio de SEO/GTM/Lighthouse. La única limitación material restante de artefactos es que la captura desktop histórica `projects-1440x900.png` contiene JPEG aunque su extensión sea `.png`; quedó fuera del loop solicitado. La captura móvil reemplazada sí es PNG real.
 
 ## Entorno
 
 | Campo | Valor |
 | --- | --- |
-| Commit base | `aefc2bd` |
+| Commit base de esta ronda | `f103c9e` |
 | Rama | `feature/project-catalog-blue-ios` |
 | Fecha | 2026-08-10 |
 | Node | `v24.18.1` |
 | npm | `11.16.0` |
-| Navegador | Codex In-app Browser; el runtime no expuso versión del motor |
+| Navegador | Agent Browser `0.33.2`; Chrome for Testing `151.0.7922.77`; CDP `1.3` para page-scale/touch |
 | Servidor | Next.js 15.5.20, `npm start` de build optimizado |
-| URL | `http://127.0.0.1:3108` (3000 estaba ocupado por otro proyecto del usuario) |
+| URL de esta ronda | `http://127.0.0.1:3097` |
 
-Línea base: `npm test` 39/39, `npm run lint` sin errores/warnings y `npm run build` con 14/14 páginas generadas.
+Agent Browser se instaló globalmente y de forma aislada con `npm install -g agent-browser@0.33.2` y `agent-browser install`; no cambió `package.json` ni el lockfile. La línea base original fue 39/39; los gates finales de esta ronda se registran al cierre del informe.
 
 ## Journeys ES y EN
 
@@ -75,21 +75,21 @@ En anchos desktop el catálogo usa scroll vertical local cuando su alto intríns
 
 ## Accesibilidad, teclado y motion
 
-- Filtros: ArrowRight, Home y End cambiaron selección y foco entre tabs. El intento de avanzar con Tab mediante `locator.press("Tab")` no movió el foco en IAB; se registra como limitación de la superficie, no como PASS de tabulación completa.
-- Diálogo: cierre Escape, cierre por puntero y restauración al trigger primario se comprobaron aisladamente en ES/EN. La secuencia automatizada de múltiples cierres consecutivos fue no determinista en IAB y se reintentó desde cargas limpias para el inventario.
+- Teclado exclusivo en Agent Browser: Tab recorrió `[ PROYECTOS ]` → `[ ARCADE ]` → `[ CONTACTO ]` → sección Trayecto → tab `DESTACADOS`; ArrowRight seleccionó `MOBILE`; Tab llegó al trigger primario y Enter abrió el diálogo.
+- Diálogo: antes del fix, Chrome 151 reprodujo `close → repo → BODY → close`. Después del fix, el ciclo fue `close → repo → close → repo`, siempre dentro de `dialog[open]`; Escape cerró y devolvió foco a `data-project-detail-trigger="primary"`.
 - Foco visible: el tab seleccionado enfocado expuso outline cyan de 2px, además de box-shadow/estado seleccionado.
 - Status sin color: cada card/diálogo muestra texto (`EN DESARROLLO`, `EN EVOLUCIÓN`, `COMPLETADO` y equivalentes localizados), no solo color.
 - Alt: todas las imágenes observadas tuvieron alt no vacío y cargaron; los alt de galería incorporan proyecto, label y posición.
 - Target táctil del alcance: filtros, CTA de detalle, anterior/siguiente y close midieron al menos 44px de alto; close fue 44×44.
-- Reduced motion: la preferencia actual fue `false`; existe la media query que elimina transición/animación del catálogo y backdrop. IAB no permitió forzar el media feature, por lo que la rama `reduce` queda verificada estructuralmente, no ejecutada.
-- Zoom 200%: no ejecutado; IAB no expuso control de zoom. La matriz a 320px validó reflow estrecho, pero no se presenta como sustituto de zoom.
+- Reduced motion: PASS ejecutado con `agent-browser set media light reduced-motion`; `matchMedia(...).matches=true`, transición del CTA `1e-05s`, backdrop `animation-name:none`; filtro, apertura, Escape y foco de retorno siguieron operables.
+- Zoom 200%: PASS con CDP `Emulation.setPageScaleFactor(2)`: `visualViewport.scale=2`, ancho visual 720 sobre viewport 1440, sin overflow horizontal; filtro, card, CTA y controles presentes. El diálogo abrió, conservó close de 44px, galería y scroll completo (`230/230`).
 - Controles globales fuera del catálogo: los dots del BottomHud (11×11) y el botón MENU (~60×33.5) quedan como oportunidad de accesibilidad para una fase global posterior; no se modificaron por alcance.
 
 ## Gestos y scroll local
 
 - Wheel físico dentro de `.projects-section`: PASS; scroll vertical local antes de entregar el gesto al track en el límite.
 - Wheel físico dentro del body del diálogo: PASS; `scrollTop` aumentó y el transform horizontal quedó estable en los 16 estados inspeccionados.
-- Touch: la decisión pura queda cubierta por tests (vertical nativo, horizontal al track, horizontal bloqueado en modal). IAB no expuso un dispositivo táctil real; no se afirma una prueba física touch.
+- Touch emulado (no físico): PASS con Chrome CDP y touch points habilitados. Swipe vertical local movió `.projects-section` `0→101`; dos swipes horizontales movieron el track hasta `#perfil`; con modal abierto el transform permaneció exactamente `matrix(... -1560, 0)`, `body.style.overflow="hidden"`, y el swipe vertical del diálogo movió su body `0→101`.
 
 ## Assets, estabilidad y red
 
@@ -109,8 +109,8 @@ En anchos desktop el catálogo usa scroll vertical local cuando su alto intríns
 - Esperado: la sección activa continúa en `left=0` y conserva hash/estado.
 - Observado: `left=-280` a 320 y `left=1455` a 768; el hash seguía indicando Proyectos.
 - Root cause: `resize` volvía a medir offsets, pero conservaba el target absoluto en píxeles del ancho anterior.
-- RED: nuevo test `repositions the active section to its new offset after a viewport resize` falló con `getResizedSectionOffset` undefined (1 failed, 7 passed).
-- Fix: resolver el offset nuevo por índice activo, limitarlo a `max`, sincronizar target/current y aplicar el transform.
+- RED original: el test falló con el helper inexistente. En esta ronda se endureció el contrato y volvió a RED: `getResizedTrackState` era `undefined` (1 failed, 7 passed).
+- Fix: `getResizedTrackState` devuelve `{target,current,offset}` desde `activeIndex`; `onResize` consume directamente los tres valores, evitando que target/current queden obsoletos aunque el offset aislado sea correcto.
 - Archivos: `src/lib/utils.ts`, `src/lib/trackNavigation.test.ts`, `src/components/layout/HorizontalTrack.tsx`.
 - Revalidación: targeted 8/8; nueve viewports consecutivos conservaron `sectionLeft=0`.
 
@@ -126,20 +126,42 @@ En anchos desktop el catálogo usa scroll vertical local cuando su alto intríns
 - Archivo: `src/app/globals.css`.
 - Revalidación: a 1366×768 `filtersTop=76`, `navigationBottomAtMax=699.977`, TopBar `bottom=62.5`, HUD `top=715.5`; matriz 9/9 PASS.
 
+### QA-003 — `/en` conserva el idioma efectivo español
+
+- Viewport/ruta: `/en`, carga directa.
+- Pasos: abrir el documento y leer `document.documentElement.lang`.
+- Esperado: `en` tanto en el documento efectivo como en el ancestro del contenido inglés.
+- Observado: `lang="es"` proveniente del único root layout.
+- Root cause: `src/app/layout.tsx` hardcodeaba español y `/en` no tenía layout localizado.
+- RED: comprobación automatizada devolvió `expected=en observed=es` y exit 1.
+- Fix: `src/app/en/layout.tsx` añade ancestro `lang="en"`, script temprano y `DocumentLanguage` con `useLayoutEffect`; el root permite la sincronización sin warning de hidratación y restaura el idioma al desmontar.
+- Revalidación Agent Browser: `{root:"en", ancestor:"en", overlay:false}`; `/` volvió a `es`.
+
+### QA-004 — Tab sale momentáneamente del diálogo
+
+- Viewport/ruta: `/`, 1440×900, filtro Mobile, diálogo Blue iOS.
+- Pasos: teclado exclusivo hasta abrir detalle; pulsar Tab desde close y desde el último link.
+- Esperado: ciclo continuo entre los controles internos.
+- Observado: `close → repo → BODY → close` con el diálogo aún abierto.
+- Root cause: el trap nativo de `<dialog>` en Chrome 151 exponía `body` como parada intermedia en este DOM.
+- RED: `projectCatalog.test.ts` falló porque `resolveProjectDialogTabIndex` no existía (1 failed, 24 passed).
+- Fix: handler Tab explícito en `ProjectDetailDialog` que resuelve y enfoca el siguiente control visible, con wrap directo en ambos sentidos.
+- Revalidación: `close → repo → close → repo`, `inside=true` en cada paso; Escape cerró y restituyó foco al trigger primario.
+
 ## Consola, hydration y baseline posterior
 
-- Estado final IAB: consola error/warn `[]`, framework overlay ausente.
-- Metadata observable: `/` entrega `lang="es"`, title, description y canonical `https://carlxs.dev`.
-- Oportunidad posterior: `/en` también entrega `lang="es"`, descripción ES y canonical raíz. Se registra para la fase SEO/accessibility posterior; no se implementó SEO, GTM ni Lighthouse y no se inventan scores.
+- Estado final Agent Browser: `errors` vacío, framework overlay ausente, contenido no vacío y cero respuestas 5xx.
+- En producción local, `/_vercel/insights/script.js` devuelve 404 y genera el log informativo de Analytics; es esperado fuera de Vercel y no afectó los journeys. La pasada CDP registró cero excepciones runtime; sus cinco `loadingFailed` correspondieron a navegaciones deliberadamente reemplazadas durante la secuencia de capacidades y no se usan para afirmar salud de red.
+- Metadata observable: `/` entrega `lang="es"`; `/en` entrega idioma efectivo `en`. Descripción/canonical EN, GTM y Lighthouse permanecen para la fase posterior; no se implementaron ni se inventan scores.
 
 ## Evidencia visual
 
-- `docs/qa/screenshots/projects-390x844.png` — 390×844 exactos.
+- `docs/qa/screenshots/projects-390x844.png` — PNG real 390×844; scroll local `176/176`, CTA `bottom=704.22` y navegación `bottom=782.09`, ambos visibles sobre el HUD. El header queda honestamente por encima del recorte por tratarse del límite inferior alcanzable.
 - `docs/qa/screenshots/projects-1440x900.png` — 1440×900 exactos; `scrollTop=14`, filtros `top=62`, navegación `bottom=843.563`.
 
 ## Verificación final
 
-- `npm test`: PASS, 3 archivos y 40/40 tests.
-- `npm run lint`: PASS, 0 errores/warnings.
+- `npm test`: PASS, 3 archivos y 41/41 tests.
+- `npm run lint`: PASS, exit 0 y sin warnings.
 - `npm run build`: PASS, 14/14 páginas estáticas generadas; `/` y `/en` incluidas.
-- `git diff --check`: PASS.
+- `git diff --check`: PASS, exit 0.
