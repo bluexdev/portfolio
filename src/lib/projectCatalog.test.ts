@@ -60,6 +60,7 @@ describe("projectCatalog", () => {
   for (const [projectId, media] of Object.entries(PROJECT_MEDIA)) {
     it(`${projectId} has checked-in project media`, () => {
       expect(media.hero.startsWith("/projects/")).toBe(true);
+      expect(existsSync(join(process.cwd(), "public", media.hero))).toBe(true);
       for (const url of media.gallery) {
         expect(url.startsWith("/projects/")).toBe(true);
         expect(existsSync(join(process.cwd(), "public", url))).toBe(true);
