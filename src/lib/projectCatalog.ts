@@ -2,6 +2,52 @@ import { PROJECT_CATEGORY_IDS, type Project, type ProjectCategory } from "./type
 
 const projectCategorySet = new Set<string>(PROJECT_CATEGORY_IDS);
 
+export const PROJECT_MEDIA = {
+  "blue-ios": {
+    hero: "/projects/blue-ios/voice.webp",
+    gallery: [
+      "/projects/blue-ios/voice.webp",
+      "/projects/blue-ios/chat.webp",
+      "/projects/blue-ios/privacy.webp",
+    ],
+  },
+  blujoy: {
+    hero: "/projects/blujoy/home.webp",
+    gallery: ["/projects/blujoy/home.webp", "/projects/blujoy/catalog.webp"],
+  },
+  reparaflow: {
+    hero: "/projects/reparaflow/home.webp",
+    gallery: [
+      "/projects/reparaflow/home.webp",
+      "/projects/reparaflow/workspace.webp",
+    ],
+  },
+  portfolio: {
+    hero: "/projects/portfolio/home.png",
+    gallery: [
+      "/projects/portfolio/home.png",
+      "/projects/portfolio/projects.png",
+      "/projects/portfolio/contact.png",
+    ],
+  },
+  asistente: {
+    hero: "/projects/asistente/architecture.webp",
+    gallery: ["/projects/asistente/architecture.webp"],
+  },
+  cotizaciones: {
+    hero: "/projects/cotizaciones/flow.webp",
+    gallery: ["/projects/cotizaciones/flow.webp"],
+  },
+  multijugador: {
+    hero: "/projects/multijugador/realtime.webp",
+    gallery: ["/projects/multijugador/realtime.webp"],
+  },
+  automatizacion: {
+    hero: "/projects/automatizacion/workflows.webp",
+    gallery: ["/projects/automatizacion/workflows.webp"],
+  },
+} as const;
+
 export function sanitizeProjectCategories(values: unknown): ProjectCategory[] {
   if (!Array.isArray(values)) return [];
   return [

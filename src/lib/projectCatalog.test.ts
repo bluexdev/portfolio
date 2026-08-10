@@ -1,5 +1,8 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  PROJECT_MEDIA,
   filterProjects,
   mergeProjectsById,
   normalizeProjectIndex,
@@ -54,6 +57,16 @@ const projects: Project[] = [
 ];
 
 describe("projectCatalog", () => {
+  for (const [projectId, media] of Object.entries(PROJECT_MEDIA)) {
+    it(`${projectId} has checked-in project media`, () => {
+      expect(media.hero.startsWith("/projects/")).toBe(true);
+      for (const url of media.gallery) {
+        expect(url.startsWith("/projects/")).toBe(true);
+        expect(existsSync(join(process.cwd(), "public", url))).toBe(true);
+      }
+    });
+  }
+
   it("removes invalid and duplicate CMS project categories", () => {
     expect(sanitizeProjectCategories(["mobile", "invalid", "systems", "mobile"])).toEqual([
       "mobile",
