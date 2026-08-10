@@ -103,6 +103,8 @@ async function main() {
       demoUrl: project.demoUrl,
       previewVariant: project.previewVariant,
       hue: project.hue,
+      categories: project.categories,
+      featuredOrder: project.featuredOrder,
       order,
     });
   }

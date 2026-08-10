@@ -3,6 +3,7 @@ import {
   filterProjects,
   mergeProjectsById,
   normalizeProjectIndex,
+  sanitizeProjectCategories,
   stepProjectIndex,
 } from "./projectCatalog";
 import type { Project } from "./types";
@@ -53,6 +54,14 @@ const projects: Project[] = [
 ];
 
 describe("projectCatalog", () => {
+  it("removes invalid and duplicate CMS project categories", () => {
+    expect(sanitizeProjectCategories(["mobile", "invalid", "systems", "mobile"])).toEqual([
+      "mobile",
+      "systems",
+    ]);
+    expect(sanitizeProjectCategories(undefined)).toEqual([]);
+  });
+
   it("filters overlapping categories and orders featured projects", () => {
     expect(filterProjects(projects, "mobile").map((project) => project.id)).toEqual(["blue-ios"]);
     expect(filterProjects(projects, "featured").map((project) => project.id)).toEqual([

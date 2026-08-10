@@ -239,6 +239,30 @@ const project = defineType({
       validation: (rule) => rule.min(0).max(360),
     }),
     defineField({
+      name: "categories",
+      title: "Categorias del catalogo",
+      type: "array",
+      group: "system",
+      of: [defineArrayMember({ type: "string" })],
+      options: {
+        list: [
+          { title: "Destacados", value: "featured" },
+          { title: "Mobile", value: "mobile" },
+          { title: "Web & Commerce", value: "web-commerce" },
+          { title: "IA & Auto", value: "ai-automation" },
+          { title: "Systems", value: "systems" },
+        ],
+      },
+      validation: (rule) => rule.unique(),
+    }),
+    defineField({
+      name: "featuredOrder",
+      title: "Orden en destacados",
+      type: "number",
+      group: "system",
+      validation: (rule) => rule.integer().min(0),
+    }),
+    defineField({
       name: "order",
       title: "Orden",
       type: "number",

@@ -1,6 +1,7 @@
 import groq from "groq";
 
 export const HOME = groq`{
+  // The object projection stays free-plan-compatible: no premium API is required.
   "projects": *[_type=="project"]|order(order asc){
     ...,
     "heroUrl": heroImage.asset->url,

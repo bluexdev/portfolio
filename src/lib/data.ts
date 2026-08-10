@@ -2,6 +2,7 @@ import type { PortableTextBlock } from "@portabletext/react";
 import { FALLBACK_HOME, FALLBACK_POSTS, FALLBACK_SETTINGS } from "./content";
 import type { Achievement, HomeData, Post, Project, SiteSettings } from "./types";
 import { formatPixelDate, hashSeed } from "./utils";
+import { mergeProjectsById, sanitizeProjectCategories } from "./projectCatalog";
 import { getClient, sanityEnabled } from "@/sanity/lib/client";
 import { HOME, POST_BY_SLUG, POST_SLUGS } from "@/sanity/lib/queries";
 
@@ -31,6 +32,8 @@ interface RawProject {
   galleryUrls?: string[];
   previewVariant?: Project["previewVariant"];
   hue?: number;
+  categories?: unknown;
+  featuredOrder?: number;
 }
 
 interface RawPost {
@@ -118,6 +121,8 @@ function mapProject(p: RawProject): Project {
     previewVariant: p.previewVariant ?? "dash",
     hue: p.hue ?? 210,
     seed: hashSeed(id) % 97,
+    categories: sanitizeProjectCategories(p.categories),
+    featuredOrder: p.featuredOrder,
   };
 }
 
@@ -166,9 +171,10 @@ export async function getHomeData(): Promise<HomeData> {
   if (!sanityEnabled) return FALLBACK_HOME;
   try {
     const raw = await getClient().fetch<RawHome>(HOME);
-    const projects = (raw.projects ?? []).map(mapProject);
+    const cmsProjects = (raw.projects ?? []).map(mapProject);
+    const projects = mergeProjectsById(FALLBACK_HOME.projects, cmsProjects);
     return {
-      projects: projects.length ? projects : FALLBACK_HOME.projects,
+      projects,
       posts: raw.posts?.length ? raw.posts.map(mapPost) : FALLBACK_HOME.posts,
       experience: raw.experience?.length
         ? raw.experience.map((e) => ({

@@ -1,4 +1,18 @@
-import type { Project, ProjectCategory } from "./types";
+import { PROJECT_CATEGORY_IDS, type Project, type ProjectCategory } from "./types";
+
+const projectCategorySet = new Set<string>(PROJECT_CATEGORY_IDS);
+
+export function sanitizeProjectCategories(values: unknown): ProjectCategory[] {
+  if (!Array.isArray(values)) return [];
+  return [
+    ...new Set(
+      values.filter(
+        (value): value is ProjectCategory =>
+          typeof value === "string" && projectCategorySet.has(value)
+      )
+    ),
+  ];
+}
 
 export function filterProjects(projects: Project[], category: ProjectCategory): Project[] {
   return projects
