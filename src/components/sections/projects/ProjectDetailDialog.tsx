@@ -1,0 +1,190 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+import { useTrack } from "@/components/layout/HorizontalTrack";
+import { portfolioTrack } from "@/lib/analytics";
+import type { Dict } from "@/lib/i18n";
+import { projectExternalLinks } from "@/lib/portfolioConfig";
+import { getProjectDialogHeadingId } from "@/lib/projectCatalog";
+import type { Project } from "@/lib/types";
+
+export type ProjectDetailDialogProps = {
+  project: Project | null;
+  dict: Dict;
+  onClose: () => void;
+};
+
+export default function ProjectDetailDialog({
+  project,
+  dict,
+  onClose,
+}: ProjectDetailDialogProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const { setKeysLocked } = useTrack();
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!project || !dialog) return;
+
+    if (!dialog.open) dialog.showModal();
+
+    const previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    setKeysLocked(true);
+
+    return () => {
+      if (dialog.open) dialog.close();
+      document.body.style.overflow = previousBodyOverflow;
+      setKeysLocked(false);
+    };
+  }, [project, setKeysLocked]);
+
+  const headingId = project ? getProjectDialogHeadingId(project.id) : undefined;
+  const galleryUrls = project?.galleryUrls?.filter((url) => url.trim().length > 0) ?? [];
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="project-detail-dialog"
+      aria-labelledby={headingId}
+      aria-label={project ? dict.proyectos.dialogLabel(project.name) : undefined}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+    >
+      {project ? (
+        <>
+          <header className="project-detail-dialog__header">
+            <button
+              type="button"
+              className="project-detail-dialog__close"
+              onClick={onClose}
+              aria-label={dict.proyectos.closeDetail}
+              autoFocus
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+
+            <div className="project-detail-dialog__heading-group">
+              <p className="project-detail-dialog__meta">
+                <span>{project.tag}</span>
+                <span aria-hidden="true">·</span>
+                <span>{project.status}</span>
+              </p>
+              <h2 id={headingId} className="project-detail-dialog__title">
+                {project.name}
+              </h2>
+            </div>
+          </header>
+
+          <div className="project-detail-dialog__body">
+            <div className="project-detail-dialog__hero">
+              {project.heroUrl ? (
+                <Image
+                  src={project.heroUrl}
+                  alt={project.name}
+                  fill
+                  className="project-detail-dialog__image"
+                  sizes="(max-width: 639px) 100vw, min(1180px, calc(100vw - 48px))"
+                  priority
+                />
+              ) : (
+                <span className="project-detail-dialog__placeholder">
+                  {dict.proyectos.heroPlaceholder}
+                </span>
+              )}
+            </div>
+
+            <div className="project-detail-dialog__content">
+              <div className="project-detail-dialog__main">
+                <p className="project-detail-dialog__description">{project.longDesc}</p>
+
+                {(project.visibleMetrics ?? []).length > 0 ? (
+                  <section aria-labelledby={`${headingId}-metrics`}>
+                    <h3 id={`${headingId}-metrics`} className="project-detail-dialog__section-title">
+                      {dict.proyectos.impactLabel}
+                    </h3>
+                    <dl className="project-detail-dialog__metrics">
+                      {(project.visibleMetrics ?? []).map((metric) => (
+                        <div key={metric.k} className="project-detail-dialog__metric">
+                          <dt>{metric.k}</dt>
+                          <dd>{metric.v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+                ) : null}
+
+                <section aria-labelledby={`${headingId}-features`}>
+                  <h3 id={`${headingId}-features`} className="project-detail-dialog__section-title">
+                    {dict.proyectos.features}
+                  </h3>
+                  <ul className="project-detail-dialog__features">
+                    {project.features.map((feature) => (
+                      <li key={feature}>
+                        <span aria-hidden="true">▸</span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                <ul className="project-detail-dialog__stack" aria-label="Stack">
+                  {project.stack.map((technology) => (
+                    <li key={technology}>{technology}</li>
+                  ))}
+                </ul>
+
+                <div className="project-detail-dialog__actions">
+                  {projectExternalLinks(project).map((link) => (
+                    <a
+                      key={link.kind}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`project-detail-dialog__action project-detail-dialog__action--${link.kind}`}
+                      onClick={() =>
+                        portfolioTrack("External Link", {
+                          target: link.kind,
+                          place: project.id,
+                        })
+                      }
+                    >
+                      {link.kind === "demo" ? dict.proyectos.demo : dict.proyectos.code}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {galleryUrls.length > 0 ? (
+                <section
+                  className="project-detail-dialog__gallery-section"
+                  aria-labelledby={`${headingId}-gallery`}
+                >
+                  <h3 id={`${headingId}-gallery`} className="project-detail-dialog__section-title">
+                    {dict.proyectos.gallery}
+                  </h3>
+                  <div className="project-detail-dialog__gallery">
+                    {galleryUrls.map((url, index) => (
+                      <div key={`${url}-${index}`} className="project-detail-dialog__gallery-item">
+                        <Image
+                          src={url}
+                          alt={`${project.name} — ${dict.proyectos.gallery} ${index + 1}`}
+                          fill
+                          className="project-detail-dialog__image"
+                          sizes="(max-width: 639px) 100vw, 380px"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+            </div>
+          </div>
+        </>
+      ) : null}
+    </dialog>
+  );
+}

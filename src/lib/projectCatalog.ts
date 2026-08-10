@@ -14,6 +14,16 @@ export function getProjectCatalogAriaIds(category: ProjectCategory): {
   };
 }
 
+export function getProjectDialogHeadingId(projectId: string): string {
+  const safeProjectId = projectId
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  return `project-detail-title-${safeProjectId || "project"}`;
+}
+
 export const PROJECT_MEDIA = {
   "blue-ios": {
     hero: "/projects/blue-ios/voice.webp",

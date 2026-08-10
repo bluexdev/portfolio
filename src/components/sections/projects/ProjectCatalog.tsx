@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTrack } from "@/components/layout/HorizontalTrack";
 import type { Dict } from "@/lib/i18n";
 import { portfolioTrack } from "@/lib/analytics";
@@ -12,6 +12,7 @@ import {
 } from "@/lib/projectCatalog";
 import type { Project, ProjectCategory } from "@/lib/types";
 import ProjectCard from "./ProjectCard";
+import ProjectDetailDialog from "./ProjectDetailDialog";
 import ProjectFilters from "./ProjectFilters";
 
 export type OpenProjectDetail = (project: Project, trigger: HTMLButtonElement) => void;
@@ -44,12 +45,22 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const focusRestoreFrameRef = useRef<number | null>(null);
+  const isClosingDetailRef = useRef(false);
   const filtered = useMemo(() => filterProjects(projects, category), [projects, category]);
   const counts = useMemo(() => countProjectsByCategory(projects), [projects]);
   const currentIndex = normalizeProjectIndex(activeIndex, filtered.length);
   const currentProject = filtered[currentIndex] ?? null;
   const nextProject = filtered[currentIndex + 1] ?? null;
   const { tabId: activeTabId, panelId } = getProjectCatalogAriaIds(category);
+
+  useEffect(() => {
+    return () => {
+      if (focusRestoreFrameRef.current != null) {
+        cancelAnimationFrame(focusRestoreFrameRef.current);
+      }
+    };
+  }, []);
 
   const handleCategoryChange = (nextCategory: ProjectCategory) => {
     if (nextCategory === category) return;
@@ -77,12 +88,32 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
   };
 
   const openDetail = (project: Project, trigger: HTMLButtonElement) => {
+    if (focusRestoreFrameRef.current != null) {
+      cancelAnimationFrame(focusRestoreFrameRef.current);
+      focusRestoreFrameRef.current = null;
+    }
+    isClosingDetailRef.current = false;
     setSelectedProject(project);
     triggerRef.current = trigger;
     portfolioTrack("Project Detail", { project: project.id, action: "open" });
     playBlip("ok");
     onOpenDetail?.(project, trigger);
   };
+
+  const closeDetail = useCallback(() => {
+    if (!selectedProject || isClosingDetailRef.current) return;
+
+    isClosingDetailRef.current = true;
+    portfolioTrack("Project Detail", { project: selectedProject.id, action: "close" });
+    playBlip("nav");
+    setSelectedProject(null);
+    focusRestoreFrameRef.current = requestAnimationFrame(() => {
+      focusRestoreFrameRef.current = null;
+      triggerRef.current?.focus();
+      triggerRef.current = null;
+      isClosingDetailRef.current = false;
+    });
+  }, [playBlip, selectedProject]);
 
   return (
     <div className="projects-catalog" data-selected-project={selectedProject?.id}>
@@ -148,6 +179,8 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
           {dict.proyectos.next} <span aria-hidden="true">→</span>
         </button>
       </div>
+
+      <ProjectDetailDialog project={selectedProject} dict={dict} onClose={closeDetail} />
     </div>
   );
 }

@@ -6,6 +6,7 @@ import {
   PROJECT_MEDIA,
   filterProjects,
   getProjectCatalogAriaIds,
+  getProjectDialogHeadingId,
   mergeProjectsById,
   normalizeProjectIndex,
   resolveProjectCategoryKey,
@@ -120,6 +121,13 @@ describe("projectCatalog", () => {
       tabId: "projects-catalog-tab-web-commerce",
       panelId: "projects-catalog-panel",
     });
+  });
+
+  it("builds a single deterministic dialog heading ID from CMS project IDs", () => {
+    expect(getProjectDialogHeadingId(" Blue iOS / 2026 ")).toBe(
+      "project-detail-title-blue-ios-2026"
+    );
+    expect(getProjectDialogHeadingId("***")).toBe("project-detail-title-project");
   });
 
   it("keeps local project presentation fields when CMS omits them", () => {
