@@ -12,6 +12,8 @@ const baseHome: HomeData = {
   projects: [
     {
       id: "blujoy",
+      categories: ["featured", "web-commerce"],
+      featuredOrder: 1,
       name: "BluJoy",
       tag: "E-COMMERCE",
       status: "PRODUCCIÓN",

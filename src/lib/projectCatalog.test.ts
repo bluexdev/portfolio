@@ -1,0 +1,97 @@
+import { describe, expect, it } from "vitest";
+import {
+  filterProjects,
+  mergeProjectsById,
+  normalizeProjectIndex,
+  stepProjectIndex,
+} from "./projectCatalog";
+import type { Project } from "./types";
+
+const projects: Project[] = [
+  {
+    id: "blujoy",
+    categories: ["featured", "web-commerce"],
+    featuredOrder: 2,
+    name: "BluJoy",
+    tag: "E-COMMERCE",
+    status: "PRODUCCIÓN",
+    summary: "Tienda digital",
+    bullets: [],
+    stack: [],
+    hasDetail: false,
+    longDesc: "",
+    features: [],
+    metrics: [],
+    repoUrl: "#",
+    previewVariant: "shop",
+    hue: 220,
+    seed: 1,
+    heroUrl: "/blujoy-hero.png",
+    galleryUrls: ["/blujoy-1.png"],
+  },
+  {
+    id: "blue-ios",
+    categories: ["featured", "mobile"],
+    featuredOrder: 1,
+    name: "Blue iOS",
+    tag: "MOBILE",
+    status: "EN DESARROLLO",
+    summary: "Aplicación iOS",
+    bullets: [],
+    stack: [],
+    hasDetail: false,
+    longDesc: "",
+    features: [],
+    metrics: [],
+    repoUrl: "#",
+    previewVariant: "dash",
+    hue: 200,
+    seed: 2,
+    heroUrl: "/blue-ios-hero.png",
+    galleryUrls: ["/blue-ios-1.png"],
+  },
+];
+
+describe("projectCatalog", () => {
+  it("filters overlapping categories and orders featured projects", () => {
+    expect(filterProjects(projects, "mobile").map((project) => project.id)).toEqual(["blue-ios"]);
+    expect(filterProjects(projects, "featured").map((project) => project.id)).toEqual([
+      "blue-ios",
+      "blujoy",
+    ]);
+  });
+
+  it("clamps indexes to the available project range", () => {
+    expect(normalizeProjectIndex(4, 2)).toBe(1);
+    expect(normalizeProjectIndex(-1, 2)).toBe(0);
+    expect(stepProjectIndex(0, -1, 3)).toBe(0);
+    expect(stepProjectIndex(2, 1, 3)).toBe(2);
+  });
+
+  it("keeps local project presentation fields when CMS omits them", () => {
+    const cmsProject = {
+      ...projects[0],
+      summary: "Resumen actualizado por CMS",
+      heroUrl: null,
+      galleryUrls: [],
+      categories: [],
+    };
+
+    expect(mergeProjectsById(projects, [cmsProject])[0]).toMatchObject({
+      summary: "Resumen actualizado por CMS",
+      heroUrl: "/blujoy-hero.png",
+      galleryUrls: ["/blujoy-1.png"],
+      categories: ["featured", "web-commerce"],
+    });
+  });
+
+  it("appends CMS-only projects after the local project order", () => {
+    const cmsOnly = { ...projects[1], id: "cms-only", name: "CMS only" };
+
+    expect(mergeProjectsById(projects, [cmsOnly]).map((project) => project.id)).toEqual([
+      "blujoy",
+      "blue-ios",
+      "cms-only",
+    ]);
+  });
+});

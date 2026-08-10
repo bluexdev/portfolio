@@ -2,6 +2,16 @@ import type { PortableTextBlock } from "@portabletext/react";
 
 export type PreviewVariant = "shop" | "kanban" | "chat" | "dash" | "rooms" | "flow";
 
+export const PROJECT_CATEGORY_IDS = [
+  "featured",
+  "mobile",
+  "web-commerce",
+  "ai-automation",
+  "systems",
+] as const;
+
+export type ProjectCategory = (typeof PROJECT_CATEGORY_IDS)[number];
+
 export type ProjectStatus =
   | "PRODUCCIÓN"
   | "EN EVOLUCIÓN"
@@ -17,6 +27,8 @@ export interface Metric {
 
 export interface Project {
   id: string;
+  categories: ProjectCategory[];
+  featuredOrder?: number;
   name: string;
   nameEn?: string;
   tag: string;
