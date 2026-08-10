@@ -34,7 +34,7 @@ const DPAD_BTN =
  * acelera cada 50). Flechas/WASD/D-pad; SPACE inicia, ESC sale.
  * BEST persistido en localStorage.
  */
-export default function SnakeGame({ index, dict }: { index: number; dict: Dict }) {
+export default function SnakeGame({ index, dict }: { index: number; dict: Dict["arcade"] }) {
   const { activeIdx, xblue, setKeysLocked, reduced, playBlip } = useTrack();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -305,17 +305,17 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict }
     <div className="m-auto flex w-full max-w-[1160px] flex-wrap items-center justify-center gap-[clamp(28px,5vw,70px)]">
       {/* columna de info */}
       <div className="min-w-0 max-w-[400px] flex-[1_1_300px]">
-        <div className="cx-label mb-4">{dict.arcade.label}</div>
+        <div className="cx-label mb-4">{dict.label}</div>
         <h2 className="mb-[22px] mt-0 font-display text-[clamp(18px,3vw,34px)] leading-normal text-white">
-          {dict.arcade.title}
+          {dict.title}
         </h2>
         <p className="mb-[26px] mt-0 text-[15px] leading-[1.8] text-white/60">
-          {dict.arcade.copy}
+          {dict.copy}
         </p>
         <div className="mb-6 flex gap-3.5">
           <div className="flex-1 border border-blue/25 bg-panel-2 px-4 py-3.5">
             <div className="mb-2 font-mono text-[10px] tracking-[.16em] text-white/40">
-              {dict.arcade.score}
+              {dict.score}
             </div>
             <div className="font-display text-xl text-cyan [text-shadow:0_0_16px_rgba(0,255,255,.5)]">
               {score}
@@ -323,14 +323,14 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict }
           </div>
           <div className="flex-1 border border-blue/25 bg-panel-2 px-4 py-3.5">
             <div className="mb-2 font-mono text-[10px] tracking-[.16em] text-white/40">
-              {dict.arcade.best}
+              {dict.best}
             </div>
             <div className="font-display text-xl text-blue">{best}</div>
           </div>
         </div>
         <div className="font-mono text-[11px] leading-loose tracking-[.08em] text-white/40">
-          <div>{dict.arcade.controls1}</div>
-          <div>{dict.arcade.controls2}</div>
+          <div>{dict.controls1}</div>
+          <div>{dict.controls2}</div>
         </div>
       </div>
 
@@ -347,31 +347,31 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict }
           {status === "idle" && (
             <div className="absolute inset-3.5 flex flex-col items-center justify-center gap-[22px] bg-ink/82 text-center">
               <div className="font-display text-[13px] leading-[1.7] text-sky">
-                {dict.arcade.insert}
+                {dict.insert}
               </div>
               <button
                 onClick={start}
                 className="animate-pulse-cta cursor-pointer border-none bg-cyan px-[26px] py-3.5 font-mono text-[13px] font-bold tracking-[.16em] text-ink shadow-[0_0_24px_rgba(0,255,255,.5)]"
               >
-                {dict.arcade.press}
+                {dict.press}
               </button>
             </div>
           )}
           {status === "over" && (
             <div className="absolute inset-3.5 flex flex-col items-center justify-center gap-[18px] bg-ink/85 text-center">
               <div className="font-display text-[15px] leading-[1.6] text-danger [text-shadow:0_0_18px_rgba(255,77,109,.5)]">
-                {dict.arcade.overTitle}
+                {dict.overTitle}
               </div>
               <div className="font-mono text-xs text-white">
-                {dict.arcade.score} <span className="text-cyan">{score}</span>&nbsp;·&nbsp;
-                {dict.arcade.best}{" "}
+                {dict.score} <span className="text-cyan">{score}</span>&nbsp;·&nbsp;
+                {dict.best}{" "}
                 <span className="text-blue">{best}</span>
               </div>
               <button
                 onClick={start}
                 className="cursor-pointer border-none bg-cyan px-[22px] py-3 font-mono text-xs font-bold tracking-[.14em] text-ink shadow-[0_0_22px_rgba(0,255,255,.5)]"
               >
-                {dict.arcade.retry}
+                {dict.retry}
               </button>
             </div>
           )}
@@ -380,17 +380,17 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict }
         {/* D-pad táctil (48px, touch target AA) */}
         <div className="grid grid-cols-[repeat(3,48px)] grid-rows-[repeat(2,48px)] gap-1.5">
           <span />
-          <button onClick={() => setDir(0, -1)} aria-label={dict.arcade.up} className={DPAD_BTN}>
+          <button onClick={() => setDir(0, -1)} aria-label={dict.up} className={DPAD_BTN}>
             ↑
           </button>
           <span />
-          <button onClick={() => setDir(-1, 0)} aria-label={dict.arcade.left} className={DPAD_BTN}>
+          <button onClick={() => setDir(-1, 0)} aria-label={dict.left} className={DPAD_BTN}>
             ←
           </button>
-          <button onClick={() => setDir(0, 1)} aria-label={dict.arcade.down} className={DPAD_BTN}>
+          <button onClick={() => setDir(0, 1)} aria-label={dict.down} className={DPAD_BTN}>
             ↓
           </button>
-          <button onClick={() => setDir(1, 0)} aria-label={dict.arcade.right} className={DPAD_BTN}>
+          <button onClick={() => setDir(1, 0)} aria-label={dict.right} className={DPAD_BTN}>
             →
           </button>
         </div>

@@ -1,8 +1,64 @@
 import { PROJECT_CATEGORY_IDS, type Project, type ProjectCategory } from "./types";
+import type { Dict } from "./i18n";
 
 const projectCategorySet = new Set<string>(PROJECT_CATEGORY_IDS);
 
 export type ProjectCategoryNavigationKey = "ArrowLeft" | "ArrowRight" | "Home" | "End";
+
+export type ProjectCatalogCopy = {
+  label: string;
+  features: string;
+  gallery: string;
+  code: string;
+  demo: string;
+  heroPlaceholder: string;
+  impactLabel: string;
+  categories: Record<ProjectCategory, string>;
+  previous: string;
+  next: string;
+  positionTemplate: string;
+  openDetail: string;
+  closeDetail: string;
+  dialogLabelTemplate: string;
+  empty: string;
+};
+
+const templateCurrent = 918273645;
+const templateTotal = 564738291;
+const templateProject = "__PROJECT_CATALOG_NAME__";
+
+export function createProjectCatalogCopy(dict: Dict["proyectos"]): ProjectCatalogCopy {
+  return {
+    label: dict.label,
+    features: dict.features,
+    gallery: dict.gallery,
+    code: dict.code,
+    demo: dict.demo,
+    heroPlaceholder: dict.heroPlaceholder,
+    impactLabel: dict.impactLabel,
+    categories: dict.categories,
+    previous: dict.previous,
+    next: dict.next,
+    positionTemplate: dict
+      .position(templateCurrent, templateTotal)
+      .replace(String(templateCurrent), "{current}")
+      .replace(String(templateTotal), "{total}"),
+    openDetail: dict.openDetail,
+    closeDetail: dict.closeDetail,
+    dialogLabelTemplate: dict.dialogLabel(templateProject).replace(templateProject, "{project}"),
+    empty: dict.empty,
+  };
+}
+
+export function formatProjectCatalogTemplate(
+  template: string,
+  values: Record<string, string | number>
+): string {
+  return Object.entries(values).reduce(
+    (formatted, [key, value]) => formatted.replaceAll(`{${key}}`, String(value)),
+    template
+  );
+}
 
 export function getProjectCatalogAriaIds(category: ProjectCategory): {
   tabId: string;

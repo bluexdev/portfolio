@@ -23,7 +23,12 @@ export default async function HomeScreen({ locale }: { locale: Locale }) {
   const idx = (n: string) => names.indexOf(n);
 
   return (
-    <HorizontalTrack names={names} locale={locale} dict={dict} soundInitiallyEnabled={settings.soundEnabled}>
+    <HorizontalTrack
+      names={names}
+      locale={locale}
+      hud={dict.hud}
+      soundInitiallyEnabled={settings.soundEnabled}
+    >
       <Hero dict={dict} />
       <Perfil index={idx(dict.names.perfil)} photoUrl={settings.photoUrl} dict={dict} />
       {settings.showTrayecto && (
@@ -35,7 +40,7 @@ export default async function HomeScreen({ locale }: { locale: Locale }) {
         />
       )}
       <Stack index={idx(dict.names.stack)} dict={dict} />
-      <Proyectos index={idx(dict.names.proyectos)} projects={projects} dict={dict} />
+      <Proyectos projects={projects} dict={dict} />
       <Arcade index={idx(dict.names.arcade)} dict={dict} />
       {settings.showBlog && <Blog index={idx(dict.names.blog)} posts={posts} dict={dict} locale={locale} />}
       <Contacto index={idx(dict.names.contacto)} settings={settings} dict={dict} />

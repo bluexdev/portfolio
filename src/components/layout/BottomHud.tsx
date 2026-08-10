@@ -5,7 +5,7 @@ import Scramble from "@/components/fx/Scramble";
 import type { Dict } from "@/lib/i18n";
 import { pad2 } from "@/lib/utils";
 
-export default function BottomHud({ dict }: { dict: Dict }) {
+export default function BottomHud({ hud }: { hud: Dict["hud"] }) {
   const { names, activeIdx, goTo, playBlip } = useTrack();
 
   return (
@@ -39,7 +39,7 @@ export default function BottomHud({ dict }: { dict: Dict }) {
       </div>
 
       <div className="hidden whitespace-nowrap font-mono text-[11px] tracking-[.16em] text-white/60 nav:block">
-        {dict.hud.scroll} <span className="text-cyan">→</span>
+        {hud.scroll} <span className="text-cyan">→</span>
       </div>
     </div>
   );

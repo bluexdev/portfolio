@@ -32,12 +32,6 @@ export interface TrackContextValue {
   activeIdx: number;
   goTo: (i: number) => void;
   goToSection: (name: string) => void;
-  /** desplaza el track a un offset absoluto en px */
-  scrollToPx: (px: number) => void;
-  /** offset izquierdo (px) de la sección i dentro del track */
-  getOffset: (i: number) => number;
-  /** re-mide el track (necesario al animar el acordeón de proyectos) */
-  remeasure: () => void;
   /** bloquea ←/→ del track (mientras se juega Snake) */
   setKeysLocked: (locked: boolean) => void;
   soundOn: boolean;
@@ -61,13 +55,13 @@ const LERP = 0.1;
 export default function HorizontalTrack({
   names,
   locale,
-  dict,
+  hud,
   soundInitiallyEnabled = false,
   children,
 }: {
   names: string[];
   locale: Locale;
-  dict: Dict;
+  hud: Dict["hud"];
   soundInitiallyEnabled?: boolean;
   children: ReactNode;
 }) {
@@ -133,12 +127,6 @@ export default function HorizontalTrack({
     (name: string) => goTo(namesRef.current.indexOf(name)),
     [goTo]
   );
-
-  const scrollToPx = useCallback((px: number) => {
-    scroll.current.target = clamp(px);
-  }, [clamp]);
-
-  const getOffset = useCallback((i: number) => scroll.current.offsets[i] ?? 0, []);
 
   const setKeysLocked = useCallback((locked: boolean) => {
     keysLocked.current = locked;
@@ -308,9 +296,6 @@ export default function HorizontalTrack({
       activeIdx,
       goTo,
       goToSection,
-      scrollToPx,
-      getOffset,
-      remeasure: measure,
       setKeysLocked,
       soundOn,
       toggleSound,
@@ -324,9 +309,6 @@ export default function HorizontalTrack({
       activeIdx,
       goTo,
       goToSection,
-      scrollToPx,
-      getOffset,
-      measure,
       setKeysLocked,
       soundOn,
       toggleSound,
@@ -361,13 +343,13 @@ export default function HorizontalTrack({
 
         {showSwipeHint && (
           <div className="pointer-events-none absolute bottom-[74px] left-1/2 z-[41] -translate-x-1/2 border border-cyan/55 bg-ink/88 px-4 py-3 text-center font-display text-[9px] leading-[1.8] text-cyan shadow-glow nav:bottom-[86px]">
-            {dict.hud.swipeHint}
+            {hud.swipeHint}
           </div>
         )}
 
         <TopBar locale={locale} />
         <TrackView activeIdx={activeIdx} names={names} locale={locale} />
-        <BottomHud dict={dict} />
+        <BottomHud hud={hud} />
 
         {/* barra de progreso */}
         <div
@@ -375,7 +357,7 @@ export default function HorizontalTrack({
           className="absolute bottom-0 left-0 z-[39] h-0.5 w-0 bg-gradient-to-r from-electric to-cyan shadow-[0_0_10px_rgba(0,255,255,.6)]"
         />
 
-        <MobileMenu dict={dict} locale={locale} />
+        <MobileMenu hud={hud} locale={locale} />
         <PixelCursor />
         <Konami />
         <BootScreen />

@@ -7,7 +7,7 @@ import type { Dict } from "@/lib/i18n";
 import { portfolioTrack } from "@/lib/analytics";
 import type { Locale } from "@/lib/portfolioConfig";
 
-export default function MobileMenu({ dict, locale }: { dict: Dict; locale: Locale }) {
+export default function MobileMenu({ hud, locale }: { hud: Dict["hud"]; locale: Locale }) {
   const { names, goTo, soundOn, toggleSound, playBlip } = useTrack();
   const [open, setOpen] = useState(false);
   const nextLocale = locale === "en" ? "ES" : "EN";
@@ -31,14 +31,14 @@ export default function MobileMenu({ dict, locale }: { dict: Dict; locale: Local
         }}
         className="pointer-events-auto absolute right-[clamp(18px,4vw,40px)] top-4 z-[40] border border-sky/50 bg-ink/70 px-[11px] py-[9px] font-display text-[9px] text-cyan nav:hidden"
       >
-        {dict.hud.menuLabel}
+        {hud.menuLabel}
       </button>
 
       {open && (
         <div className="absolute inset-0 z-[75] flex flex-col items-center justify-center gap-1.5 bg-ink/96">
           <button
             onClick={() => setOpen(false)}
-            aria-label={dict.hud.closeMenu}
+            aria-label={hud.closeMenu}
             className="absolute right-[18px] top-[18px] border border-sky/50 bg-transparent px-3 py-2.5 font-display text-xs text-cyan"
           >
             ✕

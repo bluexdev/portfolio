@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { FALLBACK_PROJECTS } from "./content";
+import type { Dict } from "./i18n";
+import * as projectCatalogModule from "./projectCatalog";
 import {
   PROJECT_MEDIA,
   filterProjects,
@@ -61,6 +63,37 @@ const projects: Project[] = [
   },
 ];
 
+const projectCopyFixture: Dict["proyectos"] = {
+  label: "// PROYECTOS",
+  title: "PROYECTOS",
+  intro: "Ocho sistemas.",
+  scroll: "DESPLAZA",
+  verMas: "VER MÁS →",
+  resumen: "RESUMEN",
+  cerrar: "× CERRAR",
+  features: "// CARACTERÍSTICAS",
+  gallery: "// GALERÍA",
+  code: "⌥ VER CÓDIGO ↗",
+  demo: "▶ VER SITIO ↗",
+  heroPlaceholder: "IMAGEN PRINCIPAL",
+  imgPlaceholder: "IMAGEN",
+  impactLabel: "// IMPACTO",
+  categories: {
+    featured: "DESTACADOS",
+    mobile: "MOBILE",
+    "web-commerce": "WEB & COMMERCE",
+    "ai-automation": "IA & AUTO",
+    systems: "SYSTEMS",
+  },
+  previous: "ANTERIOR",
+  next: "SIGUIENTE",
+  position: (current, total) => `${current} DE ${total}`,
+  openDetail: "ABRIR DETALLE",
+  closeDetail: "CERRAR DETALLE",
+  dialogLabel: (project) => `Detalle del proyecto ${project}`,
+  empty: "SIN PROYECTOS",
+};
+
 type FocusTargetFixture = {
   name: string;
   isConnected: boolean;
@@ -76,6 +109,38 @@ const visibleFallback: FocusTargetFixture = {
 };
 
 describe("projectCatalog", () => {
+  it("builds client catalog copy without non-serializable values", () => {
+    const createProjectCatalogCopy = (
+      projectCatalogModule as unknown as {
+        createProjectCatalogCopy?: (dict: Dict["proyectos"]) => unknown;
+      }
+    ).createProjectCatalogCopy;
+
+    expect(createProjectCatalogCopy).toBeTypeOf("function");
+
+    const copy = createProjectCatalogCopy!(projectCopyFixture);
+    expect(JSON.parse(JSON.stringify(copy))).toEqual(copy);
+  });
+
+  it("formats catalog position and dialog templates on the client", () => {
+    const formatProjectCatalogTemplate = (
+      projectCatalogModule as unknown as {
+        formatProjectCatalogTemplate?: (
+          template: string,
+          values: Record<string, string | number>
+        ) => string;
+      }
+    ).formatProjectCatalogTemplate;
+
+    expect(formatProjectCatalogTemplate).toBeTypeOf("function");
+    expect(
+      formatProjectCatalogTemplate!("{current} DE {total}", { current: 2, total: 8 })
+    ).toBe("2 DE 8");
+    expect(
+      formatProjectCatalogTemplate!("Detalle del proyecto {project}", { project: "Blue iOS" })
+    ).toBe("Detalle del proyecto Blue iOS");
+  });
+
   it("ships eight categorized fallback projects with verified media", () => {
     expect(FALLBACK_PROJECTS).toHaveLength(8);
     expect(FALLBACK_PROJECTS[0].id).toBe("blue-ios");

@@ -4,14 +4,17 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { useTrack } from "@/components/layout/HorizontalTrack";
 import { portfolioTrack } from "@/lib/analytics";
-import type { Dict } from "@/lib/i18n";
 import { projectExternalLinks } from "@/lib/portfolioConfig";
-import { getProjectDialogHeadingId } from "@/lib/projectCatalog";
+import {
+  formatProjectCatalogTemplate,
+  getProjectDialogHeadingId,
+  type ProjectCatalogCopy,
+} from "@/lib/projectCatalog";
 import type { Project } from "@/lib/types";
 
 export type ProjectDetailDialogProps = {
   project: Project | null;
-  dict: Dict;
+  dict: ProjectCatalogCopy;
   onClose: () => void;
 };
 
@@ -48,7 +51,11 @@ export default function ProjectDetailDialog({
       ref={dialogRef}
       className="project-detail-dialog"
       aria-labelledby={headingId}
-      aria-label={project ? dict.proyectos.dialogLabel(project.name) : undefined}
+      aria-label={
+        project
+          ? formatProjectCatalogTemplate(dict.dialogLabelTemplate, { project: project.name })
+          : undefined
+      }
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -61,7 +68,7 @@ export default function ProjectDetailDialog({
               type="button"
               className="project-detail-dialog__close"
               onClick={onClose}
-              aria-label={dict.proyectos.closeDetail}
+              aria-label={dict.closeDetail}
               autoFocus
             >
               <span aria-hidden="true">×</span>
@@ -92,7 +99,7 @@ export default function ProjectDetailDialog({
                 />
               ) : (
                 <span className="project-detail-dialog__placeholder">
-                  {dict.proyectos.heroPlaceholder}
+                  {dict.heroPlaceholder}
                 </span>
               )}
             </div>
@@ -104,7 +111,7 @@ export default function ProjectDetailDialog({
                 {(project.visibleMetrics ?? []).length > 0 ? (
                   <section aria-labelledby={`${headingId}-metrics`}>
                     <h3 id={`${headingId}-metrics`} className="project-detail-dialog__section-title">
-                      {dict.proyectos.impactLabel}
+                      {dict.impactLabel}
                     </h3>
                     <dl className="project-detail-dialog__metrics">
                       {(project.visibleMetrics ?? []).map((metric) => (
@@ -119,7 +126,7 @@ export default function ProjectDetailDialog({
 
                 <section aria-labelledby={`${headingId}-features`}>
                   <h3 id={`${headingId}-features`} className="project-detail-dialog__section-title">
-                    {dict.proyectos.features}
+                    {dict.features}
                   </h3>
                   <ul className="project-detail-dialog__features">
                     {project.features.map((feature) => (
@@ -152,7 +159,7 @@ export default function ProjectDetailDialog({
                         })
                       }
                     >
-                      {link.kind === "demo" ? dict.proyectos.demo : dict.proyectos.code}
+                      {link.kind === "demo" ? dict.demo : dict.code}
                     </a>
                   ))}
                 </div>
@@ -164,14 +171,14 @@ export default function ProjectDetailDialog({
                   aria-labelledby={`${headingId}-gallery`}
                 >
                   <h3 id={`${headingId}-gallery`} className="project-detail-dialog__section-title">
-                    {dict.proyectos.gallery}
+                    {dict.gallery}
                   </h3>
                   <div className="project-detail-dialog__gallery">
                     {galleryUrls.map((url, index) => (
                       <div key={`${url}-${index}`} className="project-detail-dialog__gallery-item">
                         <Image
                           src={url}
-                          alt={`${project.name} — ${dict.proyectos.gallery} ${index + 1}`}
+                          alt={`${project.name} — ${dict.gallery} ${index + 1}`}
                           fill
                           className="project-detail-dialog__image"
                           sizes="(max-width: 639px) 100vw, 380px"

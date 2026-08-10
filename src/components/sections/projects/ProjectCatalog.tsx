@@ -2,14 +2,15 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTrack } from "@/components/layout/HorizontalTrack";
-import type { Dict } from "@/lib/i18n";
 import { portfolioTrack } from "@/lib/analytics";
 import {
   filterProjects,
+  formatProjectCatalogTemplate,
   getProjectCatalogAriaIds,
   normalizeProjectIndex,
   selectProjectFocusTarget,
   stepProjectIndex,
+  type ProjectCatalogCopy,
 } from "@/lib/projectCatalog";
 import type { Project, ProjectCategory } from "@/lib/types";
 import ProjectCard from "./ProjectCard";
@@ -20,7 +21,7 @@ export type OpenProjectDetail = (project: Project, trigger: HTMLButtonElement) =
 
 export type ProjectCatalogProps = {
   projects: Project[];
-  dict: Dict;
+  dict: ProjectCatalogCopy;
   onOpenDetail?: OpenProjectDetail;
 };
 
@@ -126,13 +127,13 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
       className="projects-catalog"
       data-selected-project={selectedProject?.id}
       role="region"
-      aria-label={dict.proyectos.label}
+      aria-label={dict.label}
       tabIndex={-1}
     >
       <ProjectFilters
         active={category}
         counts={counts}
-        labels={dict.proyectos.categories}
+        labels={dict.categories}
         onChange={handleCategoryChange}
       />
 
@@ -150,7 +151,7 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
               <ProjectCard
                 project={currentProject}
                 variant="primary"
-                detailLabel={dict.proyectos.openDetail}
+                detailLabel={dict.openDetail}
                 detailTriggerRef={primaryTriggerRef}
                 onOpenDetail={(trigger) => openDetail(currentProject, trigger)}
               />
@@ -160,14 +161,14 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
                 <ProjectCard
                   project={nextProject}
                   variant="secondary"
-                  detailLabel={dict.proyectos.openDetail}
+                  detailLabel={dict.openDetail}
                   onOpenDetail={(trigger) => openDetail(nextProject, trigger)}
                 />
               </div>
             ) : null}
           </div>
         ) : (
-          <p className="projects-catalog__empty">{dict.proyectos.empty}</p>
+          <p className="projects-catalog__empty">{dict.empty}</p>
         )}
       </div>
 
@@ -178,10 +179,13 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
           disabled={currentIndex <= 0 || filtered.length === 0}
           onClick={() => navigate(-1)}
         >
-          <span aria-hidden="true">←</span> {dict.proyectos.previous}
+          <span aria-hidden="true">←</span> {dict.previous}
         </button>
         <span className="projects-catalog__position" aria-live="polite" aria-atomic="true">
-          {dict.proyectos.position(filtered.length === 0 ? 0 : currentIndex + 1, filtered.length)}
+          {formatProjectCatalogTemplate(dict.positionTemplate, {
+            current: filtered.length === 0 ? 0 : currentIndex + 1,
+            total: filtered.length,
+          })}
         </span>
         <button
           type="button"
@@ -189,7 +193,7 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
           disabled={currentIndex >= filtered.length - 1 || filtered.length === 0}
           onClick={() => navigate(1)}
         >
-          {dict.proyectos.next} <span aria-hidden="true">→</span>
+          {dict.next} <span aria-hidden="true">→</span>
         </button>
       </div>
 
