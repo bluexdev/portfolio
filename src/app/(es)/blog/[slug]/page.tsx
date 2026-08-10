@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import PostScreen, { buildPostMetadata } from "@/app/blog/[slug]/PostScreen";
 import { getPostSlugs } from "@/lib/data";
-import PostScreen, { buildPostMetadata } from "./PostScreen";
 
 export const revalidate = 60;
 

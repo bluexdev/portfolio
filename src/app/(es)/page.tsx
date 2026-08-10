@@ -1,4 +1,4 @@
-import HomeScreen from "./HomeScreen";
+import HomeScreen from "@/app/HomeScreen";
 
 export const revalidate = 60;
 

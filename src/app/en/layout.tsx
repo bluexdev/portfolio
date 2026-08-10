@@ -1,16 +1,9 @@
-import DocumentLanguage from "@/components/layout/DocumentLanguage";
+import type { Metadata } from "next";
+import RootDocument, { portfolioMetadata } from "@/app/RootDocument";
+import "../globals.css";
 
-const earlyEnglishLanguageScript = `document.documentElement.lang = "en";`;
+export const metadata: Metadata = portfolioMetadata;
 
 export default function EnglishLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <div lang="en">
-      <script
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: earlyEnglishLanguageScript }}
-      />
-      <DocumentLanguage language="en" />
-      {children}
-    </div>
-  );
+  return <RootDocument language="en">{children}</RootDocument>;
 }

@@ -2,7 +2,7 @@
 
 ## Resultado ejecutivo
 
-La ronda completa cuatro defectos reproducidos y corregidos dentro del alcance: resize del track, safe area vertical, idioma efectivo de `/en` y fuga de foco al `body` durante el ciclo Tab del diálogo. La matriz de nueve viewports conserva su evidencia 9/9; Agent Browser recorrió los ocho proyectos en ES y EN, y Chrome CDP ejecutó zoom 200% y touch emulado. Reduced motion se forzó directamente con Agent Browser.
+La ronda completa cuatro defectos reproducidos y corregidos dentro del alcance: resize del track, safe area vertical, idioma inicial de `/en` y fuga de foco al `body` durante el ciclo Tab del diálogo. La matriz de nueve viewports conserva su evidencia 9/9; Agent Browser recorrió los ocho proyectos en ES y mantuvo el inventario más flujo crítico EN, y Chrome CDP ejecutó zoom 200% y touch emulado. Reduced motion se forzó directamente con Agent Browser.
 
 No se declara un resultado más amplio de SEO/GTM/Lighthouse. La única limitación material restante de artefactos es que la captura desktop histórica `projects-1440x900.png` contiene JPEG aunque su extensión sea `.png`; quedó fuera del loop solicitado. La captura móvil reemplazada sí es PNG real.
 
@@ -10,14 +10,14 @@ No se declara un resultado más amplio de SEO/GTM/Lighthouse. La única limitaci
 
 | Campo | Valor |
 | --- | --- |
-| Commit base de esta ronda | `f103c9e` |
+| Commit base de la corrección final | `bd0186c` |
 | Rama | `feature/project-catalog-blue-ios` |
 | Fecha | 2026-08-10 |
 | Node | `v24.18.1` |
 | npm | `11.16.0` |
 | Navegador | Agent Browser `0.33.2`; Chrome for Testing `151.0.7922.77`; CDP `1.3` para page-scale/touch |
 | Servidor | Next.js 15.5.20, `npm start` de build optimizado |
-| URL de esta ronda | `http://127.0.0.1:3097` |
+| URL de la corrección final | `http://127.0.0.1:3098` |
 
 Agent Browser se instaló globalmente y de forma aislada con `npm install -g agent-browser@0.33.2` y `agent-browser install`; no cambió `package.json` ni el lockfile. La línea base original fue 39/39; los gates finales de esta ronda se registran al cierre del informe.
 
@@ -29,7 +29,7 @@ Agent Browser se instaló globalmente y de forma aislada con `npm install -g age
 | Cinco filtros | PASS | PASS | `featured`, `mobile`, `web-commerce`, `ai-automation`, `systems` |
 | Anterior/Siguiente en ambos límites | PASS | PASS | Inicio y final deshabilitados en 4/1/4/3/6 proyectos |
 | Contador | PASS | PASS | ES `1 DE n … n DE n`; EN `1 OF n … n OF n`; retorno a 1 |
-| Abrir los ocho proyectos | PASS | PASS | Inventario aislado de Blue iOS, BluJoy, ReparaFlow, Portfolio, Asistente IA, Cotizaciones, MultiJugador y Automatización |
+| Abrir/cerrar los ocho proyectos | PASS | PASS | ES: ocho aperturas/cierres reales con Agent Browser; EN: inventario correcto y flujo crítico completo |
 | Copy/template de diálogo | PASS | PASS | `Detalle del proyecto {nombre}` / `{name} project details`; sin `918273645`, `564738291` ni `__PROJECT_CATALOG_NAME__` |
 | Galerías | PASS | PASS | 22 imágenes de diálogo por idioma, todas completas y con `naturalWidth>0` |
 | Blue iOS repo | PASS | PASS | `https://github.com/bluexdev/Blue-iOS` |
@@ -54,6 +54,23 @@ Agent Browser se instaló globalmente y de forma aislada con `npm install -g age
 | Automatización | 2 | repo | PASS |
 
 Los proyectos sin descripción larga (`Cotizaciones`, `Automatización`) abren un diálogo válido con hero, link y galería; el alcance no pidió inventar contenido.
+
+### Cierre estable de los ocho detalles ES
+
+Agent Browser `0.33.2` recorrió Destacados 1–4 y Sistemas 3–6 usando los triggers primarios. Cada caso abrió con `dialog.open=true` y foco dentro del diálogo; `Escape` produjo `dialog.open=false`, limpió `data-selected-project` y devolvió el foco al mismo trigger primario:
+
+| Proyecto / id | Estado abierto | Estado cerrado | Retorno de foco |
+| --- | --- | --- | --- |
+| Blue iOS / `blue-ios` | `open=true` | `open=false` | Blue iOS / `primary` |
+| BluJoy / `blujoy` | `open=true` | `open=false` | BluJoy / `primary` |
+| ReparaFlow / `reparaflow` | `open=true` | `open=false` | ReparaFlow / `primary` |
+| CARLXSDEV Portfolio / `portfolio` | `open=true` | `open=false` | CARLXSDEV Portfolio / `primary` |
+| Asistente IA / `asistente` | `open=true` | `open=false` | Asistente IA / `primary` |
+| Cotizaciones / `cotizaciones` | `open=true` | `open=false` | Cotizaciones / `primary` |
+| MultiJugador / `multijugador` | `open=true` | `open=false` | MultiJugador / `primary` |
+| Automatización / `automatizacion` | `open=true` | `open=false` | Automatización / `primary` |
+
+Estado final del recorrido: contador `6 DE 6`, `dialog.open=false`, foco en `data-project-detail-trigger="primary"`.
 
 ## Matriz responsive final
 
@@ -91,6 +108,33 @@ En anchos desktop el catálogo usa scroll vertical local cuando su alto intríns
 - Wheel físico dentro del body del diálogo: PASS; `scrollTop` aumentó y el transform horizontal quedó estable en los 16 estados inspeccionados.
 - Touch emulado (no físico): PASS con Chrome CDP y touch points habilitados. Swipe vertical local movió `.projects-section` `0→101`; dos swipes horizontales movieron el track hasta `#perfil`; con modal abierto el transform permaneció exactamente `matrix(... -1560, 0)`, `body.style.overflow="hidden"`, y el swipe vertical del diálogo movió su body `0→101`.
 
+Comandos CDP reproducibles usados con Chrome for Testing `151.0.7922.77`, protocolo `1.3`:
+
+```text
+Emulation.setDeviceMetricsOverride {
+  width: 390, height: 844, screenWidth: 390, screenHeight: 844,
+  deviceScaleFactor: 1, mobile: false
+}
+Emulation.setTouchEmulationEnabled { enabled: true, maxTouchPoints: 5 }
+
+# scroll vertical local de la sección
+Input.synthesizeScrollGesture {
+  x: 195, y: 300, xDistance: 0, yDistance: -100,
+  speed: 800, gestureSourceType: "touch"
+}
+
+# gesto horizontal del track (ejecutado dos veces hasta #perfil)
+Input.synthesizeScrollGesture {
+  x: 250, y: 300, xDistance: -150, yDistance: 0,
+  speed: 800, gestureSourceType: "touch"
+}
+
+# con el modal abierto: el mismo gesto horizontal confirma lock;
+# el gesto vertical anterior, despachado sobre el body del diálogo, confirma 0→101.
+```
+
+La evidencia se denomina expresamente emulada: no se usó un dispositivo táctil físico. Los métodos y parámetros no cambiaron en esta corrección, por lo que no se repitió la matriz touch completa.
+
 ## Assets, estabilidad y red
 
 - Todos los `currentSrc` de proyecto usaron `/_next/image?...`, confirmando optimización Next activa.
@@ -126,16 +170,19 @@ En anchos desktop el catálogo usa scroll vertical local cuando su alto intríns
 - Archivo: `src/app/globals.css`.
 - Revalidación: a 1366×768 `filtersTop=76`, `navigationBottomAtMax=699.977`, TopBar `bottom=62.5`, HUD `top=715.5`; matriz 9/9 PASS.
 
-### QA-003 — `/en` conserva el idioma efectivo español
+### QA-003 — `/en` se sirve inicialmente con idioma español
 
 - Viewport/ruta: `/en`, carga directa.
-- Pasos: abrir el documento y leer `document.documentElement.lang`.
-- Esperado: `en` tanto en el documento efectivo como en el ancestro del contenido inglés.
-- Observado: `lang="es"` proveniente del único root layout.
-- Root cause: `src/app/layout.tsx` hardcodeaba español y `/en` no tenía layout localizado.
-- RED: comprobación automatizada devolvió `expected=en observed=es` y exit 1.
-- Fix: `src/app/en/layout.tsx` añade ancestro `lang="en"`, script temprano y `DocumentLanguage` con `useLayoutEffect`; el root permite la sincronización sin warning de hidratación y restaura el idioma al desmontar.
-- Revalidación Agent Browser: `{root:"en", ancestor:"en", overlay:false}`; `/` volvió a `es`.
+- Pasos: pedir el HTML inicial de `/` y `/en` sin ejecutar JavaScript y extraer `lang` del primer `<html>`.
+- Esperado: `/` entrega `<html lang="es">` y `/en` entrega `<html lang="en">` desde servidor.
+- Observado: `/en` entregaba `lang="es"`; el arreglo inicial solo lo mutaba después mediante script/layout effect.
+- Root cause: el único root layout hardcodeaba español. Un layout anidado de `/en` no puede cambiar el elemento `<html>` ya emitido.
+- RED reproducible: el verificador de HTML inicial devolvió `/ expected=es observed=es`, `/en expected=en observed=es`, exit 1.
+- Hipótesis descartada: middleware con header de request más `headers()` producía el HTML correcto, pero el build degradó `/` y `/en` de `○` estáticas a `ƒ` dinámicas.
+- Fix: dos root layouts (`app/(es)/layout.tsx` y `app/en/layout.tsx`) renderizan un `RootDocument` compartido con `language="es" | "en"`. Se eliminaron middleware, script temprano y `DocumentLanguage`; no existe mutación client-side del atributo.
+- Revalidación HTML: `node scripts/verify-initial-language.mjs http://127.0.0.1:3098` devolvió 200/PASS para `/` `es` y `/en` `en`.
+- Revalidación Agent Browser: el toggle ES→EN y EN→ES produjo navegación de documento (`navigationType="navigate"`), `lang` correcto y el marcador del documento previo ausente. Los múltiples root layouts hacen intencionalmente carga completa entre idiomas y evitan un estado de idioma obsoleto.
+- Build final: `/` y `/en` recuperaron `○` estático; los seis posts conservaron `●` SSG.
 
 ### QA-004 — Tab sale momentáneamente del diálogo
 
@@ -152,7 +199,7 @@ En anchos desktop el catálogo usa scroll vertical local cuando su alto intríns
 
 - Estado final Agent Browser: `errors` vacío, framework overlay ausente, contenido no vacío y cero respuestas 5xx.
 - En producción local, `/_vercel/insights/script.js` devuelve 404 y genera el log informativo de Analytics; es esperado fuera de Vercel y no afectó los journeys. La pasada CDP registró cero excepciones runtime; sus cinco `loadingFailed` correspondieron a navegaciones deliberadamente reemplazadas durante la secuencia de capacidades y no se usan para afirmar salud de red.
-- Metadata observable: `/` entrega `lang="es"`; `/en` entrega idioma efectivo `en`. Descripción/canonical EN, GTM y Lighthouse permanecen para la fase posterior; no se implementaron ni se inventan scores.
+- Metadata observable: el HTML inicial de `/` entrega `lang="es"` y el de `/en` `lang="en"`, sin ejecución de JavaScript. Descripción/canonical EN, GTM y Lighthouse permanecen para la fase posterior; no se implementaron ni se inventan scores.
 
 ## Evidencia visual
 
@@ -164,4 +211,5 @@ En anchos desktop el catálogo usa scroll vertical local cuando su alto intríns
 - `npm test`: PASS, 3 archivos y 41/41 tests.
 - `npm run lint`: PASS, exit 0 y sin warnings.
 - `npm run build`: PASS, 14/14 páginas estáticas generadas; `/` y `/en` incluidas.
+- `node scripts/verify-initial-language.mjs http://127.0.0.1:3098`: PASS, `/` 200/es y `/en` 200/en desde HTML inicial.
 - `git diff --check`: PASS, exit 0.

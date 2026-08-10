@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, JetBrains_Mono, Press_Start_2P } from "next/font/google";
 import PortfolioAnalytics from "@/components/analytics/PortfolioAnalytics";
-import "./globals.css";
 
 const pressStart = Press_Start_2P({
   weight: "400",
@@ -22,7 +21,7 @@ const geist = Geist({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export const portfolioMetadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://carlxs.dev"),
   title: "CARLXSDEV — Carlos Alvarez Ponce · Full Stack Developer",
   description:
@@ -99,13 +98,15 @@ try {
 } catch (_) {}
 `;
 
-export default function RootLayout({
+export default function RootDocument({
   children,
+  language,
 }: Readonly<{
   children: React.ReactNode;
+  language: "es" | "en";
 }>) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang={language}>
       <body className={`${pressStart.variable} ${jetbrains.variable} ${geist.variable} antialiased`}>
         <script
           type="application/ld+json"
