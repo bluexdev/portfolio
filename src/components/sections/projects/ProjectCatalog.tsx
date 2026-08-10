@@ -4,7 +4,12 @@ import { useMemo, useRef, useState } from "react";
 import { useTrack } from "@/components/layout/HorizontalTrack";
 import type { Dict } from "@/lib/i18n";
 import { portfolioTrack } from "@/lib/analytics";
-import { filterProjects, normalizeProjectIndex, stepProjectIndex } from "@/lib/projectCatalog";
+import {
+  filterProjects,
+  getProjectCatalogAriaIds,
+  normalizeProjectIndex,
+  stepProjectIndex,
+} from "@/lib/projectCatalog";
 import type { Project, ProjectCategory } from "@/lib/types";
 import ProjectCard from "./ProjectCard";
 import ProjectFilters from "./ProjectFilters";
@@ -44,6 +49,7 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
   const currentIndex = normalizeProjectIndex(activeIndex, filtered.length);
   const currentProject = filtered[currentIndex] ?? null;
   const nextProject = filtered[currentIndex + 1] ?? null;
+  const { tabId: activeTabId, panelId } = getProjectCatalogAriaIds(category);
 
   const handleCategoryChange = (nextCategory: ProjectCategory) => {
     if (nextCategory === category) return;
@@ -87,7 +93,12 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
         onChange={handleCategoryChange}
       />
 
-      <div className="projects-catalog__viewport" role="tabpanel">
+      <div
+        id={panelId}
+        className="projects-catalog__viewport"
+        role="tabpanel"
+        aria-labelledby={activeTabId}
+      >
         {currentProject ? (
           <div
             className={`projects-catalog__cards${nextProject ? "" : " projects-catalog__cards--single"}`}

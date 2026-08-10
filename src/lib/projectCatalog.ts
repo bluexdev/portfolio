@@ -4,6 +4,16 @@ const projectCategorySet = new Set<string>(PROJECT_CATEGORY_IDS);
 
 export type ProjectCategoryNavigationKey = "ArrowLeft" | "ArrowRight" | "Home" | "End";
 
+export function getProjectCatalogAriaIds(category: ProjectCategory): {
+  tabId: string;
+  panelId: string;
+} {
+  return {
+    tabId: `projects-catalog-tab-${category}`,
+    panelId: "projects-catalog-panel",
+  };
+}
+
 export const PROJECT_MEDIA = {
   "blue-ios": {
     hero: "/projects/blue-ios/voice.webp",

@@ -5,6 +5,7 @@ import { FALLBACK_PROJECTS } from "./content";
 import {
   PROJECT_MEDIA,
   filterProjects,
+  getProjectCatalogAriaIds,
   mergeProjectsById,
   normalizeProjectIndex,
   resolveProjectCategoryKey,
@@ -112,6 +113,13 @@ describe("projectCatalog", () => {
   it("moves category tabs to their first or last option", () => {
     expect(resolveProjectCategoryKey("web-commerce", "Home")).toBe("featured");
     expect(resolveProjectCategoryKey("web-commerce", "End")).toBe("systems");
+  });
+
+  it("associates every category tab with the shared catalog panel", () => {
+    expect(getProjectCatalogAriaIds("web-commerce")).toEqual({
+      tabId: "projects-catalog-tab-web-commerce",
+      panelId: "projects-catalog-panel",
+    });
   });
 
   it("keeps local project presentation fields when CMS omits them", () => {

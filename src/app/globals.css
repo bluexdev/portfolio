@@ -192,17 +192,16 @@ button:active {
   }
 
   .projects-catalog__filters {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     min-width: 0;
     gap: clamp(6px, 0.8vw, 10px);
-    overflow-x: auto;
     padding: 2px;
-    scrollbar-width: thin;
   }
 
   .projects-catalog__filter {
+    min-width: 0;
     min-height: 44px;
-    flex: 0 0 auto;
     border: 1px solid rgb(0 128 255 / 0.3);
     background: var(--color-panel);
     padding: 0 clamp(12px, 1.4vw, 18px);
@@ -443,6 +442,14 @@ button:active {
 
   .projects-catalog__cards {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects-catalog__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projects-catalog__filter:last-child {
+    grid-column: 1 / -1;
   }
 
   .projects-catalog__secondary {
