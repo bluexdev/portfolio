@@ -40,6 +40,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Local Superpowers visual design sessions
+/.superpowers/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
