@@ -21,6 +21,7 @@ import Konami from "@/components/fx/Konami";
 import type { Dict } from "@/lib/i18n";
 import type { Locale } from "@/lib/portfolioConfig";
 import {
+  getResizedSectionOffset,
   getTouchNavigationAction,
   shouldRouteWheelToTrack,
   type VerticalScrollState,
@@ -257,7 +258,16 @@ export default function HorizontalTrack({
     };
     const onResize = () => {
       measure();
-      scroll.current.target = clamp(scroll.current.target);
+      const nextOffset = getResizedSectionOffset({
+        activeIndex: activeRef.current,
+        offsets: scroll.current.offsets,
+        max: scroll.current.max,
+      });
+      scroll.current.target = nextOffset;
+      scroll.current.current = nextOffset;
+      if (trackRef.current) {
+        trackRef.current.style.transform = `translate3d(${-nextOffset}px,0,0)`;
+      }
     };
 
     vp.addEventListener("wheel", onWheel, { passive: false });

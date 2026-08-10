@@ -802,7 +802,7 @@ button:active {
 @media (min-width: 768px) {
   .projects-section {
     grid-template-columns: minmax(210px, 28vw) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
+    grid-template-rows: auto;
     align-items: center;
     gap: clamp(20px, 3vw, 38px);
     padding:
@@ -810,6 +810,10 @@ button:active {
       calc(24px + env(safe-area-inset-right))
       calc(68px + env(safe-area-inset-bottom))
       calc(24px + env(safe-area-inset-left));
+  }
+
+  .projects-catalog {
+    min-height: auto;
   }
 
   .projects-section__intro h2 {
