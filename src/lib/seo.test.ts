@@ -1,0 +1,211 @@
+import { describe, expect, it } from "vitest";
+import type { Post } from "./types";
+import {
+  SITE_URL,
+  buildHomeMetadata,
+  buildPostSeo,
+  buildProfileGraph,
+  buildSitemap,
+} from "./seo";
+
+const post: Post = {
+  slug: "arquitectura-web",
+  glyph: "▚",
+  tag: "WEB",
+  title: "Arquitectura web mantenible",
+  titleEn: "Maintainable web architecture",
+  excerpt: "Cómo construir productos web fáciles de mantener.",
+  excerptEn: "How to build web products that stay maintainable.",
+  publishedAt: "2026.08.10",
+  readingTime: "5 MIN",
+};
+
+describe("home SEO", () => {
+  it("publishes distinct localized metadata with reciprocal absolute URLs", () => {
+    const spanish = buildHomeMetadata("es");
+    const english = buildHomeMetadata("en");
+
+    expect(SITE_URL).toBe("https://carlxs.dev");
+    expect(spanish).toMatchObject({
+      title: "Carlos Alvarez Ponce | Desarrollador de software en Lima, Perú",
+      description:
+        "Desarrollo web, ecommerce, apps iOS y automatización con IA desde Lima, Perú, para empresas y equipos que trabajan en remoto.",
+      alternates: {
+        canonical: "https://carlxs.dev/",
+        languages: {
+          es: "https://carlxs.dev/",
+          en: "https://carlxs.dev/en",
+          "x-default": "https://carlxs.dev/",
+        },
+      },
+      openGraph: {
+        locale: "es_PE",
+        alternateLocale: ["en_US"],
+        url: "https://carlxs.dev/",
+      },
+    });
+    expect(english).toMatchObject({
+      title: "Carlos Alvarez Ponce | Remote Software Developer",
+      description:
+        "Remote software developer in Lima, Peru, building web products, ecommerce, iOS apps, and AI automation for international teams.",
+      alternates: {
+        canonical: "https://carlxs.dev/en",
+        languages: {
+          es: "https://carlxs.dev/",
+          en: "https://carlxs.dev/en",
+          "x-default": "https://carlxs.dev/",
+        },
+      },
+      openGraph: {
+        locale: "en_US",
+        alternateLocale: ["es_PE"],
+        url: "https://carlxs.dev/en",
+      },
+    });
+    expect(String(spanish.description).length).toBeLessThanOrEqual(160);
+    expect(String(english.description).length).toBeLessThanOrEqual(160);
+  });
+});
+
+describe("post SEO", () => {
+  it("localizes post copy and connects both static locale routes", () => {
+    expect(buildPostSeo(post.slug, "es", post)).toMatchObject({
+      title: "Arquitectura web mantenible | DEV_LOG · CARLXSDEV",
+      description: "Cómo construir productos web fáciles de mantener.",
+      alternates: {
+        canonical: "https://carlxs.dev/blog/arquitectura-web",
+        languages: {
+          es: "https://carlxs.dev/blog/arquitectura-web",
+          en: "https://carlxs.dev/en/blog/arquitectura-web",
+          "x-default": "https://carlxs.dev/blog/arquitectura-web",
+        },
+      },
+      openGraph: {
+        locale: "es_PE",
+        alternateLocale: ["en_US"],
+        url: "https://carlxs.dev/blog/arquitectura-web",
+      },
+    });
+
+    expect(buildPostSeo(post.slug, "en", post)).toMatchObject({
+      title: "Maintainable web architecture | DEV_LOG · CARLXSDEV",
+      description: "How to build web products that stay maintainable.",
+      alternates: {
+        canonical: "https://carlxs.dev/en/blog/arquitectura-web",
+        languages: {
+          es: "https://carlxs.dev/blog/arquitectura-web",
+          en: "https://carlxs.dev/en/blog/arquitectura-web",
+          "x-default": "https://carlxs.dev/blog/arquitectura-web",
+        },
+      },
+      openGraph: {
+        locale: "en_US",
+        alternateLocale: ["es_PE"],
+        url: "https://carlxs.dev/en/blog/arquitectura-web",
+      },
+    });
+  });
+});
+
+describe("profile JSON-LD", () => {
+  it("returns a localized, absolute three-entity graph without service claims", () => {
+    const graph = buildProfileGraph("en");
+    const entities = graph["@graph"];
+
+    expect(entities).toHaveLength(3);
+    expect(entities.map((entity) => entity["@type"])).toEqual([
+      "WebSite",
+      "ProfilePage",
+      "Person",
+    ]);
+    expect(entities).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          "@id": "https://carlxs.dev/#website",
+          url: "https://carlxs.dev/",
+        }),
+        expect.objectContaining({
+          "@id": "https://carlxs.dev/en#profile",
+          url: "https://carlxs.dev/en",
+          inLanguage: "en",
+          mainEntity: { "@id": "https://carlxs.dev/#carlos-alvarez-ponce" },
+        }),
+        expect.objectContaining({
+          "@id": "https://carlxs.dev/#carlos-alvarez-ponce",
+          address: expect.objectContaining({
+            addressLocality: "Lima",
+            addressCountry: "PE",
+          }),
+          areaServed: expect.arrayContaining([
+            expect.objectContaining({ name: "Lima, Peru" }),
+            expect.objectContaining({ name: "Remote" }),
+          ]),
+        }),
+      ])
+    );
+    expect(JSON.stringify(graph)).not.toContain("OfferCatalog");
+    expect(JSON.stringify(graph)).not.toContain("Service");
+
+    for (const entity of entities) {
+      expect(entity["@id"]).toMatch(/^https:\/\//);
+    }
+  });
+});
+
+describe("sitemap", () => {
+  it("builds reciprocal home and post entries without fabricated modification times", () => {
+    const entries = buildSitemap(["arquitectura-web"]);
+
+    expect(entries).toEqual([
+      {
+        url: "https://carlxs.dev/",
+        changeFrequency: "monthly",
+        priority: 1,
+        alternates: {
+          languages: {
+            es: "https://carlxs.dev/",
+            en: "https://carlxs.dev/en",
+            "x-default": "https://carlxs.dev/",
+          },
+        },
+      },
+      {
+        url: "https://carlxs.dev/en",
+        changeFrequency: "monthly",
+        priority: 0.9,
+        alternates: {
+          languages: {
+            es: "https://carlxs.dev/",
+            en: "https://carlxs.dev/en",
+            "x-default": "https://carlxs.dev/",
+          },
+        },
+      },
+      {
+        url: "https://carlxs.dev/blog/arquitectura-web",
+        changeFrequency: "monthly",
+        priority: 0.6,
+        alternates: {
+          languages: {
+            es: "https://carlxs.dev/blog/arquitectura-web",
+            en: "https://carlxs.dev/en/blog/arquitectura-web",
+            "x-default": "https://carlxs.dev/blog/arquitectura-web",
+          },
+        },
+      },
+      {
+        url: "https://carlxs.dev/en/blog/arquitectura-web",
+        changeFrequency: "monthly",
+        priority: 0.5,
+        alternates: {
+          languages: {
+            es: "https://carlxs.dev/blog/arquitectura-web",
+            en: "https://carlxs.dev/en/blog/arquitectura-web",
+            "x-default": "https://carlxs.dev/blog/arquitectura-web",
+          },
+        },
+      },
+    ]);
+    expect(entries.every((entry) => !("lastModified" in entry))).toBe(true);
+  });
+});

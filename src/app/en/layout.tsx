@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import RootDocument, { portfolioMetadata } from "@/app/RootDocument";
+import RootDocument from "@/app/RootDocument";
+import { buildHomeMetadata } from "@/lib/seo";
 import "../globals.css";
 
-export const metadata: Metadata = portfolioMetadata;
+export const metadata: Metadata = buildHomeMetadata("en");
 
 export default function EnglishLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <RootDocument language="en">{children}</RootDocument>;

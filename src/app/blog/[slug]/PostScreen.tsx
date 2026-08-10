@@ -5,16 +5,12 @@ import { PortableText, type PortableTextBlock } from "@portabletext/react";
 import { getPost } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import type { Locale } from "@/lib/portfolioConfig";
+import { buildPostSeo } from "@/lib/seo";
 
 export async function buildPostMetadata(slug: string, locale: Locale): Promise<Metadata> {
   const post = await getPost(slug);
   if (!post) return { title: "Post no encontrado - CARLXSDEV" };
-  const title = locale === "en" ? post.titleEn ?? post.title : post.title;
-  const excerpt = locale === "en" ? post.excerptEn ?? post.excerpt : post.excerpt;
-  return {
-    title: `${title} - DEV_LOG · CARLXSDEV`,
-    description: excerpt,
-  };
+  return buildPostSeo(slug, locale, post);
 }
 
 export default async function PostScreen({ slug, locale }: { slug: string; locale: Locale }) {
