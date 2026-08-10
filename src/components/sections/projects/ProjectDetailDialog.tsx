@@ -24,7 +24,7 @@ export default function ProjectDetailDialog({
   onClose,
 }: ProjectDetailDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const { setKeysLocked } = useTrack();
+  const { setNavigationLocked } = useTrack();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -34,14 +34,14 @@ export default function ProjectDetailDialog({
 
     const previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    setKeysLocked(true);
+    setNavigationLocked(true);
 
     return () => {
       if (dialog.open) dialog.close();
       document.body.style.overflow = previousBodyOverflow;
-      setKeysLocked(false);
+      setNavigationLocked(false);
     };
-  }, [project, setKeysLocked]);
+  }, [project, setNavigationLocked]);
 
   const headingId = project ? getProjectDialogHeadingId(project.id) : undefined;
   const galleryUrls = project?.galleryUrls?.filter((url) => url.trim().length > 0) ?? [];

@@ -35,7 +35,7 @@ const DPAD_BTN =
  * BEST persistido en localStorage.
  */
 export default function SnakeGame({ index, dict }: { index: number; dict: Dict["arcade"] }) {
-  const { activeIdx, xblue, setKeysLocked, reduced, playBlip } = useTrack();
+  const { activeIdx, xblue, setNavigationLocked, reduced, playBlip } = useTrack();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -130,7 +130,7 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
   const endGame = useCallback(() => {
     clearInterval(timer.current);
     timer.current = undefined;
-    setKeysLocked(false);
+    setNavigationLocked(false);
     // juice: shake del tablero + flash rojo (240ms aprox)
     if (!reduced) {
       const c = canvasRef.current;
@@ -161,7 +161,7 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
     });
     playBlip("fail");
     setStatus("over");
-  }, [playBlip, reduced, setKeysLocked]);
+  }, [playBlip, reduced, setNavigationLocked]);
 
   const step = useCallback(() => {
     const g = game.current;
@@ -221,11 +221,11 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
     setScore(0);
     setStatus("playing");
     playBlip("ok");
-    setKeysLocked(true);
+    setNavigationLocked(true);
     clearInterval(timer.current);
     timer.current = window.setInterval(step, START_SPEED);
     draw();
-  }, [draw, playBlip, setKeysLocked, spawnFood, step]);
+  }, [draw, playBlip, setNavigationLocked, spawnFood, step]);
 
   // best desde localStorage
   useEffect(() => {
@@ -297,9 +297,9 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
   useEffect(() => {
     return () => {
       clearInterval(timer.current);
-      setKeysLocked(false);
+      setNavigationLocked(false);
     };
-  }, [setKeysLocked]);
+  }, [setNavigationLocked]);
 
   return (
     <div className="m-auto flex w-full max-w-[1160px] flex-wrap items-center justify-center gap-[clamp(28px,5vw,70px)]">

@@ -24,3 +24,41 @@ export function formatPixelDate(iso: string): string {
   if (Number.isNaN(d.getTime())) return iso;
   return `${d.getUTCFullYear()}.${pad2(d.getUTCMonth() + 1)}.${pad2(d.getUTCDate())}`;
 }
+
+export type VerticalScrollState = {
+  scrollTop: number;
+  scrollHeight: number;
+  clientHeight: number;
+};
+
+export function shouldRouteWheelToTrack({
+  locked,
+  deltaX,
+  deltaY,
+  scrollContainers,
+}: {
+  locked: boolean;
+  deltaX: number;
+  deltaY: number;
+  scrollContainers: VerticalScrollState[];
+}): boolean {
+  if (locked || (deltaX === 0 && deltaY === 0)) return false;
+  if (Math.abs(deltaY) <= Math.abs(deltaX)) return true;
+
+  const canScrollNatively = scrollContainers.some(({ scrollTop, scrollHeight, clientHeight }) =>
+    deltaY > 0 ? scrollTop + clientHeight < scrollHeight - 1 : scrollTop > 1
+  );
+
+  return !canScrollNatively;
+}
+
+export function getTouchNavigationAction({
+  locked,
+  axis,
+}: {
+  locked: boolean;
+  axis: "x" | "y";
+}): "native" | "track" | "block" {
+  if (axis === "y") return "native";
+  return locked ? "block" : "track";
+}

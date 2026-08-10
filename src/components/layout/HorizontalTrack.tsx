@@ -20,6 +20,11 @@ import Grain from "@/components/fx/Grain";
 import Konami from "@/components/fx/Konami";
 import type { Dict } from "@/lib/i18n";
 import type { Locale } from "@/lib/portfolioConfig";
+import {
+  getTouchNavigationAction,
+  shouldRouteWheelToTrack,
+  type VerticalScrollState,
+} from "@/lib/utils";
 
 declare global {
   interface Window {
@@ -32,8 +37,8 @@ export interface TrackContextValue {
   activeIdx: number;
   goTo: (i: number) => void;
   goToSection: (name: string) => void;
-  /** bloquea ←/→ del track (mientras se juega Snake) */
-  setKeysLocked: (locked: boolean) => void;
+  /** bloquea teclado, wheel y touch del track mientras una UI modal tiene el control */
+  setNavigationLocked: (locked: boolean) => void;
   soundOn: boolean;
   toggleSound: () => void;
   playBlip: (kind?: "nav" | "ok" | "fail") => void;
@@ -70,7 +75,7 @@ export default function HorizontalTrack({
   const progressRef = useRef<HTMLDivElement>(null);
   const scroll = useRef({ target: 0, current: 0, max: 0, offsets: [] as number[] });
   const touch = useRef<{ x: number; y: number; base: number; axis: "x" | "y" | null } | null>(null);
-  const keysLocked = useRef(false);
+  const navigationLocked = useRef(false);
   const activeRef = useRef(0);
   const reducedRef = useRef(false);
   const exploredRef = useRef(false);
@@ -128,8 +133,9 @@ export default function HorizontalTrack({
     [goTo]
   );
 
-  const setKeysLocked = useCallback((locked: boolean) => {
-    keysLocked.current = locked;
+  const setNavigationLocked = useCallback((locked: boolean) => {
+    navigationLocked.current = locked;
+    if (locked) scroll.current.target = scroll.current.current;
   }, []);
 
   const toggleXblue = useCallback(() => setXblue((v) => !v), []);
@@ -166,7 +172,43 @@ export default function HorizontalTrack({
     const vp = viewportRef.current;
     if (!vp) return;
 
+    const verticalScrollStates = (target: EventTarget | null): VerticalScrollState[] => {
+      if (!(target instanceof Element)) return [];
+
+      const states: VerticalScrollState[] = [];
+      let element: Element | null = target;
+      while (element && vp.contains(element)) {
+        if (element instanceof HTMLElement) {
+          const { overflowY } = getComputedStyle(element);
+          if (
+            (overflowY === "auto" || overflowY === "scroll" || overflowY === "overlay") &&
+            element.scrollHeight > element.clientHeight
+          ) {
+            states.push({
+              scrollTop: element.scrollTop,
+              scrollHeight: element.scrollHeight,
+              clientHeight: element.clientHeight,
+            });
+          }
+        }
+        if (element === vp) break;
+        element = element.parentElement;
+      }
+      return states;
+    };
+
     const onWheel = (e: WheelEvent) => {
+      if (
+        !shouldRouteWheelToTrack({
+          locked: navigationLocked.current,
+          deltaX: e.deltaX,
+          deltaY: e.deltaY,
+          scrollContainers: verticalScrollStates(e.target),
+        })
+      ) {
+        return;
+      }
+
       const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       scroll.current.target = clamp(scroll.current.target + d);
       markExplored();
@@ -186,15 +228,21 @@ export default function HorizontalTrack({
         if (Math.abs(dx) > 8 || Math.abs(dy) > 8) tc.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
         else return;
       }
-      // lock de eje: los gestos verticales scrollean dentro de la sección
-      if (tc.axis === "x") {
+
+      const action = getTouchNavigationAction({
+        locked: navigationLocked.current,
+        axis: tc.axis,
+      });
+      if (action === "block") {
+        e.preventDefault();
+      } else if (action === "track") {
         scroll.current.target = clamp(tc.base - dx * 1.5);
         markExplored();
         e.preventDefault();
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (keysLocked.current) return;
+      if (navigationLocked.current) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       if (e.key === "ArrowRight") {
@@ -296,7 +344,7 @@ export default function HorizontalTrack({
       activeIdx,
       goTo,
       goToSection,
-      setKeysLocked,
+      setNavigationLocked,
       soundOn,
       toggleSound,
       playBlip,
@@ -309,7 +357,7 @@ export default function HorizontalTrack({
       activeIdx,
       goTo,
       goToSection,
-      setKeysLocked,
+      setNavigationLocked,
       soundOn,
       toggleSound,
       playBlip,

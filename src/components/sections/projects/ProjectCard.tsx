@@ -30,7 +30,7 @@ export default function ProjectCard({
             fill
             className="projects-catalog__image"
             sizes="(max-width: 767px) 92vw, (max-width: 1279px) 56vw, 760px"
-            priority={variant === "primary"}
+            loading="lazy"
           />
         ) : (
           <PixelPreview
