@@ -5,7 +5,7 @@ import PostScreen, { buildPostMetadata } from "../../../blog/[slug]/PostScreen";
 export const revalidate = 60;
 
 export async function generateStaticParams() {
-  const slugs = await getPostSlugs();
+  const slugs = await getPostSlugs("en");
   return slugs.map((slug) => ({ slug }));
 }
 

@@ -5,23 +5,23 @@ import { PortableText, type PortableTextBlock } from "@portabletext/react";
 import { getPost } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import type { Locale } from "@/lib/portfolioConfig";
-import { buildPostSeo } from "@/lib/seo";
+import { buildPostSeo, hasEnglishPostTranslation } from "@/lib/seo";
 
 export async function buildPostMetadata(slug: string, locale: Locale): Promise<Metadata> {
   const post = await getPost(slug);
-  if (!post) return { title: "Post no encontrado - CARLXSDEV" };
+  if (!post || (locale === "en" && !hasEnglishPostTranslation(post))) notFound();
   return buildPostSeo(slug, locale, post);
 }
 
 export default async function PostScreen({ slug, locale }: { slug: string; locale: Locale }) {
   const post = await getPost(slug);
-  if (!post) notFound();
+  if (!post || (locale === "en" && !hasEnglishPostTranslation(post))) notFound();
 
   const dict = getDict(locale);
   const prefix = locale === "en" ? "/en" : "";
-  const body = post.body ?? [];
+  const body = (locale === "en" ? post.bodyEn : post.body) ?? [];
   const isPlainText = body.length > 0 && typeof body[0] === "string";
-  const title = locale === "en" ? post.titleEn ?? post.title : post.title;
+  const title = locale === "en" ? post.titleEn : post.title;
 
   return (
     <div className="cx-ambient min-h-screen">

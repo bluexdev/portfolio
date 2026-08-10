@@ -46,6 +46,7 @@ const SOCIAL_IMAGE = {
   width: 864,
   height: 504,
   alt: "CARLXSDEV portfolio",
+  type: "image/png",
 };
 
 const ICONS: Metadata["icons"] = {
@@ -73,6 +74,14 @@ function localizedAlternates(urls: { es: string; en: string }, locale: Locale) {
       "x-default": urls.es,
     },
   };
+}
+
+export function hasEnglishPostTranslation(
+  post: Post
+): post is Post & Required<Pick<Post, "titleEn" | "excerptEn" | "bodyEn">> {
+  return Boolean(
+    post.titleEn?.trim() && post.excerptEn?.trim() && post.bodyEn && post.bodyEn.length > 0
+  );
 }
 
 export function buildHomeMetadata(locale: Locale): Metadata {
@@ -114,15 +123,28 @@ export function buildHomeMetadata(locale: Locale): Metadata {
 export function buildPostSeo(slug: string, locale: Locale, post: Post): Metadata {
   const copy = HOME_COPY[locale];
   const urls = postUrls(slug);
-  const title = locale === "en" ? post.titleEn ?? post.title : post.title;
-  const description = locale === "en" ? post.excerptEn ?? post.excerpt : post.excerpt;
+  const hasEnglish = hasEnglishPostTranslation(post);
+  if (locale === "en" && !hasEnglish) {
+    throw new Error("English translation incomplete");
+  }
+  const title = locale === "en" ? post.titleEn : post.title;
+  const description = locale === "en" ? post.excerptEn : post.excerpt;
   const fullTitle = `${title} | DEV_LOG · CARLXSDEV`;
+  const alternates = hasEnglish
+    ? localizedAlternates(urls, locale)
+    : {
+        canonical: urls.es,
+        languages: {
+          es: urls.es,
+          "x-default": urls.es,
+        },
+      };
 
   return {
     metadataBase: new URL(SITE_URL),
     title: fullTitle,
     description,
-    alternates: localizedAlternates(urls, locale),
+    alternates,
     openGraph: {
       title: fullTitle,
       description,
@@ -130,7 +152,7 @@ export function buildPostSeo(slug: string, locale: Locale, post: Post): Metadata
       siteName: "CARLXSDEV",
       images: [SOCIAL_IMAGE],
       locale: copy.locale,
-      alternateLocale: [copy.alternateLocale],
+      ...(hasEnglish ? { alternateLocale: [copy.alternateLocale] } : {}),
       type: "article",
     },
     twitter: {
@@ -226,7 +248,8 @@ export function buildProfileGraph(locale: Locale): ProfileGraph {
 function sitemapEntry(
   url: string,
   urls: { es: string; en: string },
-  priority: number
+  priority: number,
+  hasEnglish = true
 ): MetadataRoute.Sitemap[number] {
   return {
     url,
@@ -235,22 +258,27 @@ function sitemapEntry(
     alternates: {
       languages: {
         es: urls.es,
-        en: urls.en,
+        ...(hasEnglish ? { en: urls.en } : {}),
         "x-default": urls.es,
       },
     },
   };
 }
 
-export function buildSitemap(slugs: readonly string[]): MetadataRoute.Sitemap {
+export function buildSitemap(
+  slugs: readonly string[],
+  englishSlugs: readonly string[] = []
+): MetadataRoute.Sitemap {
+  const englishSlugSet = new Set(englishSlugs);
   return [
     sitemapEntry(HOME_URLS.es, HOME_URLS, 1),
     sitemapEntry(HOME_URLS.en, HOME_URLS, 0.9),
     ...slugs.flatMap((slug) => {
       const urls = postUrls(slug);
+      const hasEnglish = englishSlugSet.has(slug);
       return [
-        sitemapEntry(urls.es, urls, 0.6),
-        sitemapEntry(urls.en, urls, 0.5),
+        sitemapEntry(urls.es, urls, 0.6, hasEnglish),
+        ...(hasEnglish ? [sitemapEntry(urls.en, urls, 0.5)] : []),
       ];
     }),
   ];

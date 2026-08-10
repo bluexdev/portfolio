@@ -8,7 +8,7 @@ import {
   buildSitemap,
 } from "./seo";
 
-const post: Post = {
+const post: Post & { bodyEn: string[] } = {
   slug: "arquitectura-web",
   glyph: "▚",
   tag: "WEB",
@@ -18,7 +18,18 @@ const post: Post = {
   excerptEn: "How to build web products that stay maintainable.",
   publishedAt: "2026.08.10",
   readingTime: "5 MIN",
+  body: ["Contenido completo en español."],
+  bodyEn: ["Complete content in English."],
 };
+
+const untranslatedPost: Post = {
+  ...post,
+  slug: "sin-traduccion",
+  titleEn: "English title only",
+  excerptEn: "English excerpt only.",
+  body: ["Este contenido solo existe en español."],
+};
+delete (untranslatedPost as Post & { bodyEn?: string[] }).bodyEn;
 
 describe("home SEO", () => {
   it("publishes distinct localized metadata with reciprocal absolute URLs", () => {
@@ -42,6 +53,7 @@ describe("home SEO", () => {
         locale: "es_PE",
         alternateLocale: ["en_US"],
         url: "https://carlxs.dev/",
+        images: [expect.objectContaining({ type: "image/png" })],
       },
     });
     expect(english).toMatchObject({
@@ -105,6 +117,29 @@ describe("post SEO", () => {
       },
     });
   });
+
+  it("does not advertise an English alternate without a genuine localized body", () => {
+    const metadata = buildPostSeo(untranslatedPost.slug, "es", untranslatedPost);
+
+    expect(metadata).toMatchObject({
+      alternates: {
+        canonical: "https://carlxs.dev/blog/sin-traduccion",
+        languages: {
+          es: "https://carlxs.dev/blog/sin-traduccion",
+          "x-default": "https://carlxs.dev/blog/sin-traduccion",
+        },
+      },
+      openGraph: {
+        locale: "es_PE",
+        url: "https://carlxs.dev/blog/sin-traduccion",
+      },
+    });
+    expect(metadata.alternates?.languages).not.toHaveProperty("en");
+    expect(metadata.openGraph).not.toHaveProperty("alternateLocale");
+    expect(() => buildPostSeo(untranslatedPost.slug, "en", untranslatedPost)).toThrow(
+      "English translation incomplete"
+    );
+  });
 });
 
 describe("profile JSON-LD", () => {
@@ -154,7 +189,7 @@ describe("profile JSON-LD", () => {
 
 describe("sitemap", () => {
   it("builds reciprocal home and post entries without fabricated modification times", () => {
-    const entries = buildSitemap(["arquitectura-web"]);
+    const entries = buildSitemap(["arquitectura-web"], ["arquitectura-web"]);
 
     expect(entries).toEqual([
       {
@@ -207,5 +242,23 @@ describe("sitemap", () => {
       },
     ]);
     expect(entries.every((entry) => !("lastModified" in entry))).toBe(true);
+  });
+
+  it("omits untranslated English post URLs and alternates", () => {
+    expect(buildSitemap(["sin-traduccion"], [])).toEqual([
+      expect.objectContaining({ url: "https://carlxs.dev/" }),
+      expect.objectContaining({ url: "https://carlxs.dev/en" }),
+      {
+        url: "https://carlxs.dev/blog/sin-traduccion",
+        changeFrequency: "monthly",
+        priority: 0.6,
+        alternates: {
+          languages: {
+            es: "https://carlxs.dev/blog/sin-traduccion",
+            "x-default": "https://carlxs.dev/blog/sin-traduccion",
+          },
+        },
+      },
+    ]);
   });
 });

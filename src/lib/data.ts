@@ -3,6 +3,7 @@ import { FALLBACK_HOME, FALLBACK_POSTS, FALLBACK_SETTINGS } from "./content";
 import type { Achievement, HomeData, Post, Project, SiteSettings } from "./types";
 import { formatPixelDate, hashSeed } from "./utils";
 import { mergeProjectsById, sanitizeProjectCategories } from "./projectCatalog";
+import { hasEnglishPostTranslation } from "./seo";
 import { getClient, sanityEnabled } from "@/sanity/lib/client";
 import { HOME, POST_BY_SLUG, POST_SLUGS } from "@/sanity/lib/queries";
 
@@ -46,6 +47,7 @@ interface RawPost {
   excerpt?: string;
   excerptEn?: string;
   body?: PortableTextBlock[];
+  bodyEn?: PortableTextBlock[];
   publishedAt?: string;
   readingTime?: string;
   coverUrl?: string | null;
@@ -139,6 +141,7 @@ function mapPost(p: RawPost): Post {
     readingTime: p.readingTime ?? "",
     coverUrl: p.coverUrl ?? null,
     body: p.body,
+    bodyEn: p.bodyEn,
   };
 }
 
@@ -206,14 +209,25 @@ export async function getHomeData(): Promise<HomeData> {
   }
 }
 
-export async function getPostSlugs(): Promise<string[]> {
-  if (!sanityEnabled) return FALLBACK_POSTS.map((p) => p.slug);
-  try {
-    const slugs = await getClient().fetch<string[]>(POST_SLUGS);
-    return slugs.length ? slugs : FALLBACK_POSTS.map((p) => p.slug);
-  } catch {
-    return FALLBACK_POSTS.map((p) => p.slug);
+export async function getPostSlugs(locale: "es" | "en" = "es"): Promise<string[]> {
+  let slugs: string[];
+  if (!sanityEnabled) {
+    slugs = FALLBACK_POSTS.map((p) => p.slug);
+  } else {
+    try {
+      const sanitySlugs = await getClient().fetch<string[]>(POST_SLUGS);
+      slugs = sanitySlugs.length ? sanitySlugs : FALLBACK_POSTS.map((p) => p.slug);
+    } catch {
+      slugs = FALLBACK_POSTS.map((p) => p.slug);
+    }
   }
+
+  if (locale === "es") return slugs;
+
+  const posts = await Promise.all(slugs.map((slug) => getPost(slug)));
+  return posts
+    .filter((post): post is Post => post !== null && hasEnglishPostTranslation(post))
+    .map((post) => post.slug);
 }
 
 export async function getPost(slug: string): Promise<Post | null> {

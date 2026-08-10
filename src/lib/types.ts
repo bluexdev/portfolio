@@ -67,6 +67,7 @@ export interface Post {
   readingTime: string;
   coverUrl?: string | null;
   body?: PortableTextBlock[] | string[];
+  bodyEn?: PortableTextBlock[] | string[];
 }
 
 export interface Experience {

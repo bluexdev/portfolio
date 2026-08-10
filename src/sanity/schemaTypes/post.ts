@@ -86,6 +86,13 @@ const post = defineType({
       group: "english",
     }),
     defineField({
+      name: "bodyEn",
+      title: "Cuerpo (EN)",
+      type: "array",
+      group: "english",
+      of: [defineArrayMember({ type: "block" })],
+    }),
+    defineField({
       name: "publishedAt",
       title: "Fecha de publicacion",
       type: "datetime",

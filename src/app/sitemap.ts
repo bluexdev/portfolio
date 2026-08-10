@@ -4,5 +4,6 @@ import { buildSitemap } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const slugs = await getPostSlugs();
-  return buildSitemap(slugs);
+  const englishSlugs = await getPostSlugs("en");
+  return buildSitemap(slugs, englishSlugs);
 }
