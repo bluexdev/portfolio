@@ -11,6 +11,7 @@ import {
   normalizeProjectIndex,
   resolveProjectCategoryKey,
   sanitizeProjectCategories,
+  selectProjectFocusTarget,
   stepProjectIndex,
 } from "./projectCatalog";
 import type { Project } from "./types";
@@ -59,6 +60,20 @@ const projects: Project[] = [
     galleryUrls: ["/blue-ios-1.png"],
   },
 ];
+
+type FocusTargetFixture = {
+  name: string;
+  isConnected: boolean;
+  disabled?: boolean;
+  getClientRects: () => { length: number };
+};
+
+const visibleFallback: FocusTargetFixture = {
+  name: "primary fallback",
+  isConnected: true,
+  disabled: false,
+  getClientRects: () => ({ length: 1 }),
+};
 
 describe("projectCatalog", () => {
   it("ships eight categorized fallback projects with verified media", () => {
@@ -128,6 +143,38 @@ describe("projectCatalog", () => {
       "project-detail-title-blue-ios-2026"
     );
     expect(getProjectDialogHeadingId("***")).toBe("project-detail-title-project");
+  });
+
+  it("falls back when the exact dialog trigger is disconnected", () => {
+    const disconnected = {
+      ...visibleFallback,
+      name: "disconnected exact",
+      isConnected: false,
+    };
+
+    expect(selectProjectFocusTarget(disconnected, [visibleFallback])).toBe(visibleFallback);
+  });
+
+  it("falls back when the exact dialog trigger is disabled", () => {
+    const disabled = { ...visibleFallback, name: "disabled exact", disabled: true };
+
+    expect(selectProjectFocusTarget(disabled, [visibleFallback])).toBe(visibleFallback);
+  });
+
+  it("falls back when the exact dialog trigger is hidden", () => {
+    const hidden = {
+      ...visibleFallback,
+      name: "hidden exact",
+      getClientRects: () => ({ length: 0 }),
+    };
+
+    expect(selectProjectFocusTarget(hidden, [visibleFallback])).toBe(visibleFallback);
+  });
+
+  it("keeps the exact dialog trigger when it remains focusable", () => {
+    const exact = { ...visibleFallback, name: "exact trigger" };
+
+    expect(selectProjectFocusTarget(exact, [visibleFallback])).toBe(exact);
   });
 
   it("keeps local project presentation fields when CMS omits them", () => {

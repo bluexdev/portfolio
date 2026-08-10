@@ -8,6 +8,7 @@ import {
   filterProjects,
   getProjectCatalogAriaIds,
   normalizeProjectIndex,
+  selectProjectFocusTarget,
   stepProjectIndex,
 } from "@/lib/projectCatalog";
 import type { Project, ProjectCategory } from "@/lib/types";
@@ -45,6 +46,8 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const primaryTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const catalogRegionRef = useRef<HTMLDivElement | null>(null);
   const focusRestoreFrameRef = useRef<number | null>(null);
   const isClosingDetailRef = useRef(false);
   const filtered = useMemo(() => filterProjects(projects, category), [projects, category]);
@@ -61,17 +64,6 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
       }
     };
   }, []);
-
-  const handleCategoryChange = (nextCategory: ProjectCategory) => {
-    if (nextCategory === category) return;
-
-    setCategory(nextCategory);
-    setActiveIndex(0);
-    setSelectedProject(null);
-    triggerRef.current = null;
-    portfolioTrack("Project Category", { category: nextCategory });
-    playBlip("nav");
-  };
 
   const navigate = (direction: -1 | 1) => {
     const nextIndex = stepProjectIndex(currentIndex, direction, filtered.length);
@@ -109,14 +101,34 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
     setSelectedProject(null);
     focusRestoreFrameRef.current = requestAnimationFrame(() => {
       focusRestoreFrameRef.current = null;
-      triggerRef.current?.focus();
+      selectProjectFocusTarget<HTMLElement>(triggerRef.current, [
+        primaryTriggerRef.current,
+        catalogRegionRef.current,
+      ])?.focus();
       triggerRef.current = null;
       isClosingDetailRef.current = false;
     });
   }, [playBlip, selectedProject]);
 
+  const handleCategoryChange = (nextCategory: ProjectCategory) => {
+    if (nextCategory === category) return;
+
+    if (selectedProject) closeDetail();
+    setCategory(nextCategory);
+    setActiveIndex(0);
+    portfolioTrack("Project Category", { category: nextCategory });
+    playBlip("nav");
+  };
+
   return (
-    <div className="projects-catalog" data-selected-project={selectedProject?.id}>
+    <div
+      ref={catalogRegionRef}
+      className="projects-catalog"
+      data-selected-project={selectedProject?.id}
+      role="region"
+      aria-label={dict.proyectos.label}
+      tabIndex={-1}
+    >
       <ProjectFilters
         active={category}
         counts={counts}
@@ -139,6 +151,7 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
                 project={currentProject}
                 variant="primary"
                 detailLabel={dict.proyectos.openDetail}
+                detailTriggerRef={primaryTriggerRef}
                 onOpenDetail={(trigger) => openDetail(currentProject, trigger)}
               />
             </div>

@@ -24,6 +24,29 @@ export function getProjectDialogHeadingId(projectId: string): string {
   return `project-detail-title-${safeProjectId || "project"}`;
 }
 
+export type ProjectFocusTarget = {
+  isConnected: boolean;
+  disabled?: boolean;
+  getClientRects: () => { length: number };
+};
+
+export function selectProjectFocusTarget<Target extends ProjectFocusTarget>(
+  exact: Target | null,
+  fallbacks: readonly (Target | null)[]
+): Target | null {
+  for (const target of [exact, ...fallbacks]) {
+    if (
+      target?.isConnected &&
+      target.disabled !== true &&
+      target.getClientRects().length > 0
+    ) {
+      return target;
+    }
+  }
+
+  return null;
+}
+
 export const PROJECT_MEDIA = {
   "blue-ios": {
     hero: "/projects/blue-ios/voice.webp",

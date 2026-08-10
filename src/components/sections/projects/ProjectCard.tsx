@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type { Ref } from "react";
 import PixelPreview from "@/components/fx/PixelPreview";
 import type { Project } from "@/lib/types";
 
@@ -8,6 +9,7 @@ export type ProjectCardProps = {
   project: Project;
   variant: "primary" | "secondary";
   detailLabel: string;
+  detailTriggerRef?: Ref<HTMLButtonElement>;
   onOpenDetail: (trigger: HTMLButtonElement) => void;
 };
 
@@ -15,6 +17,7 @@ export default function ProjectCard({
   project,
   variant,
   detailLabel,
+  detailTriggerRef,
   onOpenDetail,
 }: ProjectCardProps) {
   return (
@@ -51,8 +54,10 @@ export default function ProjectCard({
           ))}
         </div>
         <button
+          ref={detailTriggerRef}
           type="button"
           className="projects-catalog__detail"
+          data-project-detail-trigger={variant}
           onClick={(event) => onOpenDetail(event.currentTarget)}
         >
           {detailLabel}
