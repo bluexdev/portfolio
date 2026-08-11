@@ -92,6 +92,7 @@ describe("portfolioConfig", () => {
       "PERFIL",
       "TRAYECTO",
       "STACK",
+      "SERVICIOS",
       "PROYECTOS",
       "ARCADE",
       "CONTACTO",
@@ -103,6 +104,7 @@ describe("portfolioConfig", () => {
     const localized = localizeHomeData(baseHome, "en");
 
     expect(getVisibleSections(localized.settings, "en")).toContain("PROJECTS");
+    expect(getVisibleSections(localized.settings, "en")).toContain("SERVICES");
     expect(localized.settings.availabilityText).toBe("Available");
     expect(localized.settings.location).toBe("Lima, Peru");
     expect(localized.projects[0].summary).toBe("English summary");

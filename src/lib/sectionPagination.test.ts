@@ -40,6 +40,22 @@ describe("sectionPagination", () => {
     expect(pagination.getBlogPageSize(1440)).toBe(3);
   });
 
+  it("shows one, two, or three service cards without horizontal rails", async () => {
+    const pagination = (await import("./sectionPagination")) as typeof import("./sectionPagination") & {
+      getServicesPageSize?: (viewportWidth: number) => number;
+    };
+
+    expect(pagination.getServicesPageSize).toBeTypeOf("function");
+    if (!pagination.getServicesPageSize) return;
+
+    expect(pagination.getServicesPageSize(390)).toBe(1);
+    expect(pagination.getServicesPageSize(767)).toBe(1);
+    expect(pagination.getServicesPageSize(768)).toBe(2);
+    expect(pagination.getServicesPageSize(1199)).toBe(2);
+    expect(pagination.getServicesPageSize(1200)).toBe(3);
+    expect(pagination.getServicesPageSize(1440)).toBe(3);
+  });
+
   it("clamps a requested page to the available range", () => {
     expect(clampPageIndex(-2, 9, 4)).toBe(0);
     expect(clampPageIndex(8, 9, 4)).toBe(2);

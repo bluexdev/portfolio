@@ -8,6 +8,7 @@ import {
   buildSitemap,
   hasEnglishPostTranslation,
 } from "./seo";
+import { getServices } from "./services";
 
 const post: Post & { bodyEn: string[] } = {
   slug: "arquitectura-web",
@@ -200,15 +201,16 @@ describe("post SEO", () => {
 });
 
 describe("profile JSON-LD", () => {
-  it("returns a localized, absolute three-entity graph without service claims", () => {
+  it("returns a localized graph with an OfferCatalog that exactly mirrors visible services", () => {
     const graph = buildProfileGraph("en");
     const entities = graph["@graph"];
 
-    expect(entities).toHaveLength(3);
+    expect(entities).toHaveLength(4);
     expect(entities.map((entity) => entity["@type"])).toEqual([
       "WebSite",
       "ProfilePage",
       "Person",
+      "OfferCatalog",
     ]);
     expect(entities).toEqual(
       expect.arrayContaining([
@@ -235,8 +237,26 @@ describe("profile JSON-LD", () => {
         }),
       ])
     );
-    expect(JSON.stringify(graph)).not.toContain("OfferCatalog");
-    expect(JSON.stringify(graph)).not.toContain("Service");
+
+    const catalog = entities.find(({ "@type": type }) => type === "OfferCatalog") as
+      | (typeof entities)[number]
+      | undefined;
+    expect(catalog).toMatchObject({
+      "@id": "https://carlxs.dev/#services",
+      name: "Software development services",
+    });
+    expect(catalog?.itemListElement).toEqual(
+      getServices("en").map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          "@id": `https://carlxs.dev/#service-${service.id}`,
+          name: service.title,
+          description: service.summary,
+          provider: { "@id": "https://carlxs.dev/#carlos-alvarez-ponce" },
+        },
+      }))
+    );
 
     for (const entity of entities) {
       expect(entity["@id"]).toMatch(/^https:\/\//);

@@ -12,12 +12,13 @@ export function localePath(locale: Locale, path = ""): string {
 }
 
 export interface Dict {
-  /** nombres de las 8 secciones, en orden (la page filtra opcionales) */
+  /** nombres de las secciones, en orden (la page filtra opcionales) */
   names: {
     inicio: string;
     perfil: string;
     trayecto: string;
     stack: string;
+    servicios: string;
     proyectos: string;
     arcade: string;
     blog: string;
@@ -33,6 +34,8 @@ export interface Dict {
   hero: {
     tag: string;
     sub: string;
+    positioning: string;
+    ctaServices: string;
     ctaProjects: string;
     ctaArcade: string;
     ctaContact: string;
@@ -58,6 +61,16 @@ export interface Dict {
     achievementsTab: string;
   };
   stack: { label: string; titleLead: string; titleAccent: string };
+  servicios: {
+    label: string;
+    titleLead: string;
+    titleAccent: string;
+    intro: string;
+    evidence: string;
+    whatsapp: string;
+    email: string;
+    projectLink: string;
+  };
   proyectos: {
     label: string;
     title: ReactNode;
@@ -148,6 +161,12 @@ export function getDenseSectionCopy(dict: Dict): DenseSectionCopy {
   };
 }
 
+export type ServicesSectionCopy = Pick<Dict, "pager" | "servicios">;
+
+export function getServicesSectionCopy(dict: Dict): ServicesSectionCopy {
+  return { pager: dict.pager, servicios: dict.servicios };
+}
+
 export type ContactSectionCopy = Dict["contacto"];
 
 export function getContactSectionCopy(dict: Dict): ContactSectionCopy {
@@ -160,6 +179,7 @@ const es: Dict = {
     perfil: "PERFIL",
     trayecto: "TRAYECTO",
     stack: "STACK",
+    servicios: "SERVICIOS",
     proyectos: "PROYECTOS",
     arcade: "ARCADE",
     blog: "BLOG",
@@ -180,6 +200,9 @@ const es: Dict = {
   hero: {
     tag: "CARLOS ALVAREZ PONCE",
     sub: "FULL STACK DEVELOPER · FOUNDER @ XBLUE · AI / AUTOMATION · LIMA, PE",
+    positioning:
+      "Desarrollo software en Lima, Perú, para empresas y equipos, con disponibilidad para proyectos locales y trabajo remoto en Latinoamérica e internacionalmente.",
+    ctaServices: "[ SERVICIOS ]",
     ctaProjects: "[ PROYECTOS ]",
     ctaArcade: "[ ARCADE ]",
     ctaContact: "[ CONTACTO ]",
@@ -240,6 +263,16 @@ const es: Dict = {
     label: "// STACK_TÉCNICO",
     titleLead: "EL",
     titleAccent: "ARSENAL",
+  },
+  servicios: {
+    label: "// SERVICIOS",
+    titleLead: "SERVICIOS",
+    titleAccent: "_DISPONIBLES",
+    intro: "Soluciones respaldadas por sistemas y productos que puedes revisar en este portfolio.",
+    evidence: "PROYECTOS RELACIONADOS",
+    whatsapp: "HABLEMOS POR WHATSAPP ↗",
+    email: "ESCRÍBEME ↗",
+    projectLink: "Ver proyecto relacionado",
   },
   proyectos: {
     label: "// PROYECTOS",
@@ -355,6 +388,7 @@ const en: Dict = {
     perfil: "PROFILE",
     trayecto: "JOURNEY",
     stack: "STACK",
+    servicios: "SERVICES",
     proyectos: "PROJECTS",
     arcade: "ARCADE",
     blog: "BLOG",
@@ -375,6 +409,9 @@ const en: Dict = {
   hero: {
     tag: "CARLOS ALVAREZ PONCE",
     sub: "FULL STACK DEVELOPER · FOUNDER @ XBLUE · AI / AUTOMATION · LIMA, PE",
+    positioning:
+      "I build software from Lima, Peru, for companies and teams, available for local projects and remote work across Latin America and internationally.",
+    ctaServices: "[ SERVICES ]",
     ctaProjects: "[ PROJECTS ]",
     ctaArcade: "[ ARCADE ]",
     ctaContact: "[ CONTACT ]",
@@ -435,6 +472,16 @@ const en: Dict = {
     label: "// TECH_STACK",
     titleLead: "THE",
     titleAccent: "ARSENAL",
+  },
+  servicios: {
+    label: "// SERVICES",
+    titleLead: "AVAILABLE",
+    titleAccent: "_SERVICES",
+    intro: "Solutions backed by systems and products you can review throughout this portfolio.",
+    evidence: "RELATED PROJECTS",
+    whatsapp: "LET'S TALK ON WHATSAPP ↗",
+    email: "EMAIL ME ↗",
+    projectLink: "View related project",
   },
   proyectos: {
     label: "// PROJECTS",

@@ -123,6 +123,16 @@ describe("Contacto compact summary and details dialog", () => {
     expect(container.querySelector(`a[href='${settings.linkedin}']`)?.textContent).toContain("LINKEDIN");
   });
 
+  it("ignores the obsolete flag but never renders an invalid LinkedIn destination", () => {
+    expect(settings.showLinkedinCta).toBe(false);
+    expect(container.querySelector(`a[href='${settings.linkedin}']`)).not.toBeNull();
+
+    act(() =>
+      root.render(<Contacto index={0} settings={{ ...settings, linkedin: "linkedin.com/in/carlos" }} copy={copy} />)
+    );
+    expect(container.textContent).not.toContain("LINKEDIN");
+  });
+
   it("opens complete contact.json details, moves focus, closes, and restores its trigger", () => {
     const trigger = Array.from(container.querySelectorAll<HTMLButtonElement>("button")).find(
       (button) => button.textContent === copy.details

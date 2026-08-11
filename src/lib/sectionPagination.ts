@@ -62,6 +62,12 @@ export function getBlogPageSize(viewportWidth: number): number {
   return 3;
 }
 
+export function getServicesPageSize(viewportWidth: number): number {
+  if (viewportWidth < MOBILE_BREAKPOINT) return 1;
+  if (viewportWidth < DESKTOP_BREAKPOINT) return 2;
+  return 3;
+}
+
 export function getPageStatusLabel(currentPage: number, pageCount: number, template: string): string {
   const current = Math.max(0, Math.floor(currentPage)) + 1;
   const total = Math.max(1, Math.floor(pageCount));

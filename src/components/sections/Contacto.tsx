@@ -13,6 +13,15 @@ const CTA_CLASS =
   "contact-section__cta border border-electric bg-transparent font-mono text-[11px] tracking-[.12em] text-sky no-underline transition-all duration-200 hover:border-cyan hover:text-cyan hover:shadow-[0_0_22px_rgba(0,255,255,.25)]";
 const DIALOG_LINK_CLASS = "contact-dialog__value text-cyan no-underline hover:underline";
 
+function validLinkedInUrl(value: string) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && (url.hostname === "linkedin.com" || url.hostname.endsWith(".linkedin.com"));
+  } catch {
+    return false;
+  }
+}
+
 export default function Contacto({
   index,
   settings,
@@ -30,6 +39,7 @@ export default function Contacto({
   const dialogTitleId = useId();
   const waUrl = whatsappUrl(settings);
   const waDisplay = waUrl.replace("https://", "");
+  const linkedInUrl = validLinkedInUrl(settings.linkedin) ? settings.linkedin : null;
   const closeDetails = useCallback(() => setDetailsOpen(false), []);
 
   useEffect(() => {
@@ -97,16 +107,18 @@ export default function Contacto({
             >
               {copy.whatsapp}
             </AnalyticsLink>
-            <AnalyticsLink
-              href={settings.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              event="External Link"
-              eventProps={{ target: "linkedin", place: "contact" }}
-              className={CTA_CLASS}
-            >
-              {copy.linkedin}
-            </AnalyticsLink>
+            {linkedInUrl && (
+              <AnalyticsLink
+                href={linkedInUrl}
+                target="_blank"
+                rel="noreferrer"
+                event="External Link"
+                eventProps={{ target: "linkedin", place: "contact" }}
+                className={CTA_CLASS}
+              >
+                {copy.linkedin}
+              </AnalyticsLink>
+            )}
             <AnalyticsLink
               href={settings.github}
               target="_blank"
@@ -195,13 +207,15 @@ export default function Contacto({
                 </AnalyticsLink>
                 <span>,</span>
               </div>
-              <div className="contact-dialog__row">
-                <span>&quot;linkedin&quot;:</span>
-                <AnalyticsLink href={settings.linkedin} target="_blank" rel="noreferrer" event="External Link" eventProps={{ target: "linkedin", place: "dialog" }} className={DIALOG_LINK_CLASS}>
-                  &quot;{settings.linkedin}&quot;
-                </AnalyticsLink>
-                <span>,</span>
-              </div>
+              {linkedInUrl && (
+                <div className="contact-dialog__row">
+                  <span>&quot;linkedin&quot;:</span>
+                  <AnalyticsLink href={linkedInUrl} target="_blank" rel="noreferrer" event="External Link" eventProps={{ target: "linkedin", place: "dialog" }} className={DIALOG_LINK_CLASS}>
+                    &quot;{linkedInUrl}&quot;
+                  </AnalyticsLink>
+                  <span>,</span>
+                </div>
+              )}
               <div className="contact-dialog__row">
                 <span>&quot;github&quot;:</span>
                 <AnalyticsLink href={settings.github} target="_blank" rel="noreferrer" event="External Link" eventProps={{ target: "github", place: "dialog" }} className={DIALOG_LINK_CLASS}>

@@ -2,6 +2,7 @@ import type { Metadata, MetadataRoute } from "next";
 import { FALLBACK_SETTINGS } from "./content";
 import type { Locale } from "./portfolioConfig";
 import type { Post } from "./types";
+import { getServices } from "./services";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://carlxs.dev").replace(
   /\/$/,
@@ -182,7 +183,7 @@ export function buildPostSeo(slug: string, locale: Locale, post: Post): Metadata
 
 type ProfileEntity = Record<string, unknown> & {
   "@id": string;
-  "@type": "WebSite" | "ProfilePage" | "Person";
+  "@type": "WebSite" | "ProfilePage" | "Person" | "OfferCatalog";
 };
 
 export type ProfileGraph = {
@@ -252,6 +253,24 @@ export function buildProfileGraph(locale: Locale): ProfileGraph {
           "AI automation",
           "APIs and integrations",
         ],
+      },
+      {
+        "@type": "OfferCatalog",
+        "@id": `${SITE_URL}/#services`,
+        name:
+          locale === "es"
+            ? "Servicios de desarrollo de software"
+            : "Software development services",
+        itemListElement: getServices(locale).map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            "@id": `${SITE_URL}/#service-${service.id}`,
+            name: service.title,
+            description: service.summary,
+            provider: { "@id": PERSON_ID },
+          },
+        })),
       },
     ],
   };

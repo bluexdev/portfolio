@@ -1,6 +1,6 @@
-import GoButton from "@/components/fx/GoButton";
-import Scramble from "@/components/fx/Scramble";
-import type { Dict } from "@/lib/i18n";
+import GoButton from "../fx/GoButton";
+import Scramble from "../fx/Scramble";
+import type { Dict } from "../../lib/i18n";
 
 const FLOATERS = [
   { className: "left-[9%] top-[18%] size-[18px] bg-electric shadow-[0_0_18px_#0047FF]", anim: "cxd-float 5s ease-in-out infinite" },
@@ -10,7 +10,7 @@ const FLOATERS = [
 ];
 
 const CTA_BASE =
-  "cursor-pointer px-6 py-[15px] font-mono text-xs tracking-[.16em] transition-all duration-200";
+  "inline-flex min-h-11 cursor-pointer items-center justify-center px-6 py-3 font-mono text-xs tracking-[.16em] transition-all duration-200";
 
 export default function Hero({ dict }: { dict: Dict }) {
   return (
@@ -36,11 +36,21 @@ export default function Hero({ dict }: { dict: Dict }) {
         <div className="mt-[34px] font-mono text-[clamp(10px,1.5vw,14px)] tracking-[.22em] text-white/55">
           {dict.hero.sub}
         </div>
-        <div className="mt-[42px] flex flex-wrap justify-center gap-3.5">
+        <p className="mx-auto mt-5 max-w-[720px] text-pretty text-[clamp(13px,1.5vw,16px)] leading-relaxed text-white/65">
+          {dict.hero.positioning}
+        </p>
+        <div className="mt-[clamp(22px,4vh,42px)] flex flex-wrap justify-center gap-3.5">
+          <GoButton
+            section={dict.names.servicios}
+            eventLabel="services"
+            className={`${CTA_BASE} border border-cyan bg-cyan font-bold text-ink shadow-[0_0_24px_rgba(0,255,255,.42)] hover:bg-white hover:shadow-[0_0_34px_rgba(0,255,255,.62)]`}
+          >
+            {dict.hero.ctaServices}
+          </GoButton>
           <GoButton
             section={dict.names.proyectos}
             eventLabel="projects"
-            className={`${CTA_BASE} border border-cyan bg-cyan font-bold text-ink shadow-[0_0_24px_rgba(0,255,255,.42)] hover:bg-white hover:shadow-[0_0_34px_rgba(0,255,255,.62)]`}
+            className={`${CTA_BASE} border border-white/18 bg-transparent text-white/60 hover:border-cyan hover:text-cyan hover:shadow-glow`}
           >
             {dict.hero.ctaProjects}
           </GoButton>
