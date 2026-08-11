@@ -154,7 +154,7 @@ describe("projectCatalog", () => {
   });
 
   it("keeps generated covers separate from real project screenshots", () => {
-    expect(PROJECT_MEDIA["blue-ios"].cover).toBe("/projects/blue-ios/cover-v2.webp");
+    expect(PROJECT_MEDIA["blue-ios"].cover).toBe("/projects/blue-ios/cover-v3.webp");
     expect(PROJECT_MEDIA["blue-ios"].gallery).toEqual([
       "/projects/blue-ios/voice.webp",
       "/projects/blue-ios/chat.webp",
