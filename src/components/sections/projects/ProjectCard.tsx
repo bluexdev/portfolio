@@ -5,7 +5,7 @@ import type { Ref } from "react";
 import PixelPreview from "@/components/fx/PixelPreview";
 import { getBlueProjectScreenAlts, PROJECT_MEDIA } from "@/lib/projectCatalog";
 import type { Project } from "@/lib/types";
-import { BlueProjectPair } from "./BlueProjectMedia";
+import { BlueProjectCover } from "./BlueProjectMedia";
 
 export type ProjectCardProps = {
   project: Project;
@@ -28,9 +28,9 @@ export default function ProjectCard({
     <article className={`projects-catalog__card projects-catalog__card--${variant}`}>
       <div className="projects-catalog__media">
         {project.id === "blue-ios" && variant === "primary" ? (
-          <BlueProjectPair
-            sources={PROJECT_MEDIA["blue-ios"].card}
-            alts={getBlueProjectScreenAlts(project.name, blueScreenLabels)}
+          <BlueProjectCover
+            src={PROJECT_MEDIA["blue-ios"].card[0]}
+            alt={getBlueProjectScreenAlts(project.name, blueScreenLabels)[0]}
           />
         ) : project.heroUrl ? (
           <Image

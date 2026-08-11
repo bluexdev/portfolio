@@ -50,6 +50,14 @@ export function BlueProjectPair({
   );
 }
 
+export function BlueProjectCover({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className={styles.cover}>
+      <IPhoneFrame src={src} alt={alt} sizes="(max-width: 767px) 32vw, 190px" />
+    </div>
+  );
+}
+
 export function BlueProjectGalleryFrame({
   src,
   alt,

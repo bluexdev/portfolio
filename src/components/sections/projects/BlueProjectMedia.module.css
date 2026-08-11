@@ -72,6 +72,21 @@
   height: 100%;
 }
 
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  background:
+    radial-gradient(circle at 50% 42%, rgb(0 191 255 / 0.16), transparent 38%),
+    linear-gradient(135deg, #080d17 0%, #03060c 100%);
+}
+
+.cover .frame {
+  height: 96%;
+}
+
 .galleryFrame {
   display: grid;
   width: 100%;
@@ -107,6 +122,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .cover .frame {
+    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 420ms ease;
+  }
+
+  .cover:hover .frame {
+    transform: translateY(-2%);
+    filter: drop-shadow(0 0 16px rgb(0 191 255 / 0.24));
+  }
+
   .pair .frame {
     transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 420ms ease;
   }
