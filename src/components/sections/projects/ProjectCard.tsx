@@ -3,7 +3,7 @@
 import Image from "next/image";
 import type { Ref } from "react";
 import PixelPreview from "@/components/fx/PixelPreview";
-import { PROJECT_MEDIA } from "@/lib/projectCatalog";
+import { getBlueProjectScreenAlts, PROJECT_MEDIA } from "@/lib/projectCatalog";
 import type { Project } from "@/lib/types";
 import { BlueProjectPair } from "./BlueProjectMedia";
 
@@ -11,6 +11,7 @@ export type ProjectCardProps = {
   project: Project;
   variant: "primary" | "secondary";
   detailLabel: string;
+  blueScreenLabels: readonly [string, string];
   detailTriggerRef?: Ref<HTMLButtonElement>;
   onOpenDetail: (trigger: HTMLButtonElement) => void;
 };
@@ -19,6 +20,7 @@ export default function ProjectCard({
   project,
   variant,
   detailLabel,
+  blueScreenLabels,
   detailTriggerRef,
   onOpenDetail,
 }: ProjectCardProps) {
@@ -26,7 +28,10 @@ export default function ProjectCard({
     <article className={`projects-catalog__card projects-catalog__card--${variant}`}>
       <div className="projects-catalog__media">
         {project.id === "blue-ios" && variant === "primary" ? (
-          <BlueProjectPair sources={PROJECT_MEDIA["blue-ios"].card} alt={project.name} />
+          <BlueProjectPair
+            sources={PROJECT_MEDIA["blue-ios"].card}
+            alts={getBlueProjectScreenAlts(project.name, blueScreenLabels)}
+          />
         ) : project.heroUrl ? (
           <Image
             src={project.heroUrl}

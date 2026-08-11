@@ -78,6 +78,8 @@ const projectCopyFixture: Dict["proyectos"] = {
   heroPlaceholder: "IMAGEN PRINCIPAL",
   imgPlaceholder: "IMAGEN",
   impactLabel: "// IMPACTO",
+  blueVoiceScreen: "pantalla de voz",
+  blueChatScreen: "pantalla de chat",
   categories: {
     featured: "DESTACADOS",
     mobile: "MOBILE",
@@ -154,6 +156,27 @@ describe("projectCatalog", () => {
     expect(PROJECT_MEDIA["blue-ios"].card).toEqual([
       "/projects/blue-ios/voice.webp",
       "/projects/blue-ios/chat.webp",
+    ]);
+  });
+
+  it("builds localized Blue screen alt copy for Spanish and English catalogs", () => {
+    const getBlueProjectScreenAlts = (
+      projectCatalogModule as unknown as {
+        getBlueProjectScreenAlts?: (
+          projectName: string,
+          labels: readonly [string, string]
+        ) => readonly [string, string];
+      }
+    ).getBlueProjectScreenAlts;
+
+    expect(getBlueProjectScreenAlts).toBeTypeOf("function");
+    expect(getBlueProjectScreenAlts!("Blue iOS", ["pantalla de voz", "pantalla de chat"])).toEqual([
+      "Blue iOS — pantalla de voz",
+      "Blue iOS — pantalla de chat",
+    ]);
+    expect(getBlueProjectScreenAlts!("Blue iOS", ["voice screen", "chat screen"])).toEqual([
+      "Blue iOS — voice screen",
+      "Blue iOS — chat screen",
     ]);
   });
 

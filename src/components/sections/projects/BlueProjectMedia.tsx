@@ -28,11 +28,11 @@ export function IPhoneFrame({ src, alt, sizes, priority = false }: IPhoneFramePr
 
 export function BlueProjectPair({
   sources,
-  alt,
+  alts,
   detail = false,
 }: {
   sources: readonly [string, string];
-  alt: string;
+  alts: readonly [string, string];
   detail?: boolean;
 }) {
   return (
@@ -41,7 +41,7 @@ export function BlueProjectPair({
         <IPhoneFrame
           key={src}
           src={src}
-          alt={`${alt} — ${index === 0 ? "voz" : "chat"}`}
+          alt={alts[index]}
           sizes={detail ? "(max-width: 639px) 38vw, 260px" : "(max-width: 767px) 34vw, 230px"}
           priority={detail}
         />

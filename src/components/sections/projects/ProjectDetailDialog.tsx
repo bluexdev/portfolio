@@ -7,6 +7,7 @@ import { portfolioTrack } from "@/lib/analytics";
 import { projectExternalLinks } from "@/lib/portfolioConfig";
 import {
   formatProjectCatalogTemplate,
+  getBlueProjectScreenAlts,
   getProjectDialogHeadingId,
   PROJECT_MEDIA,
   resolveProjectDialogTabIndex,
@@ -116,7 +117,7 @@ export default function ProjectDetailDialog({
               {project.id === "blue-ios" ? (
                 <BlueProjectPair
                   sources={PROJECT_MEDIA["blue-ios"].card}
-                  alt={project.name}
+                  alts={getBlueProjectScreenAlts(project.name, dict.blueScreenLabels)}
                   detail
                 />
               ) : project.heroUrl ? (

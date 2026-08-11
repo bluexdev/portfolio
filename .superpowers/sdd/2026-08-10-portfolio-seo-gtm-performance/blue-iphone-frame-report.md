@@ -46,3 +46,12 @@ Fresh verification:
 ## Deviations
 
 No material Blue-media fidelity deviations remain. The frame is code-native rather than a raster hardware mockup so it remains reusable and responsive, while preserving the reference's device silhouette and hierarchy.
+
+## Review follow-up: localized screen alternatives
+
+- Review finding: the paired media component owned the Spanish literal `voz`, causing `/en` to expose mixed-language image alternatives.
+- RED: the bilingual helper contract failed because `getBlueProjectScreenAlts` was undefined.
+- GREEN: the catalog copy now carries localized Blue voice/chat labels, the pure helper builds the complete alternatives, and `BlueProjectPair` accepts complete `alts` instead of choosing language internally.
+- Live SSR evidence on port 3111:
+  - `/`: `Blue iOS — pantalla de voz`, `Blue iOS — pantalla de chat`
+  - `/en`: `Blue iOS — voice screen`, `Blue iOS — chat screen`

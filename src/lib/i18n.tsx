@@ -65,6 +65,8 @@ export interface Dict {
     heroPlaceholder: string;
     imgPlaceholder: string;
     impactLabel: string;
+    blueVoiceScreen: string;
+    blueChatScreen: string;
     categories: Record<ProjectCategory, string>;
     previous: string;
     next: string;
@@ -209,6 +211,8 @@ const es: Dict = {
     heroPlaceholder: "IMAGEN PRINCIPAL · SANITY CDN",
     imgPlaceholder: "IMAGEN",
     impactLabel: "// IMPACTO",
+    blueVoiceScreen: "pantalla de voz",
+    blueChatScreen: "pantalla de chat",
     categories: {
       featured: "DESTACADOS",
       mobile: "MOBILE",
@@ -394,6 +398,8 @@ const en: Dict = {
     heroPlaceholder: "HERO IMAGE · SANITY CDN",
     imgPlaceholder: "IMAGE",
     impactLabel: "// IMPACT",
+    blueVoiceScreen: "voice screen",
+    blueChatScreen: "chat screen",
     categories: {
       featured: "FEATURED",
       mobile: "MOBILE",

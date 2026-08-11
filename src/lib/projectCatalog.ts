@@ -13,6 +13,7 @@ export type ProjectCatalogCopy = {
   demo: string;
   heroPlaceholder: string;
   impactLabel: string;
+  blueScreenLabels: readonly [string, string];
   categories: Record<ProjectCategory, string>;
   previous: string;
   next: string;
@@ -36,6 +37,7 @@ export function createProjectCatalogCopy(dict: Dict["proyectos"]): ProjectCatalo
     demo: dict.demo,
     heroPlaceholder: dict.heroPlaceholder,
     impactLabel: dict.impactLabel,
+    blueScreenLabels: [dict.blueVoiceScreen, dict.blueChatScreen],
     categories: dict.categories,
     previous: dict.previous,
     next: dict.next,
@@ -48,6 +50,13 @@ export function createProjectCatalogCopy(dict: Dict["proyectos"]): ProjectCatalo
     dialogLabelTemplate: dict.dialogLabel(templateProject).replace(templateProject, "{project}"),
     empty: dict.empty,
   };
+}
+
+export function getBlueProjectScreenAlts(
+  projectName: string,
+  labels: readonly [string, string]
+): readonly [string, string] {
+  return labels.map((label) => `${projectName} — ${label}`) as [string, string];
 }
 
 export function formatProjectCatalogTemplate(

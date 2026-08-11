@@ -152,6 +152,7 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
                 project={currentProject}
                 variant="primary"
                 detailLabel={dict.openDetail}
+                blueScreenLabels={dict.blueScreenLabels}
                 detailTriggerRef={primaryTriggerRef}
                 onOpenDetail={(trigger) => openDetail(currentProject, trigger)}
               />
@@ -162,6 +163,7 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
                   project={nextProject}
                   variant="secondary"
                   detailLabel={dict.openDetail}
+                  blueScreenLabels={dict.blueScreenLabels}
                   onOpenDetail={(trigger) => openDetail(nextProject, trigger)}
                 />
               </div>
