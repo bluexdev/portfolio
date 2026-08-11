@@ -14,6 +14,7 @@ export type ProjectCatalogCopy = {
   heroPlaceholder: string;
   impactLabel: string;
   blueScreenLabels: readonly [string, string];
+  categoryLabel: string;
   categories: Record<ProjectCategory, string>;
   previous: string;
   next: string;
@@ -38,6 +39,7 @@ export function createProjectCatalogCopy(dict: Dict["proyectos"]): ProjectCatalo
     heroPlaceholder: dict.heroPlaceholder,
     impactLabel: dict.impactLabel,
     blueScreenLabels: [dict.blueVoiceScreen, dict.blueChatScreen],
+    categoryLabel: dict.categoryLabel,
     categories: dict.categories,
     previous: dict.previous,
     next: dict.next,
@@ -205,6 +207,16 @@ export function normalizeProjectIndex(index: number, count: number): number {
 
 export function stepProjectIndex(index: number, delta: -1 | 1, count: number): number {
   return normalizeProjectIndex(index + delta, count);
+}
+
+export function getProjectNavigationModel(projects: Project[], activeIndex: number) {
+  const currentIndex = normalizeProjectIndex(activeIndex, projects.length);
+
+  return {
+    currentIndex,
+    currentProject: projects[currentIndex] ?? null,
+    previewProject: projects[currentIndex + 1] ?? null,
+  };
 }
 
 export function resolveProjectCategoryKey(

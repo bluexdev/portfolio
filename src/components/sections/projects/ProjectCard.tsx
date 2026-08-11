@@ -57,7 +57,7 @@ export default function ProjectCard({
         <h3 className="projects-catalog__name">{project.name}</h3>
         <p className="projects-catalog__summary">{project.summary}</p>
         <div className="projects-catalog__stack">
-          {project.stack.slice(0, 6).map((technology) => (
+          {project.stack.slice(0, 4).map((technology) => (
             <span key={technology} className="projects-catalog__chip">
               {technology}
             </span>

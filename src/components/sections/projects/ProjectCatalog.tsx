@@ -7,7 +7,7 @@ import {
   filterProjects,
   formatProjectCatalogTemplate,
   getProjectCatalogAriaIds,
-  normalizeProjectIndex,
+  getProjectNavigationModel,
   selectProjectFocusTarget,
   stepProjectIndex,
   type ProjectCatalogCopy,
@@ -53,9 +53,11 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
   const isClosingDetailRef = useRef(false);
   const filtered = useMemo(() => filterProjects(projects, category), [projects, category]);
   const counts = useMemo(() => countProjectsByCategory(projects), [projects]);
-  const currentIndex = normalizeProjectIndex(activeIndex, filtered.length);
-  const currentProject = filtered[currentIndex] ?? null;
-  const nextProject = filtered[currentIndex + 1] ?? null;
+  const {
+    currentIndex,
+    currentProject,
+    previewProject: nextProject,
+  } = getProjectNavigationModel(filtered, activeIndex);
   const { tabId: activeTabId, panelId } = getProjectCatalogAriaIds(category);
 
   useEffect(() => {
@@ -134,6 +136,7 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
         active={category}
         counts={counts}
         labels={dict.categories}
+        selectLabel={dict.categoryLabel}
         onChange={handleCategoryChange}
       />
 

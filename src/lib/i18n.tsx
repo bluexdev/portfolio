@@ -75,6 +75,7 @@ export interface Dict {
     impactLabel: string;
     blueVoiceScreen: string;
     blueChatScreen: string;
+    categoryLabel: string;
     categories: Record<ProjectCategory, string>;
     previous: string;
     next: string;
@@ -253,6 +254,7 @@ const es: Dict = {
     impactLabel: "// IMPACTO",
     blueVoiceScreen: "pantalla de voz",
     blueChatScreen: "pantalla de chat",
+    categoryLabel: "Categoría de proyectos",
     categories: {
       featured: "DESTACADOS",
       mobile: "MOBILE",
@@ -442,6 +444,7 @@ const en: Dict = {
     impactLabel: "// IMPACT",
     blueVoiceScreen: "voice screen",
     blueChatScreen: "chat screen",
+    categoryLabel: "Project category",
     categories: {
       featured: "FEATURED",
       mobile: "MOBILE",

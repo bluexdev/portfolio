@@ -12,6 +12,7 @@ export type ProjectFiltersProps = {
   active: ProjectCategory;
   counts: Record<ProjectCategory, number>;
   labels: Record<ProjectCategory, string>;
+  selectLabel: string;
   onChange: (category: ProjectCategory) => void;
 };
 
@@ -21,6 +22,7 @@ export default function ProjectFilters({
   active,
   counts,
   labels,
+  selectLabel,
   onChange,
 }: ProjectFiltersProps) {
   const tabsRef = useRef<Array<HTMLButtonElement | null>>([]);
@@ -37,31 +39,47 @@ export default function ProjectFilters({
   };
 
   return (
-    <div className="projects-catalog__filters" role="tablist">
-      {PROJECT_CATEGORY_IDS.map((category, index) => {
-        const { tabId, panelId } = getProjectCatalogAriaIds(category);
+    <>
+      <div className="projects-catalog__mobile-filter">
+        <select
+          aria-label={selectLabel}
+          value={active}
+          onChange={(event) => onChange(event.currentTarget.value as ProjectCategory)}
+        >
+          {PROJECT_CATEGORY_IDS.map((category) => (
+            <option key={category} value={category}>
+              {labels[category]} ({counts[category]})
+            </option>
+          ))}
+        </select>
+      </div>
 
-        return (
-          <button
-            key={category}
-            ref={(element) => {
-              tabsRef.current[index] = element;
-            }}
-            id={tabId}
-            type="button"
-            role="tab"
-            aria-controls={panelId}
-            aria-selected={active === category}
-            tabIndex={active === category ? 0 : -1}
-            className="projects-catalog__filter"
-            onClick={() => onChange(category)}
-            onKeyDown={handleKeyDown}
-          >
-            <span>{labels[category]}</span>
-            <span className="projects-catalog__sr-only"> ({counts[category]})</span>
-          </button>
-        );
-      })}
-    </div>
+      <div className="projects-catalog__filters" role="tablist">
+        {PROJECT_CATEGORY_IDS.map((category, index) => {
+          const { tabId, panelId } = getProjectCatalogAriaIds(category);
+
+          return (
+            <button
+              key={category}
+              ref={(element) => {
+                tabsRef.current[index] = element;
+              }}
+              id={tabId}
+              type="button"
+              role="tab"
+              aria-controls={panelId}
+              aria-selected={active === category}
+              tabIndex={active === category ? 0 : -1}
+              className="projects-catalog__filter"
+              onClick={() => onChange(category)}
+              onKeyDown={handleKeyDown}
+            >
+              <span>{labels[category]}</span>
+              <span className="projects-catalog__sr-only"> ({counts[category]})</span>
+            </button>
+          );
+        })}
+      </div>
+    </>
   );
 }
