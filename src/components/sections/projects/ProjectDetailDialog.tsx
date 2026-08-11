@@ -8,10 +8,16 @@ import { projectExternalLinks } from "@/lib/portfolioConfig";
 import {
   formatProjectCatalogTemplate,
   getProjectDialogHeadingId,
+  PROJECT_MEDIA,
   resolveProjectDialogTabIndex,
   type ProjectCatalogCopy,
 } from "@/lib/projectCatalog";
 import type { Project } from "@/lib/types";
+import {
+  BlueProjectGalleryFrame,
+  BlueProjectPair,
+  blueProjectMediaStyles,
+} from "./BlueProjectMedia";
 
 export type ProjectDetailDialogProps = {
   project: Project | null;
@@ -107,7 +113,13 @@ export default function ProjectDetailDialog({
 
           <div className="project-detail-dialog__body">
             <div className="project-detail-dialog__hero">
-              {project.heroUrl ? (
+              {project.id === "blue-ios" ? (
+                <BlueProjectPair
+                  sources={PROJECT_MEDIA["blue-ios"].card}
+                  alt={project.name}
+                  detail
+                />
+              ) : project.heroUrl ? (
                 <Image
                   src={project.heroUrl}
                   alt={project.name}
@@ -194,14 +206,26 @@ export default function ProjectDetailDialog({
                   </h3>
                   <div className="project-detail-dialog__gallery">
                     {galleryUrls.map((url, index) => (
-                      <div key={`${url}-${index}`} className="project-detail-dialog__gallery-item">
-                        <Image
-                          src={url}
-                          alt={`${project.name} — ${dict.gallery} ${index + 1}`}
-                          fill
-                          className="project-detail-dialog__image"
-                          sizes="(max-width: 639px) 100vw, 380px"
-                        />
+                      <div
+                        key={`${url}-${index}`}
+                        className={`project-detail-dialog__gallery-item${
+                          project.id === "blue-ios" ? ` ${blueProjectMediaStyles.galleryItem}` : ""
+                        }`}
+                      >
+                        {project.id === "blue-ios" ? (
+                          <BlueProjectGalleryFrame
+                            src={url}
+                            alt={`${project.name} — ${dict.gallery} ${index + 1}`}
+                          />
+                        ) : (
+                          <Image
+                            src={url}
+                            alt={`${project.name} — ${dict.gallery} ${index + 1}`}
+                            fill
+                            className="project-detail-dialog__image"
+                            sizes="(max-width: 639px) 100vw, 380px"
+                          />
+                        )}
                       </div>
                     ))}
                   </div>

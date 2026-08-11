@@ -120,6 +120,10 @@ export function resolveProjectDialogTabIndex({
 export const PROJECT_MEDIA = {
   "blue-ios": {
     hero: "/projects/blue-ios/voice.webp",
+    card: [
+      "/projects/blue-ios/voice.webp",
+      "/projects/blue-ios/chat.webp",
+    ],
     gallery: [
       "/projects/blue-ios/voice.webp",
       "/projects/blue-ios/chat.webp",

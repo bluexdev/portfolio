@@ -150,6 +150,13 @@ describe("projectCatalog", () => {
     expect(FALLBACK_PROJECTS.every((project) => project.categories.length > 0)).toBe(true);
   });
 
+  it("presents Blue iOS as two complete device screens on its featured card", () => {
+    expect(PROJECT_MEDIA["blue-ios"].card).toEqual([
+      "/projects/blue-ios/voice.webp",
+      "/projects/blue-ios/chat.webp",
+    ]);
+  });
+
   for (const [projectId, media] of Object.entries(PROJECT_MEDIA)) {
     it(`${projectId} has checked-in project media`, () => {
       expect(media.hero.startsWith("/projects/")).toBe(true);
