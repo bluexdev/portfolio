@@ -216,12 +216,12 @@ const es: Dict = {
     ),
     p1: (
       <>
-        Desarrollador Full Stack con ~3 años de experiencia profesional y estudiante de octavo ciclo
-        de Ingeniería de Software en UPC. Construyo <strong className="font-semibold text-white">web,
-        APIs, automatizaciones y apps móviles</strong> nativas o multiplataforma. Desarrollo productos
-        como <strong className="font-semibold text-sky">BluJoy</strong>, ReparaFlow y Blue, una
-        plataforma de agente personal distribuido, aplicando arquitectura mantenible, pruebas y
-        despliegues reales.
+        Desarrollador Full Stack con ~3 años de experiencia profesional. Diseño y construyo{" "}
+        <strong className="font-semibold text-white">productos web, APIs, automatizaciones y apps
+        móviles</strong>{" "}nativas o multiplataforma para empresas, equipos y clientes directos.
+        Desarrollo productos como <strong className="font-semibold text-sky">BluJoy</strong>,
+        ReparaFlow y Blue, una plataforma de agente personal distribuido, con arquitectura
+        mantenible, pruebas y despliegues reales.
       </>
     ),
     p2: "",
@@ -424,11 +424,12 @@ const en: Dict = {
     ),
     p1: (
       <>
-        Full Stack Developer with ~3 years of professional experience and an eighth-cycle Software
-        Engineering student at UPC. I build <strong className="font-semibold text-white">web products,
-        APIs, automation, and native or cross-platform mobile apps</strong>. My work includes{" "}
-        <strong className="font-semibold text-sky">BluJoy</strong>, ReparaFlow, and Blue, a distributed
-        personal-agent platform, backed by maintainable architecture, testing, and real deployments.
+        Full Stack Developer with ~3 years of professional experience. I design and build{" "}
+        <strong className="font-semibold text-white">web products, APIs, automation, and native or
+        cross-platform mobile apps</strong>{" "}for companies, teams, and direct clients. My work
+        includes <strong className="font-semibold text-sky">BluJoy</strong>, ReparaFlow, and Blue, a
+        distributed personal-agent platform, backed by maintainable architecture, testing, and real
+        deployments.
       </>
     ),
     p2: "",
