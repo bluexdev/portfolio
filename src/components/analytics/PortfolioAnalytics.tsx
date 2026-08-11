@@ -12,9 +12,11 @@ import PortfolioRouteView from "./PortfolioRouteView";
 export default function PortfolioAnalytics({
   locale,
   gtmId,
+  vercelAnalyticsEnabled,
 }: {
   locale: Locale;
   gtmId?: string;
+  vercelAnalyticsEnabled: boolean;
 }) {
   useEffect(() => {
     syncOwnerModeFromUrl();
@@ -25,12 +27,14 @@ export default function PortfolioAnalytics({
       <PortfolioRouteView locale={locale} />
       {isValidGtmId(gtmId) && <AnalyticsConsent locale={locale} />}
       <GoogleTagManager gtmId={gtmId} />
-      <Analytics
-        beforeSend={(event: BeforeSendEvent) => {
-          if (isOwnerVisit()) return null;
-          return event;
-        }}
-      />
+      {vercelAnalyticsEnabled && (
+        <Analytics
+          beforeSend={(event: BeforeSendEvent) => {
+            if (isOwnerVisit()) return null;
+            return event;
+          }}
+        />
+      )}
     </>
   );
 }

@@ -32,7 +32,7 @@ const LINES: Array<{ text: React.ReactNode; delay: number; className?: string }>
   },
 ];
 
-/** Overlay BIOS: se muestra una vez por sesión (sessionStorage). */
+/** Overlay BIOS opcional: `?boot=1` lo activa una vez por sesión sin penalizar la visita normal. */
 export default function BootScreen() {
   const [show, setShow] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -48,6 +48,7 @@ export default function BootScreen() {
   }, []);
 
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("boot") !== "1") return;
     try {
       if (sessionStorage.getItem("cxd_boot_seen")) return;
     } catch {

@@ -12,10 +12,6 @@ vi.mock("../fx/GoButton", () => ({
     <button type="button" data-section={section}>{children}</button>
   ),
 }));
-vi.mock("../fx/Scramble", () => ({
-  default: ({ text }: { text: string }) => text,
-}));
-
 describe("Hero service positioning", () => {
   const containers: HTMLDivElement[] = [];
 
@@ -38,6 +34,7 @@ describe("Hero service positioning", () => {
     act(() => root.render(<Hero dict={getDict(locale)} />));
 
     expect(container.querySelector("h1")?.textContent).toBe("CARLXSDEV_");
+    expect(container.querySelector("h1")?.querySelectorAll("span")).toHaveLength(3);
     const positioning = container.querySelector("p");
     expect(positioning?.textContent).toContain(location);
     expect(positioning?.textContent).toContain(remote);

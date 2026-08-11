@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
   useCallback,
   useEffect,
@@ -22,8 +23,9 @@ import {
 import type { Project, ProjectCategory } from "../../../lib/types";
 import type { Locale } from "../../../lib/portfolioConfig";
 import ProjectCard from "./ProjectCard";
-import ProjectDetailDialog from "./ProjectDetailDialog";
 import ProjectFilters from "./ProjectFilters";
+
+const ProjectDetailDialog = dynamic(() => import("./ProjectDetailDialog"), { ssr: false });
 
 export type OpenProjectDetail = (project: Project, trigger: HTMLButtonElement) => void;
 
@@ -219,7 +221,14 @@ export default function ProjectCatalog({ projects, dict, locale, onOpenDetail }:
         </button>
       </div>
 
-      <ProjectDetailDialog project={selectedProject} dict={dict} locale={locale} onClose={closeDetail} />
+      {selectedProject && (
+        <ProjectDetailDialog
+          project={selectedProject}
+          dict={dict}
+          locale={locale}
+          onClose={closeDetail}
+        />
+      )}
     </div>
   );
 }

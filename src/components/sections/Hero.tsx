@@ -1,5 +1,4 @@
 import GoButton from "../fx/GoButton";
-import Scramble from "../fx/Scramble";
 import type { Dict } from "../../lib/i18n";
 
 const FLOATERS = [
@@ -25,12 +24,8 @@ export default function Hero({ dict }: { dict: Dict }) {
           {dict.hero.tag}
         </div>
         <h1 className="m-0 font-display text-[clamp(28px,5.8vw,64px)] leading-[1.42] text-white [text-shadow:0_0_30px_rgba(0,71,255,.5)]">
-          <Scramble text="CARLXS" speed={55} className="text-white" />
-          <Scramble
-            text="DEV"
-            speed={63}
-            className="text-sky [text-shadow:0_0_36px_rgba(0,191,255,.7)]"
-          />
+          <span className="text-white">CARLXS</span>
+          <span className="text-sky [text-shadow:0_0_36px_rgba(0,191,255,.7)]">DEV</span>
           <span className="inline-block animate-blink text-cyan">_</span>
         </h1>
         <div className="mt-[34px] font-mono text-[clamp(10px,1.5vw,14px)] tracking-[.22em] text-white/55">

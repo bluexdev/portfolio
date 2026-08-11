@@ -15,6 +15,7 @@ export default function Proyectos({
 }) {
   return (
     <section
+      id={locale === "es" ? "proyectos" : "projects"}
       className="projects-section h-screen w-screen flex-none"
       aria-labelledby="projects-title"
     >

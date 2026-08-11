@@ -6,7 +6,7 @@ const pressStart = Press_Start_2P({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-press",
-  display: "swap",
+  display: "optional",
 });
 
 const jetbrains = JetBrains_Mono({
@@ -54,7 +54,11 @@ export default function RootDocument({
           dangerouslySetInnerHTML={{ __html: ownerAnalyticsScript }}
         />
         {children}
-        <PortfolioAnalytics locale={language} gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
+        <PortfolioAnalytics
+          locale={language}
+          gtmId={process.env.NEXT_PUBLIC_GTM_ID}
+          vercelAnalyticsEnabled={process.env.VERCEL === "1"}
+        />
       </body>
     </html>
   );
