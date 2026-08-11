@@ -24,6 +24,12 @@ export interface Dict {
     contacto: string;
   };
   hud: { scroll: string; swipeHint: string; menuLabel: string; closeMenu: string };
+  pager: {
+    navigation: string;
+    previous: string;
+    next: string;
+    status: string;
+  };
   hero: {
     tag: string;
     sub: string;
@@ -48,6 +54,8 @@ export interface Dict {
     tierLegend: string;
     tierEpic: string;
     tierCommon: string;
+    experienceTab: string;
+    achievementsTab: string;
   };
   stack: { label: string; title: ReactNode };
   proyectos: {
@@ -103,6 +111,16 @@ export interface Dict {
   };
 }
 
+export type ViewportSectionCopy = Pick<Dict, "pager" | "perfil" | "trayecto">;
+
+export function getViewportSectionCopy(dict: Dict): ViewportSectionCopy {
+  return {
+    pager: dict.pager,
+    perfil: dict.perfil,
+    trayecto: dict.trayecto,
+  };
+}
+
 const es: Dict = {
   names: {
     inicio: "INICIO",
@@ -119,6 +137,12 @@ const es: Dict = {
     swipeHint: "► DESLIZA PARA EXPLORAR",
     menuLabel: "MENU",
     closeMenu: "Cerrar menú",
+  },
+  pager: {
+    navigation: "Paginación de sección",
+    previous: "Página anterior",
+    next: "Página siguiente",
+    status: "Página {current} de {total}",
   },
   hero: {
     tag: "CARLOS ALVAREZ PONCE",
@@ -176,6 +200,8 @@ const es: Dict = {
     tierLegend: "LEGENDARIO",
     tierEpic: "ÉPICO",
     tierCommon: "COMÚN",
+    experienceTab: "EXPERIENCIA",
+    achievementsTab: "LOGROS",
   },
   stack: {
     label: "// STACK_TÉCNICO",
@@ -307,6 +333,12 @@ const en: Dict = {
     menuLabel: "MENU",
     closeMenu: "Close menu",
   },
+  pager: {
+    navigation: "Section pagination",
+    previous: "Previous page",
+    next: "Next page",
+    status: "Page {current} of {total}",
+  },
   hero: {
     tag: "CARLOS ALVAREZ PONCE",
     sub: "FULL STACK DEVELOPER · FOUNDER @ XBLUE · AI / AUTOMATION · LIMA, PE",
@@ -363,6 +395,8 @@ const en: Dict = {
     tierLegend: "LEGENDARY",
     tierEpic: "EPIC",
     tierCommon: "COMMON",
+    experienceTab: "EXPERIENCE",
+    achievementsTab: "ACHIEVEMENTS",
   },
   stack: {
     label: "// TECH_STACK",

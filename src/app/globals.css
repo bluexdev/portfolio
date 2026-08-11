@@ -115,13 +115,17 @@ button:active {
 @layer components {
   /* panel de sección: 100vw × 100vh dentro del track horizontal */
   .cx-section {
+    --cx-section-top: calc(72px + env(safe-area-inset-top));
+    --cx-section-bottom: calc(76px + env(safe-area-inset-bottom));
     position: relative;
     display: flex;
     flex: 0 0 auto;
     width: 100vw;
-    height: 100vh;
-    overflow-y: auto;
-    padding: clamp(76px, 11vh, 104px) clamp(20px, 7vw, 80px);
+    height: 100dvh;
+    min-height: 0;
+    overflow: clip;
+    overscroll-behavior: contain;
+    padding: var(--cx-section-top) clamp(20px, 7vw, 80px) var(--cx-section-bottom);
   }
 
   /* label superior "// SECCIÓN" */
@@ -164,6 +168,134 @@ button:active {
   .cx-ach:hover {
     box-shadow: var(--ach-glow);
     border-color: var(--ach-glyph) !important;
+  }
+
+  .section-pager {
+    display: grid;
+    grid-template-columns: 44px minmax(0, auto) 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .section-pager__button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid rgb(0 191 255 / 0.5);
+    background: rgb(0 128 255 / 0.1);
+    color: var(--color-cyan);
+    font-family: var(--font-jb), "JetBrains Mono", monospace;
+    font-size: 18px;
+  }
+
+  .section-pager__button:disabled {
+    cursor: not-allowed;
+    opacity: 0.3;
+  }
+
+  .section-pager__status {
+    min-width: 112px;
+    color: rgb(255 255 255 / 0.58);
+    font-family: var(--font-jb), "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+
+  .profile-section__shell,
+  .journey-section__shell {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: auto;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .profile-section__shell {
+    max-width: 1180px;
+  }
+
+  .profile-section__header {
+    flex: none;
+  }
+
+  .profile-section__body {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.82fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 70px);
+  }
+
+  .profile-section__copy {
+    min-width: 0;
+  }
+
+  .profile-section__details {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .journey-section {
+    padding-inline: clamp(20px, 6vw, 72px);
+  }
+
+  .journey-section__shell {
+    max-width: 1320px;
+  }
+
+  .journey-section__header {
+    margin-bottom: clamp(12px, 2vh, 20px);
+  }
+
+  .journey-tabs {
+    display: grid;
+    width: min(100%, 540px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: clamp(14px, 2vh, 20px);
+  }
+
+  .journey-tabs button {
+    min-height: 44px;
+    border: 1px solid rgb(0 128 255 / 0.35);
+    background: var(--color-panel);
+    color: rgb(255 255 255 / 0.52);
+    font-family: var(--font-jb), "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .journey-tabs button[aria-selected="true"] {
+    border-color: var(--color-cyan);
+    background: rgb(0 128 255 / 0.14);
+    box-shadow: inset 0 -3px 0 var(--color-cyan);
+    color: var(--color-cyan);
+  }
+
+  .journey-experience {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 18px;
+  }
+
+  .journey-achievements {
+    min-width: 0;
+  }
+
+  .journey-section .section-pager {
+    margin-top: clamp(12px, 2vh, 20px);
   }
 
   .cx-noise {
@@ -751,6 +883,130 @@ button:active {
 }
 
 @media (max-width: 767px) {
+  .cx-section {
+    --cx-section-top: calc(66px + env(safe-area-inset-top));
+    --cx-section-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+
+  .profile-section,
+  .journey-section {
+    padding-inline: 18px;
+  }
+
+  .profile-section__shell,
+  .journey-section__shell {
+    justify-content: flex-start;
+  }
+
+  .profile-section__header .cx-label,
+  .journey-section__header .cx-label {
+    margin-bottom: 8px;
+    font-size: 10px;
+  }
+
+  .profile-section__header h2,
+  .journey-section__header h2 {
+    font-size: clamp(17px, 5.5vw, 21px);
+    line-height: 1.45;
+  }
+
+  .profile-section__header h2 {
+    margin-bottom: 14px;
+  }
+
+  .profile-section__body {
+    display: block;
+    flex: 1;
+  }
+
+  .profile-section__copy p {
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.62;
+  }
+
+  .profile-section__copy > div {
+    gap: 6px;
+  }
+
+  .profile-section__copy span {
+    padding: 5px 8px;
+    font-size: 9px;
+  }
+
+  .profile-section__details {
+    gap: 14px;
+  }
+
+  .profile-section__details > div:first-child {
+    width: min(54dvh, 250px);
+    height: min(54dvh, 250px);
+  }
+
+  .profile-section__details > div:last-child {
+    gap: 8px;
+  }
+
+  .profile-section__details > div:last-child > div {
+    padding: 12px;
+  }
+
+  .profile-section__details > div:last-child > div > div:first-child {
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+
+  .profile-section .section-pager {
+    margin-top: 10px;
+  }
+
+  .journey-section__header {
+    margin-bottom: 10px;
+  }
+
+  .journey-tabs {
+    margin-bottom: 12px;
+  }
+
+  .journey-experience {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey-experience > div {
+    padding: 16px;
+  }
+
+  .journey-experience h3 {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .journey-experience > div > div:first-child {
+    margin-bottom: 10px;
+  }
+
+  .journey-experience > div > div:last-child {
+    gap: 5px;
+  }
+
+  .journey-experience > div > div:last-child > div {
+    font-size: 12px;
+    line-height: 1.48;
+  }
+
+  .journey-achievements > div:first-child {
+    margin-bottom: 9px;
+  }
+
+  .journey-achievements > div:last-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .journey-section .section-pager {
+    margin-top: 10px;
+  }
+
   .projects-section {
     grid-template-rows: auto auto;
   }
@@ -799,6 +1055,19 @@ button:active {
   }
 }
 
+@media (max-height: 699px) {
+  .cx-section {
+    overflow-x: clip;
+    overflow-y: auto;
+  }
+
+  .profile-section__shell,
+  .journey-section__shell {
+    height: auto;
+    min-height: 100%;
+  }
+}
+
 @media (min-width: 768px) {
   .projects-section {
     grid-template-columns: minmax(210px, 28vw) minmax(0, 1fr);
@@ -838,6 +1107,58 @@ button:active {
 
   .projects-catalog__filters {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-height: 820px) {
+  .profile-section__header .cx-label {
+    margin-bottom: 10px;
+  }
+
+  .profile-section__header h2 {
+    margin-bottom: 14px;
+    font-size: clamp(20px, 2.7vw, 32px);
+  }
+
+  .profile-section__body {
+    gap: clamp(24px, 4vw, 50px);
+  }
+
+  .profile-section__copy p {
+    margin-bottom: 14px;
+    font-size: clamp(13px, 1.2vw, 16px);
+    line-height: 1.65;
+  }
+
+  .profile-section__copy > div {
+    gap: 7px;
+  }
+
+  .profile-section__copy span {
+    padding: 5px 8px;
+    font-size: 9px;
+  }
+
+  .profile-section__details {
+    gap: 12px;
+  }
+
+  .profile-section__details > div:first-child {
+    width: min(30dvh, 240px);
+    height: min(30dvh, 240px);
+  }
+
+  .profile-section__details > div:last-child {
+    gap: 9px;
+  }
+
+  .profile-section__details > div:last-child > div {
+    padding: 12px;
+  }
+
+  .profile-section__details > div:last-child > div > div:first-child {
+    margin-bottom: 6px;
+    font-size: clamp(12px, 1.4vw, 17px);
   }
 }
 
@@ -908,6 +1229,12 @@ button:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .section-pager *,
+  .journey-tabs * {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms !important;
+  }
+
   .projects-catalog * {
     scroll-behavior: auto;
     transition-duration: 0.01ms !important;

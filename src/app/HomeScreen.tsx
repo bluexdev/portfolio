@@ -8,7 +8,7 @@ import Proyectos from "@/components/sections/Proyectos";
 import Stack from "@/components/sections/Stack";
 import Trayecto from "@/components/sections/Trayecto";
 import { getHomeData } from "@/lib/data";
-import { getDict } from "@/lib/i18n";
+import { getDict, getViewportSectionCopy } from "@/lib/i18n";
 import {
   getVisibleSections,
   localizeHomeData,
@@ -19,6 +19,7 @@ export default async function HomeScreen({ locale }: { locale: Locale }) {
   const home = localizeHomeData(await getHomeData(), locale);
   const { projects, posts, experience, achievements, settings } = home;
   const dict = getDict(locale);
+  const viewportCopy = getViewportSectionCopy(dict);
   const names = getVisibleSections(settings, locale);
   const idx = (n: string) => names.indexOf(n);
 
@@ -30,13 +31,19 @@ export default async function HomeScreen({ locale }: { locale: Locale }) {
       soundInitiallyEnabled={settings.soundEnabled}
     >
       <Hero dict={dict} />
-      <Perfil index={idx(dict.names.perfil)} photoUrl={settings.photoUrl} dict={dict} />
+      <Perfil
+        index={idx(dict.names.perfil)}
+        photoUrl={settings.photoUrl}
+        copy={viewportCopy.perfil}
+        pager={viewportCopy.pager}
+      />
       {settings.showTrayecto && (
         <Trayecto
           index={idx(dict.names.trayecto)}
           experience={experience}
           achievements={achievements}
-          dict={dict}
+          copy={viewportCopy.trayecto}
+          pager={viewportCopy.pager}
         />
       )}
       <Stack index={idx(dict.names.stack)} dict={dict} />
