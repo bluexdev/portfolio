@@ -54,7 +54,7 @@ export default function RootDocument({
           dangerouslySetInnerHTML={{ __html: ownerAnalyticsScript }}
         />
         {children}
-        <PortfolioAnalytics />
+        <PortfolioAnalytics locale={language} />
       </body>
     </html>
   );

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { portfolioTrack } from "../../lib/analytics";
-import { normalizePortfolioRoute, normalizePortfolioSection } from "../../lib/analyticsEvents";
+import { normalizePortfolioSection } from "../../lib/analyticsEvents";
 import type { Locale } from "../../lib/portfolioConfig";
 
 export default function TrackView({
@@ -15,14 +15,6 @@ export default function TrackView({
   locale: Locale;
 }) {
   const seen = useRef(new Set<string>());
-  const viewedRoute = useRef<string | null>(null);
-
-  useEffect(() => {
-    const route = normalizePortfolioRoute(window.location.pathname);
-    if (viewedRoute.current === route) return;
-    viewedRoute.current = route;
-    portfolioTrack("portfolio_view", { locale, route });
-  }, [locale]);
 
   useEffect(() => {
     const section = names[activeIdx];

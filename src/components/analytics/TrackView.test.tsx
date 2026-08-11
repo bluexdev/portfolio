@@ -33,14 +33,12 @@ describe("TrackView semantic analytics", () => {
     const names = ["INICIO", "SERVICIOS", "PROYECTOS"];
     act(() => root.render(<TrackView activeIdx={0} names={names} locale="es" />));
     expect(portfolioTrack.mock.calls).toEqual([
-      ["portfolio_view", { locale: "es", route: "/" }],
       ["section_view", { section: "home", locale: "es" }],
     ]);
 
     act(() => root.render(<TrackView activeIdx={1} names={names} locale="es" />));
     act(() => root.render(<TrackView activeIdx={0} names={names} locale="es" />));
     expect(portfolioTrack.mock.calls).toEqual([
-      ["portfolio_view", { locale: "es", route: "/" }],
       ["section_view", { section: "home", locale: "es" }],
       ["section_view", { section: "services", locale: "es" }],
     ]);
