@@ -3,17 +3,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import RevealStagger from "@/components/fx/RevealStagger";
-import SectionPager from "@/components/layout/SectionPager";
-import type { DenseSectionCopy } from "@/lib/i18n";
-import type { Locale } from "@/lib/portfolioConfig";
+import RevealStagger from "../fx/RevealStagger";
+import SectionPager from "../layout/SectionPager";
+import type { DenseSectionCopy } from "../../lib/i18n";
+import type { Locale } from "../../lib/portfolioConfig";
 import {
   getBlogPageSize,
   getPageCount,
   normalizePageIndex,
   pageItems,
-} from "@/lib/sectionPagination";
-import type { Post } from "@/lib/types";
+} from "../../lib/sectionPagination";
+import type { Post } from "../../lib/types";
 
 export type BlogCardPost = Pick<
   Post,
@@ -48,8 +48,9 @@ export default function Blog({
   const pageSize = getBlogPageSize(viewportWidth);
 
   useEffect(() => {
+    const oldPageSize = previousPageSize.current;
     setPage((current) =>
-      normalizePageIndex(current, previousPageSize.current, pageSize, posts.length)
+      normalizePageIndex(current, oldPageSize, pageSize, posts.length)
     );
     previousPageSize.current = pageSize;
   }, [pageSize, posts.length]);

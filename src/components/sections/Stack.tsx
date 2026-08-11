@@ -36,16 +36,16 @@ import {
   SiWhatsapp,
   type IconType,
 } from "@icons-pack/react-simple-icons";
-import RevealStagger from "@/components/fx/RevealStagger";
-import SectionPager from "@/components/layout/SectionPager";
-import { CORE_TECHS, SKILLS } from "@/lib/content";
-import type { DenseSectionCopy } from "@/lib/i18n";
+import RevealStagger from "../fx/RevealStagger";
+import SectionPager from "../layout/SectionPager";
+import { CORE_TECHS, SKILLS } from "../../lib/content";
+import type { DenseSectionCopy } from "../../lib/i18n";
 import {
   getPageCount,
   getStackPageSize,
   normalizePageIndex,
   pageItems,
-} from "@/lib/sectionPagination";
+} from "../../lib/sectionPagination";
 
 const ICON_COLOR = "5FB8FF";
 const ICONS: Record<string, IconType> = {
@@ -106,8 +106,9 @@ export default function Stack({
   const pageSize = getStackPageSize(viewportWidth);
 
   useEffect(() => {
+    const oldPageSize = previousPageSize.current;
     setPage((current) =>
-      normalizePageIndex(current, previousPageSize.current, pageSize, SKILLS.length)
+      normalizePageIndex(current, oldPageSize, pageSize, SKILLS.length)
     );
     previousPageSize.current = pageSize;
   }, [pageSize]);
