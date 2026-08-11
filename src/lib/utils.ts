@@ -39,7 +39,22 @@ export type WheelIntentState = {
 
 const WHEEL_INTENT_THRESHOLD = 60;
 const WHEEL_GESTURE_COOLDOWN_MS = 180;
+const WHEEL_LINE_HEIGHT_PX = 16;
 const TOUCH_SWIPE_THRESHOLD = 48;
+
+export function normalizeWheelDelta({
+  delta,
+  deltaMode,
+  pageSize,
+}: {
+  delta: number;
+  deltaMode: number;
+  pageSize: number;
+}): number {
+  if (deltaMode === 1) return delta * WHEEL_LINE_HEIGHT_PX;
+  if (deltaMode === 2) return delta * pageSize;
+  return delta;
+}
 
 export function getNearestSectionIndex(offset: number, offsets: number[]): number {
   if (offsets.length === 0) return 0;
@@ -122,13 +137,17 @@ export function shouldRouteWheelToTrack({
   deltaX,
   deltaY,
   scrollContainers,
+  ctrlKey = false,
+  metaKey = false,
 }: {
   locked: boolean;
   deltaX: number;
   deltaY: number;
   scrollContainers: VerticalScrollState[];
+  ctrlKey?: boolean;
+  metaKey?: boolean;
 }): boolean {
-  if (locked || (deltaX === 0 && deltaY === 0)) return false;
+  if (locked || ctrlKey || metaKey || (deltaX === 0 && deltaY === 0)) return false;
   if (Math.abs(deltaY) <= Math.abs(deltaX)) return true;
   return scrollContainers.length === 0;
 }

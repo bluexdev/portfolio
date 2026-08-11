@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useTrack } from "./HorizontalTrack";
-import { portfolioTrack } from "@/lib/analytics";
-import { cn } from "@/lib/utils";
-import type { Locale } from "@/lib/portfolioConfig";
+import { portfolioTrack } from "../../lib/analytics";
+import { cn } from "../../lib/utils";
+import type { Locale } from "../../lib/portfolioConfig";
 
 export default function TopBar({ locale }: { locale: Locale }) {
   const { names, activeIdx, goTo, soundOn, toggleSound, playBlip } = useTrack();
@@ -29,6 +29,7 @@ export default function TopBar({ locale }: { locale: Locale }) {
         {names.map((label, idx) => (
           <button
             key={label}
+            aria-current={idx === activeIdx ? "page" : undefined}
             onClick={() => {
               playBlip("nav");
               portfolioTrack("Top Nav Click", { section: label, locale });

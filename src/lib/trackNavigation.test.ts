@@ -12,6 +12,8 @@ type WheelDecision = (input: {
   deltaX: number;
   deltaY: number;
   scrollContainers: ScrollState[];
+  ctrlKey?: boolean;
+  metaKey?: boolean;
 }) => boolean;
 
 type TouchDecision = (input: {
@@ -55,6 +57,11 @@ const navigationModule = utilsModule as unknown as {
   getNearestSectionIndex?: (offset: number, offsets: number[]) => number;
   getWheelIntent?: WheelIntent;
   getTouchEndSectionIndex?: TouchEndSection;
+  normalizeWheelDelta?: (input: {
+    delta: number;
+    deltaMode: number;
+    pageSize: number;
+  }) => number;
 };
 
 describe("track navigation gestures", () => {
@@ -207,6 +214,31 @@ describe("track navigation gestures", () => {
       now: 320,
     });
     expect(nextGesture.direction).toBe(-1);
+  });
+
+  it("normalizes pixel, line, and page wheel units before intent accumulation", () => {
+    expect(navigationModule.normalizeWheelDelta).toBeTypeOf("function");
+    expect(
+      navigationModule.normalizeWheelDelta!({ delta: 24, deltaMode: 0, pageSize: 768 })
+    ).toBe(24);
+    expect(
+      navigationModule.normalizeWheelDelta!({ delta: 3, deltaMode: 1, pageSize: 768 })
+    ).toBe(48);
+    expect(
+      navigationModule.normalizeWheelDelta!({ delta: 0.1, deltaMode: 2, pageSize: 768 })
+    ).toBeCloseTo(76.8);
+  });
+
+  it("leaves ctrl- and meta-modified wheel gestures native for browser zoom", () => {
+    const base = {
+      locked: false,
+      deltaX: 120,
+      deltaY: 0,
+      scrollContainers: [],
+    };
+
+    expect(navigationModule.shouldRouteWheelToTrack!({ ...base, ctrlKey: true })).toBe(false);
+    expect(navigationModule.shouldRouteWheelToTrack!({ ...base, metaKey: true })).toBe(false);
   });
 
   it("snaps horizontal touch to at most one adjacent section when the gesture ends", () => {

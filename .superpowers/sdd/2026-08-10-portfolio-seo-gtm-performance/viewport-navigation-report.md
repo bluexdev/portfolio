@@ -69,3 +69,22 @@ exit 0
 ```
 
 No `next build`, deployment, or `.next` mutation was performed.
+
+## Review fix round 1
+
+Review findings addressed:
+
+- Wheel deltas now normalize DOM pixel, line (16 px), and page (`innerHeight`) modes before the 60 px intent threshold.
+- Ctrl- and Meta-modified wheel events bypass track routing, so the handler returns without calling `preventDefault()` and browser zoom remains native.
+- MobileMenu now participates in the modal navigation lock on open, close, and unmount; exposes `aria-expanded`, `aria-controls`, `role="dialog"`, and `aria-modal`; traps Tab/Shift+Tab; closes on Escape; and restores the exact menu trigger.
+- TopBar and BottomHud expose `aria-current="page"` for the active section. HUD targets are 44×44 px while their visible dots remain 11×11 px.
+
+### RED/GREEN evidence
+
+- Wheel RED: 2 failures (`normalizeWheelDelta` missing; Ctrl-modified routing returned `true`), 11 passes. GREEN: 13/13.
+- Modal/chrome RED: 4 behavior failures (missing `aria-expanded`/lock contract, missing TopBar current state, and HUD target size `NaN`), after correcting the Vitest alias/JSX harness. GREEN: 4/4.
+- Combined focused verification: 3 files passed, 17 tests passed.
+
+### Browser status
+
+Port 3111 was listening, but the Codex in-app Browser runtime reported that no browser was available during this review round. No unapproved standalone-browser fallback was used. The earlier viewport evidence above remains valid for snapping and chrome isolation; this round's new modal and target behavior is covered by focused jsdom integration tests.

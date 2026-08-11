@@ -26,6 +26,7 @@ import {
   getTouchEndSectionIndex,
   getTouchNavigationAction,
   getWheelIntent,
+  normalizeWheelDelta,
   shouldRouteWheelToTrack,
   type VerticalScrollState,
   type WheelIntentState,
@@ -226,12 +227,19 @@ export default function HorizontalTrack({
           deltaX: e.deltaX,
           deltaY: e.deltaY,
           scrollContainers: verticalScrollStates(e.target),
+          ctrlKey: e.ctrlKey,
+          metaKey: e.metaKey,
         })
       ) {
         return;
       }
 
-      const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      const rawDelta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      const delta = normalizeWheelDelta({
+        delta: rawDelta,
+        deltaMode: e.deltaMode,
+        pageSize: window.innerHeight,
+      });
       const intent = getWheelIntent({
         state: wheelIntent.current,
         delta,

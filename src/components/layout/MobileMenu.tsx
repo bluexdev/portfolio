@@ -1,30 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTrack } from "./HorizontalTrack";
-import type { Dict } from "@/lib/i18n";
-import { portfolioTrack } from "@/lib/analytics";
-import type { Locale } from "@/lib/portfolioConfig";
+import type { Dict } from "../../lib/i18n";
+import { portfolioTrack } from "../../lib/analytics";
+import type { Locale } from "../../lib/portfolioConfig";
 
 export default function MobileMenu({ hud, locale }: { hud: Dict["hud"]; locale: Locale }) {
-  const { names, goTo, soundOn, toggleSound, playBlip } = useTrack();
+  const { names, goTo, soundOn, toggleSound, playBlip, setNavigationLocked } = useTrack();
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const nextLocale = locale === "en" ? "ES" : "EN";
   const nextHref = locale === "en" ? "/" : "/en";
+  const closeMenu = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     if (!open) return;
+    const trigger = triggerRef.current;
+    setNavigationLocked(true);
+    dialogRef.current?.querySelector<HTMLElement>("button, a[href]")?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMenu();
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      setNavigationLocked(false);
+      trigger?.focus();
+    };
+  }, [closeMenu, open, setNavigationLocked]);
 
   return (
     <>
       <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls="mobile-navigation-dialog"
         onClick={() => {
           portfolioTrack("Mobile Menu", { action: "open", locale });
           setOpen(true);
@@ -35,9 +53,37 @@ export default function MobileMenu({ hud, locale }: { hud: Dict["hud"]; locale: 
       </button>
 
       {open && (
-        <div className="absolute inset-0 z-[75] flex flex-col items-center justify-center gap-1.5 bg-ink/96">
+        <div
+          ref={dialogRef}
+          id="mobile-navigation-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-label={hud.menuLabel}
+          className="absolute inset-0 z-[75] flex flex-col items-center justify-center gap-1.5 bg-ink/96"
+          onKeyDown={(event) => {
+            if (event.key !== "Tab") return;
+            const dialog = dialogRef.current;
+            if (!dialog) return;
+            const focusable = Array.from(
+              dialog.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]")
+            );
+            if (focusable.length === 0) return;
+
+            const currentIndex = focusable.indexOf(document.activeElement as HTMLElement);
+            const nextIndex = event.shiftKey
+              ? currentIndex <= 0
+                ? focusable.length - 1
+                : currentIndex - 1
+              : currentIndex < 0 || currentIndex >= focusable.length - 1
+                ? 0
+                : currentIndex + 1;
+            event.preventDefault();
+            focusable[nextIndex]?.focus();
+          }}
+        >
           <button
-            onClick={() => setOpen(false)}
+            type="button"
+            onClick={closeMenu}
             aria-label={hud.closeMenu}
             className="absolute right-[18px] top-[18px] border border-sky/50 bg-transparent px-3 py-2.5 font-display text-xs text-cyan"
           >
@@ -47,7 +93,7 @@ export default function MobileMenu({ hud, locale }: { hud: Dict["hud"]; locale: 
             <button
               key={label}
               onClick={() => {
-                setOpen(false);
+                closeMenu();
                 playBlip("nav");
                 portfolioTrack("Mobile Nav Click", { section: label, locale });
                 goTo(idx);
