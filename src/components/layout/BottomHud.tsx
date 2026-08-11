@@ -5,7 +5,7 @@ import Scramble from "../fx/Scramble";
 import type { Dict } from "../../lib/i18n";
 import { getCompactHudIndices, pad2 } from "../../lib/utils";
 
-export default function BottomHud({ hud }: { hud: Dict["hud"] }) {
+export default function BottomHud({}: { hud: Dict["hud"] }) {
   const { names, activeIdx, goTo, playBlip } = useTrack();
   const renderTarget = (idx: number) => {
     const label = names[idx];
@@ -62,9 +62,6 @@ export default function BottomHud({ hud }: { hud: Dict["hud"] }) {
         {getCompactHudIndices(activeIdx, names.length).map(renderTarget)}
       </div>
 
-      <div className="hidden whitespace-nowrap font-mono text-[11px] tracking-[.16em] text-white/60 nav:block">
-        {hud.scroll} <span className="text-cyan">→</span>
-      </div>
     </div>
   );
 }
