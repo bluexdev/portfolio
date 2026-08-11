@@ -99,8 +99,12 @@ function verifyPage(page, html) {
   const graph = jsonLdScripts[0]?.["@graph"];
   if (!Array.isArray(graph)) fail(`${page.path} JSON-LD does not contain an @graph`);
   const types = graph.map((entity) => entity["@type"]);
-  if (types.join(",") !== "WebSite,ProfilePage,Person") {
+  if (types.join(",") !== "WebSite,ProfilePage,Person,OfferCatalog") {
     fail(`${page.path} JSON-LD has unexpected entity types: ${types.join(",")}`);
+  }
+  const offerCatalog = graph.find((entity) => entity["@type"] === "OfferCatalog");
+  if (!Array.isArray(offerCatalog?.itemListElement) || offerCatalog.itemListElement.length !== 5) {
+    fail(`${page.path} OfferCatalog must contain the five visible services`);
   }
   if (graph.some((entity) => !String(entity["@id"] ?? "").startsWith("https://"))) {
     fail(`${page.path} JSON-LD contains a non-absolute @id`);
