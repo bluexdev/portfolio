@@ -8,7 +8,12 @@ import Proyectos from "@/components/sections/Proyectos";
 import Stack from "@/components/sections/Stack";
 import Trayecto from "@/components/sections/Trayecto";
 import { getHomeData } from "@/lib/data";
-import { getDenseSectionCopy, getDict, getViewportSectionCopy } from "@/lib/i18n";
+import {
+  getContactSectionCopy,
+  getDenseSectionCopy,
+  getDict,
+  getViewportSectionCopy,
+} from "@/lib/i18n";
 import {
   getVisibleSections,
   localizeHomeData,
@@ -21,6 +26,7 @@ export default async function HomeScreen({ locale }: { locale: Locale }) {
   const dict = getDict(locale);
   const viewportCopy = getViewportSectionCopy(dict);
   const denseCopy = getDenseSectionCopy(dict);
+  const contactCopy = getContactSectionCopy(dict);
   const names = getVisibleSections(settings, locale);
   const idx = (n: string) => names.indexOf(n);
 
@@ -70,7 +76,7 @@ export default async function HomeScreen({ locale }: { locale: Locale }) {
           locale={locale}
         />
       )}
-      <Contacto index={idx(dict.names.contacto)} settings={settings} dict={dict} />
+      <Contacto index={idx(dict.names.contacto)} settings={settings} copy={contactCopy} />
     </HorizontalTrack>
   );
 }

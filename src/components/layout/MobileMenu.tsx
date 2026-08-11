@@ -59,7 +59,7 @@ export default function MobileMenu({ hud, locale }: { hud: Dict["hud"]; locale: 
           role="dialog"
           aria-modal="true"
           aria-label={hud.menuLabel}
-          className="absolute inset-0 z-[75] flex flex-col items-center justify-center gap-1.5 bg-ink/96"
+          className="mobile-menu-dialog absolute inset-0 z-[75] flex flex-col items-center justify-center bg-ink/96"
           onKeyDown={(event) => {
             if (event.key !== "Tab") return;
             const dialog = dialogRef.current;
@@ -85,25 +85,27 @@ export default function MobileMenu({ hud, locale }: { hud: Dict["hud"]; locale: 
             type="button"
             onClick={closeMenu}
             aria-label={hud.closeMenu}
-            className="absolute right-[18px] top-[18px] border border-sky/50 bg-transparent px-3 py-2.5 font-display text-xs text-cyan"
+            className="mobile-menu-dialog__close border border-sky/50 bg-transparent px-3 py-2.5 font-display text-xs text-cyan"
           >
             ✕
           </button>
-          {names.map((label, idx) => (
-            <button
-              key={label}
-              onClick={() => {
-                closeMenu();
-                playBlip("nav");
-                portfolioTrack("Mobile Nav Click", { section: label, locale });
-                goTo(idx);
-              }}
-              className="min-h-12 bg-transparent px-[22px] py-3.5 font-display text-[13px] tracking-[.05em] text-white/80 transition-colors hover:text-cyan"
-            >
-              {label}
-            </button>
-          ))}
-          <div className="mt-7 flex gap-3">
+          <div className="mobile-menu-dialog__nav">
+            {names.map((label, idx) => (
+              <button
+                key={label}
+                onClick={() => {
+                  closeMenu();
+                  playBlip("nav");
+                  portfolioTrack("Mobile Nav Click", { section: label, locale });
+                  goTo(idx);
+                }}
+                className="min-h-12 bg-transparent px-[22px] py-3.5 font-display text-[13px] tracking-[.05em] text-white/80 transition-colors hover:text-cyan"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="mobile-menu-dialog__actions flex gap-3">
             <button
               type="button"
               onClick={() => {

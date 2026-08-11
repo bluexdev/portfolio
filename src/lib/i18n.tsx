@@ -115,9 +115,15 @@ export interface Dict {
   };
   contacto: {
     label: string;
-    title: ReactNode;
+    titleLead: string;
+    titleAccent: string;
     write: string;
     whatsapp: string;
+    linkedin: string;
+    github: string;
+    details: string;
+    detailsTitle: string;
+    closeDetails: string;
     footer: string;
   };
 }
@@ -140,6 +146,12 @@ export function getDenseSectionCopy(dict: Dict): DenseSectionCopy {
     stack: dict.stack,
     blog: dict.blog,
   };
+}
+
+export type ContactSectionCopy = Dict["contacto"];
+
+export function getContactSectionCopy(dict: Dict): ContactSectionCopy {
+  return dict.contacto;
 }
 
 const es: Dict = {
@@ -324,13 +336,15 @@ const es: Dict = {
   },
   contacto: {
     label: "// CONTACTO",
-    title: (
-      <>
-        INICIAR<span className="text-sky">_</span>CONEXIÓN
-      </>
-    ),
+    titleLead: "INICIAR",
+    titleAccent: "_CONEXIÓN",
     write: "✉ ESCRÍBEME",
     whatsapp: "✆ WHATSAPP",
+    linkedin: "in LINKEDIN",
+    github: "⌥ GITHUB",
+    details: "VER CONTACTO.JSON",
+    detailsTitle: "CONTACTO.JSON",
+    closeDetails: "Cerrar contacto.json",
     footer: "CARLOS ALVAREZ PONCE · BUILT WITH PIXELS & ELECTRIC BLUE",
   },
 };
@@ -517,13 +531,15 @@ const en: Dict = {
   },
   contacto: {
     label: "// CONTACT",
-    title: (
-      <>
-        START<span className="text-sky">_</span>CONNECTION
-      </>
-    ),
+    titleLead: "START",
+    titleAccent: "_CONNECTION",
     write: "✉ EMAIL ME",
     whatsapp: "✆ WHATSAPP",
+    linkedin: "in LINKEDIN",
+    github: "⌥ GITHUB",
+    details: "VIEW CONTACT.JSON",
+    detailsTitle: "CONTACT.JSON",
+    closeDetails: "Close contact.json",
     footer: "CARLOS ALVAREZ PONCE · BUILT WITH PIXELS & ELECTRIC BLUE",
   },
 };

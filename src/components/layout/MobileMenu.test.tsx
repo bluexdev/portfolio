@@ -86,4 +86,30 @@ describe("MobileMenu modal behavior", () => {
 
     expect(track.setNavigationLocked).toHaveBeenLastCalledWith(false);
   });
+
+  it("keeps every navigation target in a dedicated constrained-height scroll surface", () => {
+    track.names = [
+      "INICIO",
+      "PERFIL",
+      "TRAYECTO",
+      "STACK",
+      "PROYECTOS",
+      "ARCADE",
+      "BLOG",
+      "CONTACTO",
+    ];
+    act(() => root.unmount());
+    root = createRoot(container);
+    act(() => root.render(<MobileMenu hud={hud} locale="es" />));
+
+    act(() => container.querySelector<HTMLButtonElement>("button")!.click());
+    const dialog = container.querySelector<HTMLElement>("[role='dialog']");
+
+    expect(dialog?.classList.contains("mobile-menu-dialog")).toBe(true);
+    expect(
+      Array.from(dialog?.querySelectorAll<HTMLButtonElement>("button") ?? [])
+        .map((button) => button.textContent)
+        .filter((text) => track.names.includes(text ?? ""))
+    ).toEqual(track.names);
+  });
 });

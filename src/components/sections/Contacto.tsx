@@ -1,177 +1,231 @@
-import AnalyticsLink from "@/components/analytics/AnalyticsLink";
-import RevealStagger from "@/components/fx/RevealStagger";
-import type { Dict } from "@/lib/i18n";
-import { whatsappUrl } from "@/lib/portfolioConfig";
-import type { SiteSettings } from "@/lib/types";
+"use client";
 
-const LINK_HOVER = "text-cyan no-underline hover:underline";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import AnalyticsLink from "../analytics/AnalyticsLink";
+import RevealStagger from "../fx/RevealStagger";
+import { useTrack } from "../layout/HorizontalTrack";
+import type { ContactSectionCopy } from "../../lib/i18n";
+import { whatsappUrl } from "../../lib/portfolioConfig";
+import type { SiteSettings } from "../../lib/types";
+
+const CTA_CLASS =
+  "contact-section__cta border border-electric bg-transparent font-mono text-[11px] tracking-[.12em] text-sky no-underline transition-all duration-200 hover:border-cyan hover:text-cyan hover:shadow-[0_0_22px_rgba(0,255,255,.25)]";
+const DIALOG_LINK_CLASS = "contact-dialog__value text-cyan no-underline hover:underline";
 
 export default function Contacto({
   index,
   settings,
-  dict,
+  copy,
 }: {
   index: number;
   settings: SiteSettings;
-  dict: Dict;
+  copy: ContactSectionCopy;
 }) {
   const year = new Date().getFullYear();
-  const linkedinUser = settings.linkedin.replace(/\/$/, "").split("/").pop() ?? settings.linkedin;
-  const githubUser = settings.github.replace(/\/$/, "").split("/").pop() ?? settings.github;
+  const { setNavigationLocked } = useTrack();
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const detailsTriggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const dialogTitleId = useId();
   const waUrl = whatsappUrl(settings);
   const waDisplay = waUrl.replace("https://", "");
+  const closeDetails = useCallback(() => setDetailsOpen(false), []);
+
+  useEffect(() => {
+    if (!detailsOpen) return;
+    const trigger = detailsTriggerRef.current;
+    setNavigationLocked(true);
+    dialogRef.current?.querySelector<HTMLElement>("[data-contact-close]")?.focus();
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      closeDetails();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      setNavigationLocked(false);
+      trigger?.focus();
+    };
+  }, [closeDetails, detailsOpen, setNavigationLocked]);
 
   return (
-    <section className="cx-section py-[clamp(82px,11vh,104px)]">
-      <RevealStagger index={index} className="m-auto w-full max-w-[920px]">
-        <div className="cx-label mb-4">{dict.contacto.label}</div>
-        <h2 className="mb-8 mt-0 font-display text-[clamp(18px,3.2vw,38px)] leading-normal text-white">
-          {dict.contacto.title}
-        </h2>
+    <section className="cx-section contact-section">
+      <RevealStagger index={index} className="contact-section__shell">
+        <header className="contact-section__header">
+          <div className="cx-label">{copy.label}</div>
+          <h2>
+            {copy.titleLead}<span className="text-sky">{copy.titleAccent}</span>
+          </h2>
+        </header>
 
-        {/* terminal */}
-        <div className="mb-8 border border-blue/25 bg-[#08081244] font-mono text-[clamp(11px,1.4vw,15px)] leading-[2.3] shadow-pixel-sm">
-          <div className="flex items-center gap-2 border-b border-blue/18 px-4 py-[11px]">
-            <span className="size-[11px] rounded-full bg-[#ff5f56]" />
-            <span className="size-[11px] rounded-full bg-[#ffbd2e]" />
-            <span className="size-[11px] rounded-full bg-success" />
-            <span className="ml-3 text-white/40">carlos@contact.sh</span>
+        <div className="contact-section__card">
+          <div className="contact-section__availability">
+            <span aria-hidden="true" />
+            {settings.availabilityText}
           </div>
-          <div className="overflow-x-auto px-[22px] py-5">
-            <div className="text-white/45">$ cat contacto.json</div>
-            <div className="text-white/75">{"{"}</div>
-            <div className="pl-[22px]">
-              <span className="text-blue">&quot;email&quot;</span>:{" "}
-              <AnalyticsLink
-                href={`mailto:${settings.email}`}
-                event="Contact Link"
-                eventProps={{ target: "email", place: "terminal" }}
-                className={LINK_HOVER}
-              >
-                &quot;{settings.email}&quot;
-              </AnalyticsLink>
-              ,
-            </div>
-            <div className="pl-[22px]">
-              <span className="text-blue">&quot;phone&quot;</span>:{" "}
-              <AnalyticsLink
-                href={waUrl}
-                target="_blank"
-                rel="noreferrer"
-                event="Contact Link"
-                eventProps={{ target: "whatsapp", place: "terminal" }}
-                className={LINK_HOVER}
-              >
-                &quot;{settings.phoneDisplay}&quot;
-              </AnalyticsLink>
-              ,
-            </div>
-            <div className="pl-[22px]">
-              <span className="text-blue">&quot;linkedin&quot;</span>:{" "}
-              <AnalyticsLink
-                href={settings.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                event="External Link"
-                eventProps={{ target: "linkedin", place: "terminal" }}
-                className={LINK_HOVER}
-              >
-                &quot;{linkedinUser}&quot;
-              </AnalyticsLink>
-              ,
-            </div>
-            <div className="pl-[22px]">
-              <span className="text-blue">&quot;github&quot;</span>:{" "}
-              <AnalyticsLink
-                href={settings.github}
-                target="_blank"
-                rel="noreferrer"
-                event="External Link"
-                eventProps={{ target: "github", place: "terminal" }}
-                className={LINK_HOVER}
-              >
-                &quot;{githubUser}&quot;
-              </AnalyticsLink>
-              ,
-            </div>
-            <div className="pl-[22px]">
-              <span className="text-blue">&quot;whatsapp&quot;</span>:{" "}
-              <AnalyticsLink
-                href={waUrl}
-                target="_blank"
-                rel="noreferrer"
-                event="Contact Link"
-                eventProps={{ target: "whatsapp", place: "terminal_url" }}
-                className={LINK_HOVER}
-              >
-                &quot;{waDisplay}&quot;
-              </AnalyticsLink>
-              ,
-            </div>
-            <div className="pl-[22px]">
-              <span className="text-blue">&quot;location&quot;</span>:{" "}
-              <span className="text-sky">&quot;{settings.location}&quot;</span>
-            </div>
-            <div className="text-white/75">{"}"}</div>
-            <div className="text-white/45">
-              $ <span className="inline-block animate-blink">_</span>
-            </div>
+
+          <div className="contact-section__identity">
+            <AnalyticsLink
+              href={`mailto:${settings.email}`}
+              event="Contact Link"
+              eventProps={{ target: "email", place: "contact_summary" }}
+            >
+              {settings.email}
+            </AnalyticsLink>
+            <span>{settings.location}</span>
           </div>
-        </div>
 
-        {/* CTA disponible */}
-        <div className="mb-[26px] inline-flex items-center gap-2.5 border border-success/45 bg-success/6 px-4 py-[11px] font-mono text-[11px] tracking-[.14em] text-success">
-          <span className="size-2 animate-pulse-soft rounded-full bg-success shadow-[0_0_10px_#27c93f]" />
-          {settings.availabilityText}
-        </div>
-
-        <div className="mb-7 flex flex-wrap gap-3.5">
-          <AnalyticsLink
-            href={`mailto:${settings.email}`}
-            event="Contact CTA"
-            eventProps={{ target: "email", place: "contact" }}
-            className="bg-cyan px-[22px] py-3.5 font-mono text-xs font-bold tracking-[.14em] text-ink no-underline shadow-[0_0_22px_rgba(0,255,255,.35)] transition-all duration-200 hover:shadow-[0_0_32px_rgba(0,255,255,.6)]"
-          >
-            {dict.contacto.write}
-          </AnalyticsLink>
-          <AnalyticsLink
-            href={waUrl}
-            target="_blank"
-            rel="noreferrer"
-            event="Contact CTA"
-            eventProps={{ target: "whatsapp", place: "contact" }}
-            className="border border-success/55 bg-success/7 px-[22px] py-3.5 font-mono text-xs font-bold tracking-[.14em] text-success no-underline transition-all duration-200 hover:border-cyan hover:text-cyan hover:shadow-[0_0_22px_rgba(0,255,255,.35)]"
-          >
-            {dict.contacto.whatsapp}
-          </AnalyticsLink>
-          <AnalyticsLink
-            href={settings.github}
-            target="_blank"
-            rel="noreferrer"
-            event="External Link"
-            eventProps={{ target: "github", place: "contact" }}
-            className="border border-electric bg-transparent px-[22px] py-3.5 font-mono text-xs tracking-[.14em] text-sky no-underline transition-all duration-200 hover:border-cyan hover:text-cyan hover:shadow-[0_0_22px_rgba(0,255,255,.35)]"
-          >
-            ⌥ GITHUB
-          </AnalyticsLink>
-          {settings.showLinkedinCta && (
+          <div className="contact-section__ctas">
+            <AnalyticsLink
+              href={`mailto:${settings.email}`}
+              event="Contact CTA"
+              eventProps={{ target: "email", place: "contact" }}
+              className="contact-section__cta contact-section__cta--primary"
+            >
+              {copy.write}
+            </AnalyticsLink>
+            <AnalyticsLink
+              href={waUrl}
+              target="_blank"
+              rel="noreferrer"
+              event="Contact CTA"
+              eventProps={{ target: "whatsapp", place: "contact" }}
+              className="contact-section__cta contact-section__cta--whatsapp"
+            >
+              {copy.whatsapp}
+            </AnalyticsLink>
             <AnalyticsLink
               href={settings.linkedin}
               target="_blank"
               rel="noreferrer"
               event="External Link"
               eventProps={{ target: "linkedin", place: "contact" }}
-              className="border border-electric bg-transparent px-[22px] py-3.5 font-mono text-xs tracking-[.14em] text-sky no-underline transition-all duration-200 hover:border-cyan hover:text-cyan hover:shadow-[0_0_22px_rgba(0,255,255,.35)]"
+              className={CTA_CLASS}
             >
-              in LINKEDIN
+              {copy.linkedin}
             </AnalyticsLink>
-          )}
+            <AnalyticsLink
+              href={settings.github}
+              target="_blank"
+              rel="noreferrer"
+              event="External Link"
+              eventProps={{ target: "github", place: "contact" }}
+              className={CTA_CLASS}
+            >
+              {copy.github}
+            </AnalyticsLink>
+          </div>
+
+          <button
+            ref={detailsTriggerRef}
+            type="button"
+            className="contact-section__details-trigger"
+            aria-haspopup="dialog"
+            onClick={() => setDetailsOpen(true)}
+          >
+            {copy.details}
+          </button>
         </div>
 
-        <div className="font-mono text-[10px] tracking-[.16em] text-white/30">
-          © {year} {dict.contacto.footer}
-        </div>
+        <footer className="contact-section__footer">
+          © {year} {copy.footer}
+        </footer>
       </RevealStagger>
+
+      {detailsOpen && createPortal(
+        <div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={dialogTitleId}
+          className="contact-dialog"
+          onKeyDown={(event) => {
+            if (event.key !== "Tab") return;
+            const dialog = dialogRef.current;
+            if (!dialog) return;
+            const focusable = Array.from(
+              dialog.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]")
+            );
+            if (focusable.length === 0) return;
+            const currentIndex = focusable.indexOf(document.activeElement as HTMLElement);
+            const nextIndex = event.shiftKey
+              ? currentIndex <= 0
+                ? focusable.length - 1
+                : currentIndex - 1
+              : currentIndex < 0 || currentIndex >= focusable.length - 1
+                ? 0
+                : currentIndex + 1;
+            event.preventDefault();
+            focusable[nextIndex]?.focus();
+          }}
+        >
+          <div className="contact-dialog__panel">
+            <header className="contact-dialog__header">
+              <div>
+                <span className="contact-dialog__prompt">carlos@contact.sh $ cat</span>
+                <h3 id={dialogTitleId}>{copy.detailsTitle}</h3>
+              </div>
+              <button
+                type="button"
+                data-contact-close
+                aria-label={copy.closeDetails}
+                className="contact-dialog__close"
+                onClick={closeDetails}
+              >
+                ✕
+              </button>
+            </header>
+
+            <div className="contact-dialog__json">
+              <span>{"{"}</span>
+              <div className="contact-dialog__row">
+                <span>&quot;email&quot;:</span>
+                <AnalyticsLink href={`mailto:${settings.email}`} event="Contact Link" eventProps={{ target: "email", place: "dialog" }} className={DIALOG_LINK_CLASS}>
+                  &quot;{settings.email}&quot;
+                </AnalyticsLink>
+                <span>,</span>
+              </div>
+              <div className="contact-dialog__row">
+                <span>&quot;phone&quot;:</span>
+                <AnalyticsLink href={waUrl} target="_blank" rel="noreferrer" event="Contact Link" eventProps={{ target: "whatsapp", place: "dialog_phone" }} className={DIALOG_LINK_CLASS}>
+                  &quot;{settings.phoneDisplay}&quot;
+                </AnalyticsLink>
+                <span>,</span>
+              </div>
+              <div className="contact-dialog__row">
+                <span>&quot;linkedin&quot;:</span>
+                <AnalyticsLink href={settings.linkedin} target="_blank" rel="noreferrer" event="External Link" eventProps={{ target: "linkedin", place: "dialog" }} className={DIALOG_LINK_CLASS}>
+                  &quot;{settings.linkedin}&quot;
+                </AnalyticsLink>
+                <span>,</span>
+              </div>
+              <div className="contact-dialog__row">
+                <span>&quot;github&quot;:</span>
+                <AnalyticsLink href={settings.github} target="_blank" rel="noreferrer" event="External Link" eventProps={{ target: "github", place: "dialog" }} className={DIALOG_LINK_CLASS}>
+                  &quot;{settings.github}&quot;
+                </AnalyticsLink>
+                <span>,</span>
+              </div>
+              <div className="contact-dialog__row">
+                <span>&quot;whatsapp&quot;:</span>
+                <AnalyticsLink href={waUrl} target="_blank" rel="noreferrer" event="Contact Link" eventProps={{ target: "whatsapp", place: "dialog_url" }} className={DIALOG_LINK_CLASS}>
+                  &quot;{waDisplay}&quot;
+                </AnalyticsLink>
+                <span>,</span>
+              </div>
+              <div className="contact-dialog__row">
+                <span>&quot;location&quot;:</span>
+                <span className="contact-dialog__value text-sky">&quot;{settings.location}&quot;</span>
+              </div>
+              <span>{"}"}</span>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </section>
   );
 }
