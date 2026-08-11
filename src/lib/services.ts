@@ -63,9 +63,9 @@ const SERVICES: Record<Locale, readonly ServiceDefinition[]> = {
     },
     {
       id: "ios-apps",
-      title: "Aplicaciones iOS",
+      title: "Apps móviles nativas y multiplataforma",
       summary:
-        "Desarrollo aplicaciones nativas para iPhone con SwiftUI, comunicación en tiempo real, identidad segura y protección de privacidad.",
+        "Desarrollo apps nativas con SwiftUI o Kotlin y soluciones multiplataforma con Flutter, integradas con APIs, identidad segura y servicios en tiempo real.",
       projectIds: ["blue-ios"],
       primaryChannel: "email",
     },
@@ -105,9 +105,9 @@ const SERVICES: Record<Locale, readonly ServiceDefinition[]> = {
     },
     {
       id: "ios-apps",
-      title: "Native iOS apps",
+      title: "Native and cross-platform mobile apps",
       summary:
-        "I build native iPhone apps with SwiftUI, real-time communication, secure identity, and privacy protection.",
+        "I build native apps with SwiftUI or Kotlin and cross-platform products with Flutter, connected to APIs, secure identity, and real-time services.",
       projectIds: ["blue-ios"],
       primaryChannel: "email",
     },

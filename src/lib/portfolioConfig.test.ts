@@ -120,7 +120,7 @@ describe("portfolioConfig", () => {
       id: "blue-ios",
       name: "Blue iOS",
       summary:
-        "Native iOS client for talking with Blue by voice and chat, with real-time communication, secure identity, and privacy protection.",
+        "Native client for the Blue ecosystem: a secure distributed personal agent available through voice, chat, and connected devices.",
       bullets: [
         "Native voice capture and playback with AVAudioEngine",
         "Real-time WebSocket sessions with AI providers",
@@ -128,13 +128,15 @@ describe("portfolioConfig", () => {
         "Face ID privacy lock with automated tests",
       ],
       longDesc:
-        "Blue iOS is a native client for the Blue ecosystem in active development. It supports voice and chat conversations with AI services in real time through a WebSocket architecture. The app includes audio capture and playback with AVAudioEngine, an identity and enrollment layer based on P256 signatures, and privacy protection through Face ID. Its quality is verified with unit, integration, and UI tests.",
+        "Blue iOS is the native mobile client for Blue, a distributed personal-agent platform inspired by a Jarvis-like experience. The app connects real-time voice and chat to Blue's decoupled core, with P256 identity and Face ID privacy. The broader platform includes durable tasks, protected memory, and connected agents; its roadmap covers cross-device continuity, omnichannel operation, and secure home control.",
       features: [
         "Native audio capture and playback with AVAudioEngine",
         "Real-time WebSocket communication with AI providers",
         "Identity, enrollment, and P256 signatures",
         "Face ID and LocalAuthentication privacy protection",
         "Unit, integration, and UI tests",
+        "Decoupled client for Blue's distributed core",
+        "Roadmap: cross-device continuity, channels, and connected-home control",
       ],
     });
   });

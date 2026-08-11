@@ -89,6 +89,16 @@ export const SKILLS: SkillCategory[] = [
     ],
   },
   {
+    title: "MOBILE",
+    items: [
+      { label: "Swift", icon: "" },
+      { label: "SwiftUI", icon: "" },
+      { label: "Kotlin", icon: "" },
+      { label: "Jetpack Compose", icon: "" },
+      { label: "Flutter", icon: "" },
+    ],
+  },
+  {
     title: "IA / AUTO",
     items: [
       { label: "OpenAI API", icon: "" },
@@ -125,39 +135,46 @@ export const SKILLS: SkillCategory[] = [
 
 export const FALLBACK_EXPERIENCE: Experience[] = [
   {
-    role: "Soluciones Tecnológicas y Transformación Digital",
-    org: "Karina Import",
-    location: "Lima, Perú",
+    role: "Desarrollador Full Stack y Automatización",
+    org: "Driven",
+    location: "Remoto · MAY 2026 — AGO 2026",
     bullets: [
-      "Automatización de procesos comerciales y de atención al cliente",
-      "Análisis de requerimientos funcionales y técnicos para soluciones internas",
-      "Integración de APIs externas: WhatsApp Cloud, Facebook Graph y Bsale",
-      "Flujos de automatización con N8N (self-hosted en DigitalOcean) y Make",
-      "Documentación técnica y funcional de cada solución implementada",
+      "Desarrollo full stack de reportes, APIs y lógica de negocio",
+      "Integración de GoHighLevel con Drivenbox mediante APIs, webhooks y WebSockets",
+      "Migración y validación de datos desde Google Sheets hacia PostgreSQL",
+      "Desarrollo de Drivenbox ERP con NestJS, React y PostgreSQL",
+      "Automatizaciones con Apps Script, mantenimiento de VPS y documentación técnica",
     ],
   },
   {
-    role: "Consultor de Sistemas de TI",
-    org: "Fertigyn",
-    location: "Miraflores, Perú · Híbrido",
+    role: "Desarrollador Full Stack y Automatización",
+    org: "Karina Import",
+    location: "Lima, Perú · FEB 2025 — MAR 2026",
     bullets: [
-      "Análisis de requisitos e identificación de necesidades del cliente",
-      "Elaboración de análisis funcionales y técnicos",
-      "Desarrollo, programación y configuración de soluciones tecnológicas",
-      "Participación en la ejecución de proyectos y su correcta implementación",
-      "Soporte técnico, documentación y manuales de usuario; calidad mediante pruebas y revisiones",
+      "Desarrollo web a medida, WordPress y WooCommerce con integración Bsale",
+      "Asistente empresarial con IA para web, Facebook, Instagram y WhatsApp",
+      "Sistema de cotizaciones con Next.js, React, Node.js, Appwrite, PDF y WhatsApp",
+      "Automatizaciones con ManyChat, N8N, Make y Google Apps Script",
+    ],
+  },
+  {
+    role: "Analista de Soporte TI",
+    org: "Fertigyn",
+    location: "Lima, Perú · MAY 2023 — ENE 2025",
+    bullets: [
+      "Soporte de hardware y software presencial y remoto mediante TeamViewer",
+      "Evaluación funcional de software médico y levantamiento de necesidades",
+      "Aplicaciones internas con AppSheet, prototipos y documentación de usuario",
     ],
   },
 ];
 
 export const FALLBACK_ACHIEVEMENTS: Achievement[] = [
   {
-    name: "Cybersecurity Professional",
+    name: "Cybersecurity Professional Certificate",
     issuer: "Google",
     tier: "legend",
     category: "SEC",
-    inProgress: true,
-    progress: 60,
   },
   { name: "AI Skills Fest 2026", issuer: "Microsoft", tier: "epic", category: "IA" },
   { name: "Foundations of Cybersecurity", issuer: "Google", tier: "epic", category: "SEC" },
@@ -192,7 +209,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     seed: 26,
     previewVariant: "chat",
     summary:
-      "Cliente iOS nativo para conversar con Blue por voz y chat, con comunicación en tiempo real, identidad segura y protección de privacidad.",
+      "Cliente nativo del ecosistema Blue para conversar por voz y chat con un agente personal distribuido, seguro y disponible entre dispositivos.",
     bullets: [
       "Voz nativa con captura y reproducción mediante AVAudioEngine",
       "Sesiones realtime por WebSocket con proveedores de IA",
@@ -205,7 +222,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     heroUrl: PROJECT_MEDIA["blue-ios"].hero,
     galleryUrls: [...PROJECT_MEDIA["blue-ios"].gallery],
     longDesc:
-      "Blue iOS es un cliente nativo para el ecosistema Blue en desarrollo activo. Permite conversar por voz y chat con servicios de IA en tiempo real mediante una arquitectura WebSocket. La app incorpora captura y reproducción de audio con AVAudioEngine, una capa de identidad y enrolamiento basada en firmas P256, y protección de privacidad mediante Face ID. Su calidad se verifica con pruebas unitarias, de integración y de interfaz.",
+      "Blue iOS es el cliente móvil nativo de Blue, una plataforma de agente personal distribuido inspirada en una experiencia tipo Jarvis. La app conecta voz y chat en tiempo real con el núcleo de Blue mediante una arquitectura desacoplada, identidad P256 y privacidad con Face ID. La plataforma macro incorpora tareas durables, memoria protegida y agentes conectados; su hoja de ruta contempla continuidad entre dispositivos, operación omnicanal y control seguro del hogar.",
     metrics: [],
     features: [
       "Captura y reproducción de audio nativo con AVAudioEngine",
@@ -213,6 +230,8 @@ export const FALLBACK_PROJECTS: Project[] = [
       "Identidad, enrolamiento y firmas P256",
       "Protección de privacidad con Face ID y LocalAuthentication",
       "Pruebas unitarias, de integración y de interfaz",
+      "Cliente desacoplado del núcleo distribuido de Blue",
+      "Hoja de ruta: continuidad multidispositivo, canales y hogar conectado",
     ],
   },
   {

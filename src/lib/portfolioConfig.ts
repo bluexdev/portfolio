@@ -62,7 +62,7 @@ const PROJECT_EN: Record<
 > = {
   "blue-ios": {
     summary:
-      "Native iOS client for talking with Blue by voice and chat, with real-time communication, secure identity, and privacy protection.",
+      "Native client for the Blue ecosystem: a secure distributed personal agent available through voice, chat, and connected devices.",
     bullets: [
       "Native voice capture and playback with AVAudioEngine",
       "Real-time WebSocket sessions with AI providers",
@@ -70,13 +70,15 @@ const PROJECT_EN: Record<
       "Face ID privacy lock with automated tests",
     ],
     longDesc:
-      "Blue iOS is a native client for the Blue ecosystem in active development. It supports voice and chat conversations with AI services in real time through a WebSocket architecture. The app includes audio capture and playback with AVAudioEngine, an identity and enrollment layer based on P256 signatures, and privacy protection through Face ID. Its quality is verified with unit, integration, and UI tests.",
+      "Blue iOS is the native mobile client for Blue, a distributed personal-agent platform inspired by a Jarvis-like experience. The app connects real-time voice and chat to Blue's decoupled core, with P256 identity and Face ID privacy. The broader platform includes durable tasks, protected memory, and connected agents; its roadmap covers cross-device continuity, omnichannel operation, and secure home control.",
     features: [
       "Native audio capture and playback with AVAudioEngine",
       "Real-time WebSocket communication with AI providers",
       "Identity, enrollment, and P256 signatures",
       "Face ID and LocalAuthentication privacy protection",
       "Unit, integration, and UI tests",
+      "Decoupled client for Blue's distributed core",
+      "Roadmap: cross-device continuity, channels, and connected-home control",
     ],
   },
   blujoy: {
@@ -183,26 +185,34 @@ const EXPERIENCE_EN: Record<
   string,
   { role: string; location: string; bullets: string[] }
 > = {
-  "Karina Import": {
-    role: "Technology Solutions and Digital Transformation",
-    location: "Lima, Peru",
+  Driven: {
+    role: "Full Stack and Automation Developer",
+    location: "Remote · MAY 2026 — AUG 2026",
     bullets: [
-      "Automation of commercial and customer-support processes",
-      "Functional and technical requirements analysis for internal solutions",
-      "External API integrations: WhatsApp Cloud, Facebook Graph, and Bsale",
-      "Automation workflows with self-hosted N8N on DigitalOcean and Make",
-      "Technical and functional documentation for each delivered solution",
+      "Full-stack development of reports, APIs, and business logic",
+      "GoHighLevel and Drivenbox integration through APIs, webhooks, and WebSockets",
+      "Google Sheets to PostgreSQL data migration and validation",
+      "Drivenbox ERP development with NestJS, React, and PostgreSQL",
+      "Apps Script automation, VPS maintenance, and technical documentation",
+    ],
+  },
+  "Karina Import": {
+    role: "Full Stack and Automation Developer",
+    location: "Lima, Peru · FEB 2025 — MAR 2026",
+    bullets: [
+      "Custom websites, WordPress, WooCommerce, and Bsale integrations",
+      "AI business assistant for web, Facebook, Instagram, and WhatsApp",
+      "Quotation platform with Next.js, React, Node.js, Appwrite, PDF, and WhatsApp",
+      "Automation with ManyChat, N8N, Make, and Google Apps Script",
     ],
   },
   Fertigyn: {
-    role: "IT Systems Consultant",
-    location: "Miraflores, Peru · Hybrid",
+    role: "IT Support Analyst",
+    location: "Lima, Peru · MAY 2023 — JAN 2025",
     bullets: [
-      "Requirements analysis and client-need discovery",
-      "Functional and technical analysis documentation",
-      "Development, programming, and configuration of technology solutions",
-      "Participation in project execution and implementation",
-      "Technical support, user manuals, and quality checks through testing",
+      "On-site and remote hardware and software support with TeamViewer",
+      "Functional assessment of medical software and requirements discovery",
+      "Internal AppSheet apps, prototypes, and user documentation",
     ],
   },
 };

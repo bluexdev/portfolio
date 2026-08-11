@@ -152,7 +152,7 @@ describe("Servicios", () => {
     act(() =>
       container.querySelector<HTMLButtonElement>("button[aria-label='Página siguiente']")!.click()
     );
-    expect(container.textContent).toContain("Aplicaciones iOS");
+    expect(container.textContent).toContain("Apps móviles nativas y multiplataforma");
     expect(container.textContent).toContain("IA y automatización");
   });
 });

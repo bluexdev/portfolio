@@ -153,9 +153,9 @@ describe("projectCatalog", () => {
     expect(FALLBACK_PROJECTS.every((project) => project.categories.length > 0)).toBe(true);
   });
 
-  it("presents Blue iOS as two complete device screens on its featured card", () => {
+  it("reuses the strongest complementary Blue screens on its featured cover", () => {
     expect(PROJECT_MEDIA["blue-ios"].card).toEqual([
-      "/projects/blue-ios/voice.webp",
+      "/projects/blue-ios/privacy.webp",
       "/projects/blue-ios/chat.webp",
     ]);
   });

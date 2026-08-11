@@ -22,14 +22,14 @@ describe("portfolio services", () => {
       "Webs para empresas",
       "Ecommerce y CMS",
       "Sistemas, APIs e integraciones",
-      "Aplicaciones iOS",
+      "Apps móviles nativas y multiplataforma",
       "IA y automatización",
     ]);
     expect(getServices("en").map(({ title }) => title)).toEqual([
       "Business websites",
       "Ecommerce and CMS",
       "Systems, APIs, and integrations",
-      "Native iOS apps",
+      "Native and cross-platform mobile apps",
       "AI and automation",
     ]);
 
@@ -85,6 +85,8 @@ describe("portfolio services", () => {
         phone: "+51 938 847 564",
         email: "carlos@example.com",
       })
-    ).toBe("mailto:carlos@example.com?subject=Consulta%20sobre%20Aplicaciones%20iOS");
+    ).toBe(
+      "mailto:carlos@example.com?subject=Consulta%20sobre%20Apps%20m%C3%B3viles%20nativas%20y%20multiplataforma"
+    );
   });
 });

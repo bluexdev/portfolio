@@ -134,7 +134,7 @@ describe("dense section resize normalization", () => {
     await act(async () => resizeTo(390));
 
     expect(container.querySelector(".stack-section__card")?.textContent).toContain("TESTING");
-    expect(container.querySelector(".section-pager__status")?.textContent).toBe("Página 3 de 4");
+    expect(container.querySelector(".section-pager__status")?.textContent).toBe("Página 3 de 5");
   });
 
   it("keeps the first visible Blog link in view when resizing from tablet to mobile", async () => {

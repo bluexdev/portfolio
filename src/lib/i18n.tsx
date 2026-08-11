@@ -199,7 +199,7 @@ const es: Dict = {
   },
   hero: {
     tag: "CARLOS ALVAREZ PONCE",
-    sub: "FULL STACK DEVELOPER · FOUNDER @ XBLUE · AI / AUTOMATION · LIMA, PE",
+    sub: "FULL STACK · MOBILE · IA / AUTOMATION · LIMA, PE",
     positioning:
       "Desarrollo software en Lima, Perú, para empresas y equipos, con disponibilidad para proyectos locales y trabajo remoto en Latinoamérica e internacionalmente.",
     ctaServices: "[ SERVICIOS ]",
@@ -216,19 +216,18 @@ const es: Dict = {
     ),
     p1: (
       <>
-        Desarrollador Full Stack con ~3 años de experiencia en entornos reales, especializado en{" "}
-        <strong className="font-semibold text-white">Next.js, NestJS y JavaScript</strong>. Desarrollo
-        y mantengo <strong className="font-semibold text-sky">BluJoy</strong>, un e-commerce en
-        producción con autenticación JWT, pagos live vía Culqi y webhooks idempotentes, y{" "}
-        <strong className="font-semibold text-sky">ReparaFlow</strong>, un SaaS multi-tenant con
-        arquitectura completa (NestJS, Prisma, Docker, CI/CD) actualmente en evolución activa.
-        Trabajo con principios SOLID, Clean Architecture y Git en flujos organizados.
+        Desarrollador Full Stack con ~3 años de experiencia profesional y estudiante de octavo ciclo
+        de Ingeniería de Software en UPC. Construyo <strong className="font-semibold text-white">web,
+        APIs, automatizaciones y apps móviles</strong> nativas o multiplataforma. Desarrollo productos
+        como <strong className="font-semibold text-sky">BluJoy</strong>, ReparaFlow y Blue, una
+        plataforma de agente personal distribuido, aplicando arquitectura mantenible, pruebas y
+        despliegues reales.
       </>
     ),
     p2: "",
     photoAlt: "Foto de Carlos Alvarez Ponce",
     stats: [
-      { n: "FULL STACK", l: "Next.js · NestJS · JavaScript" },
+      { n: "FULL STACK", l: "Web · APIs · Mobile" },
       { n: "~3 AÑOS", l: "en desarrollo de software" },
       { n: "PROD", l: "BluJoy · ReparaFlow" },
       { n: "LIMA", l: "Perú · Disponible remoto" },
@@ -408,7 +407,7 @@ const en: Dict = {
   },
   hero: {
     tag: "CARLOS ALVAREZ PONCE",
-    sub: "FULL STACK DEVELOPER · FOUNDER @ XBLUE · AI / AUTOMATION · LIMA, PE",
+    sub: "FULL STACK · MOBILE · AI / AUTOMATION · LIMA, PE",
     positioning:
       "I build software from Lima, Peru, for companies and teams, available for local projects and remote work across Latin America and internationally.",
     ctaServices: "[ SERVICES ]",
@@ -425,19 +424,17 @@ const en: Dict = {
     ),
     p1: (
       <>
-        Full Stack Developer with ~3 years of real-world experience, specialized in{" "}
-        <strong className="font-semibold text-white">Next.js, NestJS and JavaScript</strong>. I build
-        and maintain <strong className="font-semibold text-sky">BluJoy</strong>, a production
-        e-commerce product with JWT authentication, live Culqi payments and idempotent webhooks, and{" "}
-        <strong className="font-semibold text-sky">ReparaFlow</strong>, a multi-tenant SaaS with a
-        complete architecture (NestJS, Prisma, Docker, CI/CD) currently in active evolution. I work
-        with SOLID principles, Clean Architecture and organized Git flows.
+        Full Stack Developer with ~3 years of professional experience and an eighth-cycle Software
+        Engineering student at UPC. I build <strong className="font-semibold text-white">web products,
+        APIs, automation, and native or cross-platform mobile apps</strong>. My work includes{" "}
+        <strong className="font-semibold text-sky">BluJoy</strong>, ReparaFlow, and Blue, a distributed
+        personal-agent platform, backed by maintainable architecture, testing, and real deployments.
       </>
     ),
     p2: "",
     photoAlt: "Photo of Carlos Alvarez Ponce",
     stats: [
-      { n: "FULL STACK", l: "Next.js · NestJS · JavaScript" },
+      { n: "FULL STACK", l: "Web · APIs · Mobile" },
       { n: "~3 YRS", l: "building software" },
       { n: "PROD", l: "BluJoy · ReparaFlow" },
       { n: "LIMA", l: "Peru · Remote available" },
