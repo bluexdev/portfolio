@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import {
   SiAngular,
   SiDocker,
@@ -34,8 +37,15 @@ import {
   type IconType,
 } from "@icons-pack/react-simple-icons";
 import RevealStagger from "@/components/fx/RevealStagger";
+import SectionPager from "@/components/layout/SectionPager";
 import { CORE_TECHS, SKILLS } from "@/lib/content";
-import type { Dict } from "@/lib/i18n";
+import type { DenseSectionCopy } from "@/lib/i18n";
+import {
+  getPageCount,
+  getStackPageSize,
+  normalizePageIndex,
+  pageItems,
+} from "@/lib/sectionPagination";
 
 const ICON_COLOR = "5FB8FF";
 const ICONS: Record<string, IconType> = {
@@ -73,22 +83,53 @@ const ICONS: Record<string, IconType> = {
   whatsapp: SiWhatsapp,
 };
 
-export default function Stack({ index, dict }: { index: number; dict: Dict }) {
-  return (
-    <section className="cx-section py-[clamp(84px,11vh,104px)]">
-      <RevealStagger index={index} className="m-auto w-full max-w-[1280px]">
-        <div className="mb-[30px]">
-          <div className="cx-label mb-4">{dict.stack.label}</div>
-          <h2 className="m-0 font-display text-[clamp(20px,3.4vw,40px)] text-white">
-            {dict.stack.title}
-          </h2>
-        </div>
+export default function Stack({
+  index,
+  copy,
+  pager,
+}: {
+  index: number;
+  copy: DenseSectionCopy["stack"];
+  pager: DenseSectionCopy["pager"];
+}) {
+  const [viewportWidth, setViewportWidth] = useState(1440);
+  const [page, setPage] = useState(0);
+  const previousPageSize = useRef(getStackPageSize(viewportWidth));
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
-          {SKILLS.map((cat) => (
+  useEffect(() => {
+    const update = () => setViewportWidth(window.innerWidth);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const pageSize = getStackPageSize(viewportWidth);
+
+  useEffect(() => {
+    setPage((current) =>
+      normalizePageIndex(current, previousPageSize.current, pageSize, SKILLS.length)
+    );
+    previousPageSize.current = pageSize;
+  }, [pageSize]);
+
+  const visibleSkills = pageItems(SKILLS, page, pageSize);
+  const pageCount = getPageCount(SKILLS.length, pageSize);
+
+  return (
+    <section className="cx-section stack-section">
+      <RevealStagger index={index} className="stack-section__shell">
+        <header className="stack-section__header">
+          <div className="cx-label mb-4">{copy.label}</div>
+          <h2 className="m-0 font-display text-[clamp(20px,3.4vw,40px)] text-white">
+            {copy.titleLead} <span className="text-sky">{copy.titleAccent}</span>
+          </h2>
+        </header>
+
+        <div className="stack-section__grid">
+          {visibleSkills.map((cat) => (
             <div
               key={cat.title}
-              className="border border-blue/20 bg-panel p-5 shadow-pixel-sm transition-all duration-200 hover:border-sky/55 hover:shadow-[5px_5px_0_rgba(0,0,0,.45),0_0_26px_rgba(0,128,255,.18)]"
+              className="stack-section__card border border-blue/20 bg-panel p-5 shadow-pixel-sm transition-all duration-200 hover:border-sky/55 hover:shadow-[5px_5px_0_rgba(0,0,0,.45),0_0_26px_rgba(0,128,255,.18)]"
             >
               <div className="mb-4 font-display text-[10px] tracking-[.02em] text-sky">
                 {cat.title}
@@ -125,6 +166,7 @@ export default function Stack({ index, dict }: { index: number; dict: Dict }) {
             </div>
           ))}
         </div>
+        <SectionPager page={page} pageCount={pageCount} labels={pager} onPageChange={setPage} />
       </RevealStagger>
     </section>
   );

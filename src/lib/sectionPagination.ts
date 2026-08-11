@@ -50,6 +50,18 @@ export function getExperiencePageSize(viewportWidth: number): number {
   return viewportWidth < MOBILE_BREAKPOINT ? 1 : 2;
 }
 
+export function getStackPageSize(viewportWidth: number): number {
+  if (viewportWidth < MOBILE_BREAKPOINT) return 2;
+  if (viewportWidth < DESKTOP_BREAKPOINT) return 4;
+  return 8;
+}
+
+export function getBlogPageSize(viewportWidth: number): number {
+  if (viewportWidth < MOBILE_BREAKPOINT) return 1;
+  if (viewportWidth < DESKTOP_BREAKPOINT) return 2;
+  return 3;
+}
+
 export function getPageStatusLabel(currentPage: number, pageCount: number, template: string): string {
   const current = Math.max(0, Math.floor(currentPage)) + 1;
   const total = Math.max(1, Math.floor(pageCount));

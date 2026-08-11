@@ -8,7 +8,7 @@ import Proyectos from "@/components/sections/Proyectos";
 import Stack from "@/components/sections/Stack";
 import Trayecto from "@/components/sections/Trayecto";
 import { getHomeData } from "@/lib/data";
-import { getDict, getViewportSectionCopy } from "@/lib/i18n";
+import { getDenseSectionCopy, getDict, getViewportSectionCopy } from "@/lib/i18n";
 import {
   getVisibleSections,
   localizeHomeData,
@@ -20,6 +20,7 @@ export default async function HomeScreen({ locale }: { locale: Locale }) {
   const { projects, posts, experience, achievements, settings } = home;
   const dict = getDict(locale);
   const viewportCopy = getViewportSectionCopy(dict);
+  const denseCopy = getDenseSectionCopy(dict);
   const names = getVisibleSections(settings, locale);
   const idx = (n: string) => names.indexOf(n);
 
@@ -46,10 +47,29 @@ export default async function HomeScreen({ locale }: { locale: Locale }) {
           pager={viewportCopy.pager}
         />
       )}
-      <Stack index={idx(dict.names.stack)} dict={dict} />
+      <Stack index={idx(dict.names.stack)} copy={denseCopy.stack} pager={denseCopy.pager} />
       <Proyectos projects={projects} dict={dict} />
       <Arcade index={idx(dict.names.arcade)} dict={dict} />
-      {settings.showBlog && <Blog index={idx(dict.names.blog)} posts={posts} dict={dict} locale={locale} />}
+      {settings.showBlog && (
+        <Blog
+          index={idx(dict.names.blog)}
+          posts={posts.map(
+            ({ slug, glyph, tag, publishedAt, readingTime, title, excerpt, coverUrl }) => ({
+              slug,
+              glyph,
+              tag,
+              publishedAt,
+              readingTime,
+              title,
+              excerpt,
+              coverUrl,
+            })
+          )}
+          copy={denseCopy.blog}
+          pager={denseCopy.pager}
+          locale={locale}
+        />
+      )}
       <Contacto index={idx(dict.names.contacto)} settings={settings} dict={dict} />
     </HorizontalTrack>
   );

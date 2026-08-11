@@ -1,35 +1,74 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import RevealStagger from "@/components/fx/RevealStagger";
-import type { Dict } from "@/lib/i18n";
+import SectionPager from "@/components/layout/SectionPager";
+import type { DenseSectionCopy } from "@/lib/i18n";
 import type { Locale } from "@/lib/portfolioConfig";
+import {
+  getBlogPageSize,
+  getPageCount,
+  normalizePageIndex,
+  pageItems,
+} from "@/lib/sectionPagination";
 import type { Post } from "@/lib/types";
+
+export type BlogCardPost = Pick<
+  Post,
+  "slug" | "glyph" | "tag" | "publishedAt" | "readingTime" | "title" | "excerpt" | "coverUrl"
+>;
 
 export default function Blog({
   index,
   posts,
-  dict,
+  copy,
+  pager,
   locale,
 }: {
   index: number;
-  posts: Post[];
-  dict: Dict;
+  posts: BlogCardPost[];
+  copy: DenseSectionCopy["blog"];
+  pager: DenseSectionCopy["pager"];
   locale: Locale;
 }) {
   const prefix = locale === "en" ? "/en" : "";
+  const [viewportWidth, setViewportWidth] = useState(1440);
+  const [page, setPage] = useState(0);
+  const previousPageSize = useRef(getBlogPageSize(viewportWidth));
+
+  useEffect(() => {
+    const update = () => setViewportWidth(window.innerWidth);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const pageSize = getBlogPageSize(viewportWidth);
+
+  useEffect(() => {
+    setPage((current) =>
+      normalizePageIndex(current, previousPageSize.current, pageSize, posts.length)
+    );
+    previousPageSize.current = pageSize;
+  }, [pageSize, posts.length]);
+
+  const visiblePosts = pageItems(posts, page, pageSize);
+  const pageCount = getPageCount(posts.length, pageSize);
 
   return (
-    <section className="cx-section py-[clamp(82px,11vh,104px)]">
-      <RevealStagger index={index} className="m-auto w-full max-w-[1200px]">
-        <div className="mb-[30px]">
-          <div className="cx-label mb-4">{dict.blog.label}</div>
+    <section className="cx-section blog-section">
+      <RevealStagger index={index} className="blog-section__shell">
+        <header className="blog-section__header">
+          <div className="cx-label mb-4">{copy.label}</div>
           <h2 className="m-0 font-display text-[clamp(20px,3.4vw,40px)] text-white">
-            {dict.blog.title}
+            {copy.titleLead}<span className="text-sky">{copy.titleAccent}</span>
           </h2>
-        </div>
+        </header>
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-[18px]">
-          {posts.map((post) => (
+        <div className="blog-section__grid">
+          {visiblePosts.map((post) => (
             <Link
               key={post.slug}
               href={`${prefix}/blog/${post.slug}`}
@@ -64,12 +103,13 @@ export default function Blog({
                   {post.excerpt}
                 </p>
                 <div className="font-mono text-[11px] tracking-[.14em] text-cyan">
-                  {dict.blog.read}
+                  {copy.read}
                 </div>
               </div>
             </Link>
           ))}
         </div>
+        <SectionPager page={page} pageCount={pageCount} labels={pager} onPageChange={setPage} />
       </RevealStagger>
     </section>
   );

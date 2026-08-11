@@ -10,6 +10,36 @@ import {
 } from "./sectionPagination";
 
 describe("sectionPagination", () => {
+  it("shows two Stack categories per page on mobile and progressively more on wider screens", async () => {
+    const pagination = (await import("./sectionPagination")) as typeof import("./sectionPagination") & {
+      getStackPageSize?: (viewportWidth: number) => number;
+    };
+
+    expect(pagination.getStackPageSize).toBeTypeOf("function");
+    if (!pagination.getStackPageSize) return;
+
+    expect(pagination.getStackPageSize(390)).toBe(2);
+    expect(pagination.getStackPageSize(767)).toBe(2);
+    expect(pagination.getStackPageSize(768)).toBe(4);
+    expect(pagination.getStackPageSize(1366)).toBe(8);
+  });
+
+  it("shows one, two, or three Blog cards as the viewport grows", async () => {
+    const pagination = (await import("./sectionPagination")) as typeof import("./sectionPagination") & {
+      getBlogPageSize?: (viewportWidth: number) => number;
+    };
+
+    expect(pagination.getBlogPageSize).toBeTypeOf("function");
+    if (!pagination.getBlogPageSize) return;
+
+    expect(pagination.getBlogPageSize(390)).toBe(1);
+    expect(pagination.getBlogPageSize(767)).toBe(1);
+    expect(pagination.getBlogPageSize(768)).toBe(2);
+    expect(pagination.getBlogPageSize(1199)).toBe(2);
+    expect(pagination.getBlogPageSize(1200)).toBe(3);
+    expect(pagination.getBlogPageSize(1440)).toBe(3);
+  });
+
   it("clamps a requested page to the available range", () => {
     expect(clampPageIndex(-2, 9, 4)).toBe(0);
     expect(clampPageIndex(8, 9, 4)).toBe(2);
@@ -75,6 +105,33 @@ describe("sectionPagination", () => {
     while (pending.length > 0) {
       const value = pending.pop();
       expect(typeof value).not.toBe("function");
+      if (value && typeof value === "object") pending.push(...Object.values(value));
+    }
+  });
+
+  it("creates an exact serializable DTO for Stack and Blog client boundaries", async () => {
+    (globalThis as typeof globalThis & { React: typeof import("react") }).React = await import(
+      "react"
+    );
+    const i18n = await import("./i18n");
+    const factory = (
+      i18n as typeof i18n & {
+        getDenseSectionCopy?: (dict: ReturnType<typeof i18n.getDict>) => unknown;
+      }
+    ).getDenseSectionCopy;
+
+    expect(factory).toBeTypeOf("function");
+    if (!factory) return;
+
+    const copy = factory(i18n.getDict("es")) as Record<string, unknown>;
+    expect(Object.keys(copy).sort()).toEqual(["blog", "pager", "stack"]);
+    expect(() => structuredClone(copy)).not.toThrow();
+
+    const pending: unknown[] = [copy];
+    while (pending.length > 0) {
+      const value = pending.pop();
+      expect(typeof value).not.toBe("function");
+      expect(typeof value).not.toBe("symbol");
       if (value && typeof value === "object") pending.push(...Object.values(value));
     }
   });

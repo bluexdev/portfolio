@@ -57,7 +57,7 @@ export interface Dict {
     experienceTab: string;
     achievementsTab: string;
   };
-  stack: { label: string; title: ReactNode };
+  stack: { label: string; titleLead: string; titleAccent: string };
   proyectos: {
     label: string;
     title: ReactNode;
@@ -101,7 +101,14 @@ export interface Dict {
     left: string;
     right: string;
   };
-  blog: { label: string; title: ReactNode; read: string; back: string; by: string };
+  blog: {
+    label: string;
+    titleLead: string;
+    titleAccent: string;
+    read: string;
+    back: string;
+    by: string;
+  };
   contacto: {
     label: string;
     title: ReactNode;
@@ -118,6 +125,16 @@ export function getViewportSectionCopy(dict: Dict): ViewportSectionCopy {
     pager: dict.pager,
     perfil: dict.perfil,
     trayecto: dict.trayecto,
+  };
+}
+
+export type DenseSectionCopy = Pick<Dict, "pager" | "stack" | "blog">;
+
+export function getDenseSectionCopy(dict: Dict): DenseSectionCopy {
+  return {
+    pager: dict.pager,
+    stack: dict.stack,
+    blog: dict.blog,
   };
 }
 
@@ -205,11 +222,8 @@ const es: Dict = {
   },
   stack: {
     label: "// STACK_TÉCNICO",
-    title: (
-      <>
-        EL <span className="text-sky">ARSENAL</span>
-      </>
-    ),
+    titleLead: "EL",
+    titleAccent: "ARSENAL",
   },
   proyectos: {
     label: "// PROYECTOS",
@@ -294,11 +308,8 @@ const es: Dict = {
   },
   blog: {
     label: "// BLOG",
-    title: (
-      <>
-        DEV<span className="text-sky">_</span>LOG
-      </>
-    ),
+    titleLead: "DEV",
+    titleAccent: "_LOG",
     read: "LEER →",
     back: "← VOLVER A DEV_LOG",
     by: "por",
@@ -400,11 +411,8 @@ const en: Dict = {
   },
   stack: {
     label: "// TECH_STACK",
-    title: (
-      <>
-        THE <span className="text-sky">ARSENAL</span>
-      </>
-    ),
+    titleLead: "THE",
+    titleAccent: "ARSENAL",
   },
   proyectos: {
     label: "// PROJECTS",
@@ -489,11 +497,8 @@ const en: Dict = {
   },
   blog: {
     label: "// BLOG",
-    title: (
-      <>
-        DEV<span className="text-sky">_</span>LOG
-      </>
-    ),
+    titleLead: "DEV",
+    titleAccent: "_LOG",
     read: "READ →",
     back: "← BACK TO DEV_LOG",
     by: "by",
