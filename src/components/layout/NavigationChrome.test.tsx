@@ -3,7 +3,7 @@
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getCompactHudIndices } from "../../lib/utils";
+import { getCompactHudIndices, shouldUseCompactHud } from "../../lib/utils";
 import BottomHud from "./BottomHud";
 import TopBar from "./TopBar";
 
@@ -111,5 +111,23 @@ describe("navigation chrome accessibility", () => {
     act(() => targets[2].click());
     expect(track.goTo).toHaveBeenNthCalledWith(1, 2);
     expect(track.goTo).toHaveBeenNthCalledWith(2, 4);
+  });
+
+  it("keeps the compact rail through 355px and switches to the full rail at 356px", () => {
+    expect(shouldUseCompactHud(341)).toBe(true);
+    expect(shouldUseCompactHud(355)).toBe(true);
+    expect(shouldUseCompactHud(356)).toBe(false);
+
+    act(() =>
+      root.render(
+        <BottomHud
+          hud={{ scroll: "DESPLAZA", swipeHint: "DESLIZA", menuLabel: "MENÚ", closeMenu: "CERRAR" }}
+        />
+      )
+    );
+    expect(container.querySelector("[data-hud-full]")?.className).toContain("max-[355px]:hidden");
+    expect(container.querySelector("[data-hud-compact]")?.className).toContain(
+      "max-[355px]:flex"
+    );
   });
 });

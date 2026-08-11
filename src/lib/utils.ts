@@ -14,6 +14,10 @@ export function getCompactHudIndices(activeIndex: number, total: number): number
   return [current - 1, current, current + 1].filter((index) => index >= 0 && index < total);
 }
 
+export function shouldUseCompactHud(viewportWidth: number): boolean {
+  return viewportWidth < 356;
+}
+
 /** Hash determinista de string → entero (para seeds de previews) */
 export function hashSeed(s: string): number {
   let h = 2166136261;

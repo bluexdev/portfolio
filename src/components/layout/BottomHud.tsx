@@ -54,11 +54,11 @@ export default function BottomHud({ hud }: { hud: Dict["hud"] }) {
         </span>
       </div>
 
-      <div data-hud-full className="pointer-events-auto flex shrink-0 max-[340px]:hidden">
+      <div data-hud-full className="pointer-events-auto flex shrink-0 max-[355px]:hidden">
         {names.map((_, idx) => renderTarget(idx))}
       </div>
 
-      <div data-hud-compact className="pointer-events-auto hidden shrink-0 max-[340px]:flex">
+      <div data-hud-compact className="pointer-events-auto hidden shrink-0 max-[355px]:flex">
         {getCompactHudIndices(activeIdx, names.length).map(renderTarget)}
       </div>
 

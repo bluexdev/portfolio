@@ -96,3 +96,7 @@ The seven 44 px HUD targets require 308 px before the counter and outer padding,
 RED at 320 px: the compact-index contract was missing (`getCompactHudIndices is not a function`), while the existing two chrome tests passed. GREEN after implementation and responsive-rail test scoping: 3/3 chrome tests, then 18/18 combined focused navigation tests. The 320 px test verifies indices `[2,3,4]` at active index 3, a total 132 px target width within the 284 px padded viewport, current-state semantics, and reachable previous/next click destinations.
 
 The in-app Browser runtime again reported that no browser was available, so 320/360 live screenshots could not be captured. No standalone fallback or build was used.
+
+## Review fix round 3
+
+The compact HUD breakpoint now includes every width below the full rail's calculated 356 px minimum: compact through 355 px, full from 356 px. RED: the exact 341/355/356 helper contract was absent while the prior three chrome tests passed. GREEN: 4/4 focused chrome tests after changing both responsive rail variants to `max-[355px]`.
