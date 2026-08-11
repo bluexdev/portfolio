@@ -1,19 +1,18 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTrack } from "./HorizontalTrack";
 import type { Dict } from "../../lib/i18n";
 import { portfolioTrack } from "../../lib/analytics";
-import type { Locale } from "../../lib/portfolioConfig";
+import { localeSectionHref, type Locale } from "../../lib/portfolioConfig";
 
 export default function MobileMenu({ hud, locale }: { hud: Dict["hud"]; locale: Locale }) {
-  const { names, goTo, soundOn, toggleSound, playBlip, setNavigationLocked } = useTrack();
+  const { names, activeIdx, goTo, soundOn, toggleSound, playBlip, setNavigationLocked } = useTrack();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const nextLocale = locale === "en" ? "ES" : "EN";
-  const nextHref = locale === "en" ? "/" : "/en";
+  const nextHref = localeSectionHref(locale, names[activeIdx] ?? names[0] ?? "");
   const closeMenu = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
@@ -117,13 +116,17 @@ export default function MobileMenu({ hud, locale }: { hud: Dict["hud"]; locale: 
             >
               {soundOn ? "🔊" : "🔇"}
             </button>
-            <Link
+            <a
               href={nextHref}
-              onClick={() => portfolioTrack("Language Toggle", { to: nextLocale, locale })}
+              onClick={(event) => {
+                event.preventDefault();
+                portfolioTrack("Language Toggle", { to: nextLocale, locale });
+                window.location.assign(nextHref);
+              }}
               className="border border-white/16 px-4 py-3 font-mono text-xs text-white/65 no-underline"
             >
               {nextLocale}
-            </Link>
+            </a>
           </div>
         </div>
       )}

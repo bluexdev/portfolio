@@ -24,7 +24,7 @@ vi.mock("../../lib/analytics", () => ({ portfolioTrack: vi.fn() }));
 vi.mock("../fx/Scramble", () => ({ default: ({ text }: { text: string }) => text }));
 vi.mock("next/link", () => ({
   default: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-    <a href={href} {...props}>
+    <a href={href} data-next-link="true" {...props}>
       {children}
     </a>
   ),
@@ -53,6 +53,16 @@ describe("navigation chrome accessibility", () => {
 
     expect(container.querySelector("button[aria-current='page']")?.textContent).toBe("PERFIL");
     expect(container.querySelectorAll("button[aria-current='page']")).toHaveLength(1);
+  });
+
+  it("uses a full-document locale link and preserves the equivalent section hash", () => {
+    act(() => root.render(<TopBar locale="es" />));
+
+    const language = Array.from(container.querySelectorAll("a")).find(
+      (link) => link.textContent === "EN"
+    );
+    expect(language?.getAttribute("href")).toBe("/en#profile");
+    expect(language?.hasAttribute("data-next-link")).toBe(false);
   });
 
   it("renders 44px HUD targets around unchanged 11px dots and marks the active target", () => {

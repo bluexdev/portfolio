@@ -57,6 +57,7 @@ const navigationModule = utilsModule as unknown as {
   getNearestSectionIndex?: (offset: number, offsets: number[]) => number;
   getWheelIntent?: WheelIntent;
   getTouchEndSectionIndex?: TouchEndSection;
+  getDeepLinkSectionIndex?: (names: string[], hash: string) => number;
   normalizeWheelDelta?: (input: {
     delta: number;
     deltaMode: number;
@@ -65,6 +66,22 @@ const navigationModule = utilsModule as unknown as {
 };
 
 describe("track navigation gestures", () => {
+  it("resolves localized deep links after a client-side locale transition", () => {
+    expect(navigationModule.getDeepLinkSectionIndex).toBeTypeOf("function");
+    expect(
+      navigationModule.getDeepLinkSectionIndex!(
+        ["HOME", "PROFILE", "JOURNEY", "STACK", "SERVICES", "PROJECTS", "ARCADE", "CONTACT"],
+        "#services"
+      )
+    ).toBe(4);
+    expect(
+      navigationModule.getDeepLinkSectionIndex!(
+        ["INICIO", "PERFIL", "TRAYECTO", "STACK", "SERVICIOS", "PROYECTOS", "ARCADE", "CONTACTO"],
+        "#servicios"
+      )
+    ).toBe(4);
+  });
+
   const wheelCases: Array<{
     name: string;
     input: Parameters<WheelDecision>[0];

@@ -10,6 +10,7 @@ import MobileMenu from "./MobileMenu";
 
 const track = vi.hoisted(() => ({
   names: ["INICIO", "PERFIL"],
+  activeIdx: 1,
   goTo: vi.fn(),
   soundOn: false,
   toggleSound: vi.fn(),
@@ -21,7 +22,7 @@ vi.mock("./HorizontalTrack", () => ({ useTrack: () => track }));
 vi.mock("../../lib/analytics", () => ({ portfolioTrack: vi.fn() }));
 vi.mock("next/link", () => ({
   default: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-    <a href={href} {...props}>
+    <a href={href} data-next-link="true" {...props}>
       {children}
     </a>
   ),
@@ -85,6 +86,15 @@ describe("MobileMenu modal behavior", () => {
     root = createRoot(container);
 
     expect(track.setNavigationLocked).toHaveBeenLastCalledWith(false);
+  });
+
+  it("uses a full-document locale link and preserves the current section", () => {
+    act(() => container.querySelector<HTMLButtonElement>("button")!.click());
+    const language = Array.from(container.querySelectorAll("a")).find(
+      (link) => link.textContent === "EN"
+    );
+    expect(language?.getAttribute("href")).toBe("/en#profile");
+    expect(language?.hasAttribute("data-next-link")).toBe(false);
   });
 
   it("keeps every navigation target in a dedicated constrained-height scroll surface", () => {

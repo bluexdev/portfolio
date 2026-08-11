@@ -21,6 +21,7 @@ import Konami from "@/components/fx/Konami";
 import type { Dict } from "@/lib/i18n";
 import type { Locale } from "@/lib/portfolioConfig";
 import {
+  getDeepLinkSectionIndex,
   getNearestSectionIndex,
   getResizedTrackState,
   getTouchEndSectionIndex,
@@ -99,6 +100,7 @@ export default function HorizontalTrack({
   const audioRef = useRef<AudioContext | null>(null);
   const namesRef = useRef(names);
   namesRef.current = names;
+  const namesKey = names.join("\u0000");
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [xblue, setXblue] = useState(false);
@@ -343,18 +345,19 @@ export default function HorizontalTrack({
     window.addEventListener("resize", onResize);
 
     // medir tras montar y cuando carguen las fuentes (cambian anchos)
-    const setup = () => {
+    const syncFromHash = () => {
       measure();
-      // deep-link por hash: #proyectos, #arcade, …
-      const hash = window.location.hash.replace("#", "").toUpperCase();
-      const idx = namesRef.current.indexOf(hash);
-      if (idx > 0) {
-        const o = scroll.current.offsets[idx] ?? 0;
-        scroll.current.target = clamp(o);
-        scroll.current.current = scroll.current.target;
-      }
+      vp.scrollLeft = 0;
+      const idx = getDeepLinkSectionIndex(namesRef.current, window.location.hash);
+      const offset = clamp(scroll.current.offsets[idx] ?? 0);
+      scroll.current.target = offset;
+      scroll.current.current = offset;
+      activeRef.current = idx;
+      setActiveIdx(idx);
     };
-    const raf1 = requestAnimationFrame(() => requestAnimationFrame(setup));
+    const setup = () => syncFromHash();
+    setup();
+    window.addEventListener("hashchange", syncFromHash);
     document.fonts?.ready?.then(() => measure()).catch(() => {});
 
     try {
@@ -376,6 +379,7 @@ export default function HorizontalTrack({
     // loop principal: lerp + progreso + sección activa
     let raf = 0;
     const loop = () => {
+      if (vp.scrollLeft !== 0) vp.scrollLeft = 0;
       const s = scroll.current;
       s.current += (s.target - s.current) * LERP;
       if (Math.abs(s.target - s.current) < 0.4) s.current = s.target;
@@ -404,7 +408,6 @@ export default function HorizontalTrack({
 
     return () => {
       cancelAnimationFrame(raf);
-      cancelAnimationFrame(raf1);
       clearTimeout(nudgeT);
       vp.removeEventListener("wheel", onWheel);
       vp.removeEventListener("touchstart", onTouchStart);
@@ -412,9 +415,10 @@ export default function HorizontalTrack({
       vp.removeEventListener("touchend", onTouchEnd);
       vp.removeEventListener("touchcancel", onTouchEnd);
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("hashchange", syncFromHash);
       window.removeEventListener("resize", onResize);
     };
-  }, [clamp, goTo, markExplored, measure]);
+  }, [clamp, goTo, locale, markExplored, measure, namesKey]);
 
   const value = useMemo<TrackContextValue>(
     () => ({
@@ -453,7 +457,7 @@ export default function HorizontalTrack({
         <div className="cx-grid-bg absolute inset-0 z-0" />
 
         {/* viewport / track */}
-        <div ref={viewportRef} className="absolute inset-0 z-[1] overflow-hidden">
+        <div ref={viewportRef} className="absolute inset-0 z-[1] overflow-clip">
           <div ref={trackRef} className="flex h-screen will-change-transform">
             {children}
           </div>

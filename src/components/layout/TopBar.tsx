@@ -1,15 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useTrack } from "./HorizontalTrack";
 import { portfolioTrack } from "../../lib/analytics";
 import { cn } from "../../lib/utils";
-import type { Locale } from "../../lib/portfolioConfig";
+import { localeSectionHref, type Locale } from "../../lib/portfolioConfig";
 
 export default function TopBar({ locale }: { locale: Locale }) {
   const { names, activeIdx, goTo, soundOn, toggleSound, playBlip } = useTrack();
   const nextLocale = locale === "en" ? "ES" : "EN";
-  const nextHref = locale === "en" ? "/" : "/en";
+  const nextHref = localeSectionHref(locale, names[activeIdx] ?? names[0] ?? "");
 
   return (
     <div className="pointer-events-none absolute inset-x-0 top-0 z-[38] isolate flex min-w-0 items-center justify-between border-b border-blue/30 bg-ink/95 px-[clamp(18px,4vw,40px)] py-4 shadow-[0_8px_24px_rgba(5,5,12,.72)] backdrop-blur-sm">
@@ -58,13 +57,17 @@ export default function TopBar({ locale }: { locale: Locale }) {
         >
           {soundOn ? "🔊" : "🔇"}
         </button>
-        <Link
+        <a
           href={nextHref}
-          onClick={() => portfolioTrack("Language Toggle", { to: nextLocale, locale })}
+          onClick={(event) => {
+            event.preventDefault();
+            portfolioTrack("Language Toggle", { to: nextLocale, locale });
+            window.location.assign(nextHref);
+          }}
           className="border border-white/14 px-2 py-1.5 font-mono text-[11px] text-white/50 no-underline transition-colors hover:border-cyan/55 hover:text-cyan"
         >
           {nextLocale}
-        </Link>
+        </a>
       </div>
     </div>
   );

@@ -81,6 +81,13 @@ export function getNearestSectionIndex(offset: number, offsets: number[]): numbe
   return nearest;
 }
 
+export function getDeepLinkSectionIndex(names: string[], hash: string): number {
+  const normalizedHash = decodeURIComponent(hash.replace(/^#/, "")).trim().toLocaleUpperCase();
+  if (!normalizedHash) return 0;
+  const index = names.findIndex((name) => name.toLocaleUpperCase() === normalizedHash);
+  return index < 0 ? 0 : index;
+}
+
 export function getWheelIntent({
   state,
   delta,

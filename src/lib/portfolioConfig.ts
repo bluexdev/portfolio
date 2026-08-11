@@ -4,6 +4,58 @@ import type { HomeData, Project, SiteSettings } from "./types";
 type PartialSettings = Partial<SiteSettings>;
 export type Locale = "es" | "en";
 
+const SECTION_SLUGS: Record<Locale, Record<string, string>> = {
+  es: {
+    INICIO: "",
+    PERFIL: "perfil",
+    TRAYECTO: "trayecto",
+    STACK: "stack",
+    SERVICIOS: "servicios",
+    PROYECTOS: "proyectos",
+    ARCADE: "arcade",
+    BLOG: "blog",
+    CONTACTO: "contacto",
+  },
+  en: {
+    HOME: "",
+    PROFILE: "profile",
+    JOURNEY: "journey",
+    STACK: "stack",
+    SERVICES: "services",
+    PROJECTS: "projects",
+    ARCADE: "arcade",
+    BLOG: "blog",
+    CONTACT: "contact",
+  },
+};
+
+const SECTION_KEYS: Record<Locale, Record<string, string>> = {
+  es: Object.fromEntries(Object.keys(SECTION_SLUGS.es).map((key) => [key, key])),
+  en: {
+    HOME: "INICIO",
+    PROFILE: "PERFIL",
+    JOURNEY: "TRAYECTO",
+    STACK: "STACK",
+    SERVICES: "SERVICIOS",
+    PROJECTS: "PROYECTOS",
+    ARCADE: "ARCADE",
+    BLOG: "BLOG",
+    CONTACT: "CONTACTO",
+  },
+};
+
+export function localeSectionHref(locale: Locale, activeSection: string): string {
+  const targetLocale: Locale = locale === "es" ? "en" : "es";
+  const sectionKey = SECTION_KEYS[locale][activeSection] ?? "INICIO";
+  const targetLabel =
+    targetLocale === "es"
+      ? sectionKey
+      : Object.entries(SECTION_KEYS.en).find(([, key]) => key === sectionKey)?.[0] ?? "HOME";
+  const slug = SECTION_SLUGS[targetLocale][targetLabel] ?? "";
+  const base = targetLocale === "en" ? "/en" : "/";
+  return slug ? `${base}#${slug}` : base;
+}
+
 const PROJECT_EN: Record<
   string,
   Partial<Pick<Project, "summary" | "bullets" | "longDesc" | "features">>
