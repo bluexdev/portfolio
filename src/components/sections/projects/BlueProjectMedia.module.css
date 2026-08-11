@@ -47,8 +47,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0;
-  padding: clamp(14px, 3.5%, 36px) clamp(24px, 8%, 82px);
+  gap: clamp(14px, 4%, 30px);
+  padding: clamp(8px, 2%, 22px);
   background:
     radial-gradient(circle at 58% 35%, rgb(0 148 255 / 0.12), transparent 43%),
     linear-gradient(135deg, #080d17 0%, #03060c 100%);
@@ -56,15 +56,14 @@
 
 .pair .frame:first-child {
   z-index: 2;
-  height: 96%;
-  transform: translateX(8%) rotate(-1.4deg);
+  height: 98%;
+  transform: translateY(-1%) rotate(-1.2deg);
 }
 
 .pair .frame:last-child {
   z-index: 1;
-  height: 84%;
-  margin-left: -4%;
-  transform: translate(-2%, 5%) rotate(2deg);
+  height: 88%;
+  transform: translateY(4%) rotate(1.5deg);
 }
 
 .detailPair {
@@ -94,16 +93,16 @@
 
 @media (max-width: 767px) {
   .pair {
-    padding: 12px 24px;
+    gap: 12px;
+    padding: 8px 12px;
   }
 
   .pair .frame:first-child {
-    height: 92%;
+    height: 96%;
   }
 
   .pair .frame:last-child {
-    height: 80%;
-    margin-left: -8%;
+    height: 86%;
   }
 }
 
@@ -113,12 +112,12 @@
   }
 
   .pair:hover .frame:first-child {
-    transform: translate(4%, -1.5%) rotate(-2deg);
+    transform: translateY(-3%) rotate(-2deg);
     filter: drop-shadow(0 0 14px rgb(0 191 255 / 0.2));
   }
 
   .pair:hover .frame:last-child {
-    transform: translate(2%, 2%) rotate(1deg);
+    transform: translateY(1%) rotate(1deg);
   }
 }
 
