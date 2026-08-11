@@ -810,6 +810,11 @@ button:active {
     object-fit: cover;
   }
 
+  .projects-catalog__cover-image {
+    object-fit: contain;
+    background: #030711;
+  }
+
   .projects-catalog__image--pixel {
     display: block;
     image-rendering: pixelated;

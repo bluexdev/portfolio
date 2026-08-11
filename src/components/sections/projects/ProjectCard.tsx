@@ -3,15 +3,13 @@
 import Image from "next/image";
 import type { Ref } from "react";
 import PixelPreview from "@/components/fx/PixelPreview";
-import { getBlueProjectScreenAlts, PROJECT_MEDIA } from "@/lib/projectCatalog";
+import { PROJECT_MEDIA } from "@/lib/projectCatalog";
 import type { Project } from "@/lib/types";
-import { BlueProjectCover } from "./BlueProjectMedia";
 
 export type ProjectCardProps = {
   project: Project;
   variant: "primary" | "secondary";
   detailLabel: string;
-  blueScreenLabels: readonly [string, string];
   detailTriggerRef?: Ref<HTMLButtonElement>;
   onOpenDetail: (trigger: HTMLButtonElement) => void;
 };
@@ -20,24 +18,21 @@ export default function ProjectCard({
   project,
   variant,
   detailLabel,
-  blueScreenLabels,
   detailTriggerRef,
   onOpenDetail,
 }: ProjectCardProps) {
+  const media = PROJECT_MEDIA[project.id as keyof typeof PROJECT_MEDIA];
+  const coverUrl = media?.cover ?? project.heroUrl;
+
   return (
     <article className={`projects-catalog__card projects-catalog__card--${variant}`}>
       <div className="projects-catalog__media">
-        {project.id === "blue-ios" && variant === "primary" ? (
-          <BlueProjectCover
-            src={PROJECT_MEDIA["blue-ios"].card[0]}
-            alt={getBlueProjectScreenAlts(project.name, blueScreenLabels)[0]}
-          />
-        ) : project.heroUrl ? (
+        {coverUrl ? (
           <Image
-            src={project.heroUrl}
+            src={coverUrl}
             alt={`${project.name} — ${project.tag}`}
             fill
-            className="projects-catalog__image"
+            className="projects-catalog__image projects-catalog__cover-image"
             sizes="(max-width: 767px) 92vw, (max-width: 1279px) 56vw, 760px"
             loading="lazy"
           />

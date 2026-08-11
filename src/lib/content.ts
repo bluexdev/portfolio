@@ -241,7 +241,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     name: "BluJoy",
     tag: "E-COMMERCE",
     status: "EN EVOLUCIÓN",
-    hue: 222,
+    hue: 274,
     seed: 7,
     previewVariant: "shop",
     summary:
@@ -284,7 +284,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     name: "ReparaFlow",
     tag: "SaaS",
     status: "EN EVOLUCIÓN",
-    hue: 205,
+    hue: 28,
     seed: 13,
     previewVariant: "kanban",
     summary:
@@ -322,7 +322,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     name: "CARLXSDEV Portfolio",
     tag: "PORTFOLIO",
     status: "COMPLETADO",
-    hue: 198,
+    hue: 196,
     seed: 64,
     previewVariant: "dash",
     summary:
@@ -363,7 +363,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     name: "Asistente IA",
     tag: "IA / API",
     status: "COMPLETADO",
-    hue: 190,
+    hue: 166,
     seed: 21,
     previewVariant: "chat",
     summary:
@@ -398,7 +398,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     name: "Cotizaciones",
     tag: "DASHBOARD",
     status: "COMPLETADO",
-    hue: 172,
+    hue: 42,
     seed: 33,
     previewVariant: "dash",
     summary:
@@ -423,7 +423,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     name: "MultiJugador",
     tag: "REALTIME",
     status: "COMPLETADO",
-    hue: 248,
+    hue: 286,
     seed: 42,
     previewVariant: "rooms",
     summary:
@@ -458,7 +458,7 @@ export const FALLBACK_PROJECTS: Project[] = [
     name: "Automatización",
     tag: "WORKFLOWS",
     status: "COMPLETADO",
-    hue: 210,
+    hue: 136,
     seed: 55,
     previewVariant: "flow",
     summary:

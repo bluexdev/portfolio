@@ -130,6 +130,7 @@ export function resolveProjectDialogTabIndex({
 
 export const PROJECT_MEDIA = {
   "blue-ios": {
+    cover: "/projects/blue-ios/cover-v2.webp",
     hero: "/projects/blue-ios/voice.webp",
     card: [
       "/projects/blue-ios/voice.webp",
@@ -142,10 +143,12 @@ export const PROJECT_MEDIA = {
     ],
   },
   blujoy: {
+    cover: "/projects/blujoy/cover-v2.webp",
     hero: "/projects/blujoy/home.webp",
     gallery: ["/projects/blujoy/home.webp", "/projects/blujoy/catalog.webp"],
   },
   reparaflow: {
+    cover: "/projects/reparaflow/cover-v2.webp",
     hero: "/projects/reparaflow/home.webp",
     gallery: [
       "/projects/reparaflow/home.webp",
@@ -153,6 +156,7 @@ export const PROJECT_MEDIA = {
     ],
   },
   portfolio: {
+    cover: "/projects/portfolio/cover-v2.webp",
     hero: "/projects/portfolio/home.png",
     gallery: [
       "/projects/portfolio/home.png",
@@ -161,18 +165,22 @@ export const PROJECT_MEDIA = {
     ],
   },
   asistente: {
+    cover: "/projects/asistente/cover-v2.webp",
     hero: "/projects/asistente/architecture.webp",
     gallery: ["/projects/asistente/architecture.webp"],
   },
   cotizaciones: {
+    cover: "/projects/cotizaciones/cover-v2.webp",
     hero: "/projects/cotizaciones/flow.webp",
     gallery: ["/projects/cotizaciones/flow.webp"],
   },
   multijugador: {
+    cover: "/projects/multijugador/cover-v2.webp",
     hero: "/projects/multijugador/realtime.webp",
     gallery: ["/projects/multijugador/realtime.webp"],
   },
   automatizacion: {
+    cover: "/projects/automatizacion/cover-v2.webp",
     hero: "/projects/automatizacion/workflows.webp",
     gallery: ["/projects/automatizacion/workflows.webp"],
   },

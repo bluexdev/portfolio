@@ -153,10 +153,12 @@ describe("projectCatalog", () => {
     expect(FALLBACK_PROJECTS.every((project) => project.categories.length > 0)).toBe(true);
   });
 
-  it("reuses the strongest complementary Blue screens on its featured cover", () => {
-    expect(PROJECT_MEDIA["blue-ios"].card).toEqual([
+  it("keeps generated covers separate from real project screenshots", () => {
+    expect(PROJECT_MEDIA["blue-ios"].cover).toBe("/projects/blue-ios/cover-v2.webp");
+    expect(PROJECT_MEDIA["blue-ios"].gallery).toEqual([
       "/projects/blue-ios/voice.webp",
       "/projects/blue-ios/chat.webp",
+      "/projects/blue-ios/privacy.webp",
     ]);
   });
 
@@ -183,6 +185,8 @@ describe("projectCatalog", () => {
 
   for (const [projectId, media] of Object.entries(PROJECT_MEDIA)) {
     it(`${projectId} has checked-in project media`, () => {
+      expect(media.cover.startsWith("/projects/")).toBe(true);
+      expect(existsSync(join(process.cwd(), "public", media.cover))).toBe(true);
       expect(media.hero.startsWith("/projects/")).toBe(true);
       expect(existsSync(join(process.cwd(), "public", media.hero))).toBe(true);
       for (const url of media.gallery) {
