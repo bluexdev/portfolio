@@ -179,6 +179,38 @@ export default function ProjectDetailDialog({
                   ))}
                 </ul>
 
+                {project.id === "blue-ios" ? (
+                  <section
+                    className="project-detail-dialog__walkthrough-section"
+                    aria-labelledby={`${headingId}-walkthrough`}
+                  >
+                    <div className="project-detail-dialog__walkthrough-heading">
+                      <div>
+                        <h3
+                          id={`${headingId}-walkthrough`}
+                          className="project-detail-dialog__section-title"
+                        >
+                          {"// RECORRIDO BLUE iOS"}
+                        </h3>
+                        <p>ECOSISTEMA → VOZ → CONTINUIDAD</p>
+                      </div>
+                      <span>09s</span>
+                    </div>
+                    <div className="project-detail-dialog__walkthrough-frame">
+                      <video
+                        className="project-detail-dialog__walkthrough"
+                        controls
+                        playsInline
+                        preload="metadata"
+                        poster="/projects/blue-ios/cover-v3.webp"
+                        aria-label={`${project.name} — recorrido visual`}
+                      >
+                        <source src="/projects/blue-ios/walkthrough.mp4" type="video/mp4" />
+                      </video>
+                    </div>
+                  </section>
+                ) : null}
+
                 <div className="project-detail-dialog__actions">
                   {projectExternalLinks(project).map((link) => (
                     <a
@@ -237,28 +269,6 @@ export default function ProjectDetailDialog({
                 </section>
               ) : null}
 
-              {project.id === "blue-ios" ? (
-                <section
-                  className="project-detail-dialog__walkthrough-section"
-                  aria-labelledby={`${headingId}-walkthrough`}
-                >
-                  <h3
-                    id={`${headingId}-walkthrough`}
-                    className="project-detail-dialog__section-title"
-                  >
-                    {"// RECORRIDO BLUE iOS"}
-                  </h3>
-                  <video
-                    className="project-detail-dialog__walkthrough"
-                    controls
-                    playsInline
-                    preload="metadata"
-                    aria-label={`${project.name} — recorrido visual`}
-                  >
-                    <source src="/projects/blue-ios/walkthrough.mp4" type="video/mp4" />
-                  </video>
-                </section>
-              ) : null}
             </div>
           </div>
         </>
