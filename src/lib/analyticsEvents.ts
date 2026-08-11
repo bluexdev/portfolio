@@ -1,8 +1,9 @@
 import type { Locale } from "./portfolioConfig";
 import { SERVICE_IDS, type ServiceId } from "./services";
 import { PROJECT_CATEGORY_IDS, type ProjectCategory } from "./types";
+import { ANALYTICS_CONSENT_KEY } from "./analyticsConsent";
 
-export const ANALYTICS_CONSENT_KEY = "cxd_analytics_consent_v1";
+export { ANALYTICS_CONSENT_KEY } from "./analyticsConsent";
 
 export const PORTFOLIO_EVENT_NAMES = [
   "portfolio_view",

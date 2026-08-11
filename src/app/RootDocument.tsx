@@ -54,7 +54,7 @@ export default function RootDocument({
           dangerouslySetInnerHTML={{ __html: ownerAnalyticsScript }}
         />
         {children}
-        <PortfolioAnalytics locale={language} />
+        <PortfolioAnalytics locale={language} gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
       </body>
     </html>
   );
