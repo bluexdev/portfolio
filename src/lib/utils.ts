@@ -8,6 +8,12 @@ export function pad2(n: number): string {
   return String(n).padStart(2, "0");
 }
 
+export function getCompactHudIndices(activeIndex: number, total: number): number[] {
+  if (total <= 0) return [];
+  const current = Math.max(0, Math.min(total - 1, activeIndex));
+  return [current - 1, current, current + 1].filter((index) => index >= 0 && index < total);
+}
+
 /** Hash determinista de string → entero (para seeds de previews) */
 export function hashSeed(s: string): number {
   let h = 2166136261;

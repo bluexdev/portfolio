@@ -88,3 +88,11 @@ Review findings addressed:
 ### Browser status
 
 Port 3111 was listening, but the Codex in-app Browser runtime reported that no browser was available during this review round. No unapproved standalone-browser fallback was used. The earlier viewport evidence above remains valid for snapping and chrome isolation; this round's new modal and target behavior is covered by focused jsdom integration tests.
+
+## Review fix round 2
+
+The seven 44 px HUD targets require 308 px before the counter and outer padding, so they cannot be contained at 320 px. BottomHud now switches at 340 px and below to a compact previous/current/next rail. Track endpoints expose the current target plus their one available neighbor; wider viewports retain the complete rail. All rendered targets remain 44×44 px with 11×11 px dots and the active target retains `aria-current="page"`.
+
+RED at 320 px: the compact-index contract was missing (`getCompactHudIndices is not a function`), while the existing two chrome tests passed. GREEN after implementation and responsive-rail test scoping: 3/3 chrome tests, then 18/18 combined focused navigation tests. The 320 px test verifies indices `[2,3,4]` at active index 3, a total 132 px target width within the 284 px padded viewport, current-state semantics, and reachable previous/next click destinations.
+
+The in-app Browser runtime again reported that no browser was available, so 320/360 live screenshots could not be captured. No standalone fallback or build was used.

@@ -3,6 +3,7 @@
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { getCompactHudIndices } from "../../lib/utils";
 import BottomHud from "./BottomHud";
 import TopBar from "./TopBar";
 
@@ -34,6 +35,9 @@ describe("navigation chrome accessibility", () => {
   let root: Root;
 
   beforeEach(() => {
+    vi.clearAllMocks();
+    track.names = ["INICIO", "PERFIL"];
+    track.activeIdx = 1;
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);
@@ -60,7 +64,9 @@ describe("navigation chrome accessibility", () => {
       )
     );
 
-    const targets = Array.from(container.querySelectorAll<HTMLButtonElement>("button[aria-label]"));
+    const targets = Array.from(
+      container.querySelectorAll<HTMLButtonElement>("[data-hud-full] button[aria-label]")
+    );
     expect(targets).toHaveLength(2);
     for (const target of targets) {
       expect(Number.parseFloat(target.style.minWidth)).toBeGreaterThanOrEqual(44);
@@ -72,5 +78,38 @@ describe("navigation chrome accessibility", () => {
     expect(container.querySelector("button[aria-current='page']")?.getAttribute("aria-label")).toBe(
       "PERFIL"
     );
+  });
+
+  it("keeps the compact HUD rail contained and every adjacent target reachable at 320px", () => {
+    track.names = ["INICIO", "PERFIL", "TRAYECTO", "STACK", "PROYECTOS", "ARCADE", "CONTACTO"];
+    track.activeIdx = 3;
+
+    expect(getCompactHudIndices(track.activeIdx, track.names.length)).toEqual([2, 3, 4]);
+    act(() =>
+      root.render(
+        <BottomHud
+          hud={{ scroll: "DESPLAZA", swipeHint: "DESLIZA", menuLabel: "MENÚ", closeMenu: "CERRAR" }}
+        />
+      )
+    );
+
+    const compactRail = container.querySelector<HTMLElement>("[data-hud-compact]");
+    const targets = Array.from(compactRail?.querySelectorAll<HTMLButtonElement>("button") ?? []);
+    expect(targets.map((target) => target.getAttribute("aria-label"))).toEqual([
+      "TRAYECTO",
+      "STACK",
+      "PROYECTOS",
+    ]);
+    expect(targets.reduce((width, target) => width + Number.parseFloat(target.style.minWidth), 0)).toBeLessThanOrEqual(
+      320 - 36
+    );
+    expect(compactRail?.querySelector("[aria-current='page']")?.getAttribute("aria-label")).toBe(
+      "STACK"
+    );
+
+    act(() => targets[0].click());
+    act(() => targets[2].click());
+    expect(track.goTo).toHaveBeenNthCalledWith(1, 2);
+    expect(track.goTo).toHaveBeenNthCalledWith(2, 4);
   });
 });
