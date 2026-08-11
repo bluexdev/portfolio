@@ -13,6 +13,7 @@ import {
 import BootScreen from "./BootScreen";
 import BottomHud from "./BottomHud";
 import MobileMenu from "./MobileMenu";
+import PixelCursor from "./PixelCursor";
 import TopBar from "./TopBar";
 import TrackView from "@/components/analytics/TrackView";
 import Grain from "@/components/fx/Grain";
@@ -487,6 +488,7 @@ export default function HorizontalTrack({
         />
 
         <MobileMenu hud={hud} locale={locale} />
+        <PixelCursor />
         <Konami />
         <BootScreen />
       </div>
