@@ -1,7 +1,7 @@
 # Portfolio SEO, GTM, and performance design
 
-**Date:** 2026-08-10  
-**Owner:** Carlos Alvarez Ponce (`bluexdev`)  
+**Date:** 2026-08-10
+**Owner:** Carlos Alvarez Ponce (`bluexdev`)
 **Status:** Approved design, pending implementation plan
 
 ## Goal

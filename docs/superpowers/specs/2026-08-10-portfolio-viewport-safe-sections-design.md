@@ -1,6 +1,6 @@
 # Viewport-safe portfolio sections design
 
-**Status:** Approved through the user's senior-discretion authorization  
+**Status:** Approved through the user's senior-discretion authorization
 **Evidence:** Live ES/EN matrix at 390×844, 768×1024, 1366×768, and 1440×900
 
 ## Goal
@@ -41,4 +41,3 @@ At normal responsive viewports, every portfolio section must be a complete one-s
 - Desktop→mobile→desktop keeps pager indices valid and Snake canvas within its board.
 - All content remains reachable by keyboard and explicit controls; page changes are announced.
 - Existing project dialog, reduced motion, deep links, and owner/analytics behavior remain intact.
-
