@@ -132,7 +132,7 @@ export const PROJECT_MEDIA = {
   "blue-ios": {
     hero: "/projects/blue-ios/voice.webp",
     card: [
-      "/projects/blue-ios/privacy.webp",
+      "/projects/blue-ios/voice.webp",
       "/projects/blue-ios/chat.webp",
     ],
     gallery: [

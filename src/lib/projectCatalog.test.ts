@@ -155,7 +155,7 @@ describe("projectCatalog", () => {
 
   it("reuses the strongest complementary Blue screens on its featured cover", () => {
     expect(PROJECT_MEDIA["blue-ios"].card).toEqual([
-      "/projects/blue-ios/privacy.webp",
+      "/projects/blue-ios/voice.webp",
       "/projects/blue-ios/chat.webp",
     ]);
   });

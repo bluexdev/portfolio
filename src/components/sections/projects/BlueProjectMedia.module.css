@@ -3,15 +3,13 @@
   height: 100%;
   aspect-ratio: 1290 / 2796;
   flex: 0 1 auto;
-  border: 1px solid rgb(184 194 203 / 0.9);
+  border: 2px solid rgb(166 176 184 / 0.95);
   border-radius: 15.8% / 7.35%;
-  padding: 1.8%;
-  background:
-    linear-gradient(100deg, #34383d 0%, #858b90 11%, #24272a 20%, #0b0c0e 48%, #555b60 82%, #141719 100%);
+  padding: 0;
+  background: #090b0d;
   box-shadow:
     0 18px 30px rgb(0 0 0 / 0.58),
-    inset 0 0 0 1px rgb(255 255 255 / 0.18),
-    inset 0 0 0 2px rgb(0 0 0 / 0.72);
+    0 0 0 1px rgb(25 29 33 / 0.95);
 }
 
 .screen {
@@ -19,26 +17,13 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border: 2px solid #030405;
-  border-radius: 14.6% / 6.8%;
+  border: 0;
+  border-radius: 14.8% / 6.9%;
   background: #020609;
 }
 
 .image {
   object-fit: cover;
-}
-
-.island {
-  position: absolute;
-  top: 1.1%;
-  left: 50%;
-  z-index: 1;
-  width: 28%;
-  height: 2.4%;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: #020203;
-  box-shadow: 0 1px 1px rgb(255 255 255 / 0.08);
 }
 
 .pair {
@@ -84,7 +69,8 @@
 }
 
 .cover .frame {
-  height: 96%;
+  height: 100%;
+  max-height: 330px;
 }
 
 .galleryFrame {

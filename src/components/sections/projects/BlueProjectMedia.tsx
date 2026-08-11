@@ -20,7 +20,6 @@ export function IPhoneFrame({ src, alt, sizes, priority = false }: IPhoneFramePr
           sizes={sizes}
           priority={priority}
         />
-        <span className={styles.island} aria-hidden="true" />
       </div>
     </div>
   );
