@@ -1,8 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useTrack } from "@/components/layout/HorizontalTrack";
-import { portfolioTrack } from "@/lib/analytics";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { useTrack } from "../../layout/HorizontalTrack";
+import { portfolioTrack } from "../../../lib/analytics";
 import {
   filterProjects,
   formatProjectCatalogTemplate,
@@ -11,8 +18,8 @@ import {
   selectProjectFocusTarget,
   stepProjectIndex,
   type ProjectCatalogCopy,
-} from "@/lib/projectCatalog";
-import type { Project, ProjectCategory } from "@/lib/types";
+} from "../../../lib/projectCatalog";
+import type { Project, ProjectCategory } from "../../../lib/types";
 import ProjectCard from "./ProjectCard";
 import ProjectDetailDialog from "./ProjectDetailDialog";
 import ProjectFilters from "./ProjectFilters";
@@ -41,6 +48,15 @@ function countProjectsByCategory(projects: Project[]): Record<ProjectCategory, n
   return counts;
 }
 
+function subscribeToCompactViewport(onChange: () => void) {
+  window.addEventListener("resize", onChange);
+  return () => window.removeEventListener("resize", onChange);
+}
+
+function getCompactViewportSnapshot() {
+  return window.innerWidth <= 767;
+}
+
 export default function ProjectCatalog({ projects, dict, onOpenDetail }: ProjectCatalogProps) {
   const { playBlip } = useTrack();
   const [category, setCategory] = useState<ProjectCategory>("featured");
@@ -53,6 +69,11 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
   const isClosingDetailRef = useRef(false);
   const filtered = useMemo(() => filterProjects(projects, category), [projects, category]);
   const counts = useMemo(() => countProjectsByCategory(projects), [projects]);
+  const isCompact = useSyncExternalStore(
+    subscribeToCompactViewport,
+    getCompactViewportSnapshot,
+    () => false
+  );
   const {
     currentIndex,
     currentProject,
@@ -137,14 +158,16 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
         counts={counts}
         labels={dict.categories}
         selectLabel={dict.categoryLabel}
+        compact={isCompact}
         onChange={handleCategoryChange}
       />
 
       <div
         id={panelId}
         className="projects-catalog__viewport"
-        role="tabpanel"
-        aria-labelledby={activeTabId}
+        role={isCompact ? "region" : "tabpanel"}
+        aria-label={isCompact ? dict.categories[category] : undefined}
+        aria-labelledby={isCompact ? undefined : activeTabId}
       >
         {currentProject ? (
           <div

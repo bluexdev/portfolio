@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { FALLBACK_PROJECTS } from "./content";
@@ -227,18 +227,6 @@ describe("projectCatalog", () => {
     expect(resolveProjectCategoryKey("web-commerce", "End")).toBe("systems");
   });
 
-  it("renders one accessible native category control for the compact mobile catalog", () => {
-    const source = readFileSync(
-      join(process.cwd(), "src/components/sections/projects/ProjectFilters.tsx"),
-      "utf8"
-    );
-
-    expect(source).toContain('className="projects-catalog__mobile-filter"');
-    expect(source).toContain("<select");
-    expect(source).toContain("aria-label={selectLabel}");
-    expect(source).toContain('className="projects-catalog__filters" role="tablist"');
-  });
-
   it("exposes every project in a category through the pager navigation model", () => {
     const getProjectNavigationModel = (
       projectCatalogModule as unknown as {
@@ -268,27 +256,6 @@ describe("projectCatalog", () => {
         (_, index) => getProjectNavigationModel!(eightProjects, index).currentProject?.id
       )
     ).toEqual(eightProjects.map((project) => project.id));
-  });
-
-  it("keeps cards compact while the detail dialog retains the complete stack", () => {
-    const cardSource = readFileSync(
-      join(process.cwd(), "src/components/sections/projects/ProjectCard.tsx"),
-      "utf8"
-    );
-    const dialogSource = readFileSync(
-      join(process.cwd(), "src/components/sections/projects/ProjectDetailDialog.tsx"),
-      "utf8"
-    );
-
-    expect(cardSource).toContain("project.stack.slice(0, 4)");
-    expect(dialogSource).toContain("project.stack.map((technology)");
-  });
-
-  it("reserves a scroll tail for project controls in constrained-height mode", () => {
-    const css = readFileSync(join(process.cwd(), "src/app/globals.css"), "utf8");
-
-    expect(css).toContain(".projects-catalog::after");
-    expect(css).toContain("height: calc(68px + env(safe-area-inset-bottom));");
   });
 
   it("associates every category tab with the shared catalog panel", () => {

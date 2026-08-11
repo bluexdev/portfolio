@@ -5,14 +5,15 @@ import {
   getProjectCatalogAriaIds,
   resolveProjectCategoryKey,
   type ProjectCategoryNavigationKey,
-} from "@/lib/projectCatalog";
-import { PROJECT_CATEGORY_IDS, type ProjectCategory } from "@/lib/types";
+} from "../../../lib/projectCatalog";
+import { PROJECT_CATEGORY_IDS, type ProjectCategory } from "../../../lib/types";
 
 export type ProjectFiltersProps = {
   active: ProjectCategory;
   counts: Record<ProjectCategory, number>;
   labels: Record<ProjectCategory, string>;
   selectLabel: string;
+  compact: boolean;
   onChange: (category: ProjectCategory) => void;
 };
 
@@ -23,6 +24,7 @@ export default function ProjectFilters({
   counts,
   labels,
   selectLabel,
+  compact,
   onChange,
 }: ProjectFiltersProps) {
   const tabsRef = useRef<Array<HTMLButtonElement | null>>([]);
@@ -40,9 +42,10 @@ export default function ProjectFilters({
 
   return (
     <>
-      <div className="projects-catalog__mobile-filter">
+      <div className="projects-catalog__mobile-filter" hidden={!compact}>
         <select
           aria-label={selectLabel}
+          aria-controls={getProjectCatalogAriaIds(active).panelId}
           value={active}
           onChange={(event) => onChange(event.currentTarget.value as ProjectCategory)}
         >
@@ -54,7 +57,7 @@ export default function ProjectFilters({
         </select>
       </div>
 
-      <div className="projects-catalog__filters" role="tablist">
+      <div className="projects-catalog__filters" role="tablist" hidden={compact}>
         {PROJECT_CATEGORY_IDS.map((category, index) => {
           const { tabId, panelId } = getProjectCatalogAriaIds(category);
 
