@@ -14,6 +14,7 @@ import {
   type ProjectCatalogCopy,
 } from "@/lib/projectCatalog";
 import type { Project } from "@/lib/types";
+import type { Locale } from "@/lib/portfolioConfig";
 import {
   BlueProjectGalleryFrame,
   BlueProjectPair,
@@ -23,12 +24,14 @@ import {
 export type ProjectDetailDialogProps = {
   project: Project | null;
   dict: ProjectCatalogCopy;
+  locale: Locale;
   onClose: () => void;
 };
 
 export default function ProjectDetailDialog({
   project,
   dict,
+  locale,
   onClose,
 }: ProjectDetailDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -185,9 +188,10 @@ export default function ProjectDetailDialog({
                       rel="noopener noreferrer"
                       className={`project-detail-dialog__action project-detail-dialog__action--${link.kind}`}
                       onClick={() =>
-                        portfolioTrack("External Link", {
-                          target: link.kind,
-                          place: project.id,
+                        portfolioTrack("project_link_click", {
+                          project: project.id,
+                          link: link.kind,
+                          locale,
                         })
                       }
                     >

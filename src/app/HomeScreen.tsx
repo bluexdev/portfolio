@@ -75,7 +75,7 @@ export default async function HomeScreen({ locale }: { locale: Locale }) {
         copy={servicesCopy.servicios}
         pager={servicesCopy.pager}
       />
-      <Proyectos projects={projects} dict={dict} />
+      <Proyectos projects={projects} dict={dict} locale={locale} />
       <Arcade index={idx(dict.names.arcade)} dict={dict} />
       {settings.showBlog && (
         <Blog
@@ -97,7 +97,7 @@ export default async function HomeScreen({ locale }: { locale: Locale }) {
           locale={locale}
         />
       )}
-      <Contacto index={idx(dict.names.contacto)} settings={settings} copy={contactCopy} />
+      <Contacto index={idx(dict.names.contacto)} locale={locale} settings={settings} copy={contactCopy} />
     </HorizontalTrack>
   );
 }

@@ -2,13 +2,16 @@ import ProjectCatalog from "./projects/ProjectCatalog";
 import type { Dict } from "@/lib/i18n";
 import { createProjectCatalogCopy } from "@/lib/projectCatalog";
 import type { Project } from "@/lib/types";
+import type { Locale } from "@/lib/portfolioConfig";
 
 export default function Proyectos({
   projects,
   dict,
+  locale,
 }: {
   projects: Project[];
   dict: Dict;
+  locale: Locale;
 }) {
   return (
     <section
@@ -20,7 +23,7 @@ export default function Proyectos({
         <h2 id="projects-title">{dict.proyectos.title}</h2>
         <p>{dict.proyectos.intro}</p>
       </header>
-      <ProjectCatalog projects={projects} dict={createProjectCatalogCopy(dict.proyectos)} />
+      <ProjectCatalog projects={projects} dict={createProjectCatalogCopy(dict.proyectos)} locale={locale} />
     </section>
   );
 }

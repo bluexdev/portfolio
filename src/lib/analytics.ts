@@ -1,11 +1,15 @@
 "use client";
 
 import { track } from "@vercel/analytics";
+import {
+  pushDataLayer,
+  sanitizePortfolioEvent,
+  type PortfolioEventMap,
+  type PortfolioEventName,
+} from "./analyticsEvents";
 
 const OWNER_KEY = "cxd_analytics_owner";
 let ownerSession = false;
-
-type EventProps = Record<string, string | number | boolean>;
 
 export function isOwnerVisit(): boolean {
   if (typeof window === "undefined") return false;
@@ -62,7 +66,13 @@ export function syncOwnerModeFromUrl(): void {
   }
 }
 
-export function portfolioTrack(name: string, props?: EventProps): void {
+export function portfolioTrack<N extends PortfolioEventName>(
+  name: N,
+  props: PortfolioEventMap[N]
+): void {
   if (isOwnerVisit()) return;
-  track(name, props);
+  const safeProps = sanitizePortfolioEvent(name, props);
+  if (!safeProps) return;
+  track(name, safeProps);
+  pushDataLayer(name, safeProps);
 }

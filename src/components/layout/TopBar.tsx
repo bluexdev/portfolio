@@ -7,7 +7,8 @@ import { localeSectionHref, type Locale } from "../../lib/portfolioConfig";
 
 export default function TopBar({ locale }: { locale: Locale }) {
   const { names, activeIdx, goTo, soundOn, toggleSound, playBlip } = useTrack();
-  const nextLocale = locale === "en" ? "ES" : "EN";
+  const targetLocale: Locale = locale === "en" ? "es" : "en";
+  const nextLocale = targetLocale.toUpperCase();
   const nextHref = localeSectionHref(locale, names[activeIdx] ?? names[0] ?? "");
 
   return (
@@ -31,7 +32,6 @@ export default function TopBar({ locale }: { locale: Locale }) {
             aria-current={idx === activeIdx ? "page" : undefined}
             onClick={() => {
               playBlip("nav");
-              portfolioTrack("Top Nav Click", { section: label, locale });
               goTo(idx);
             }}
             className={cn(
@@ -45,7 +45,6 @@ export default function TopBar({ locale }: { locale: Locale }) {
         <button
           type="button"
           onClick={() => {
-            portfolioTrack("Sound Toggle", { state: soundOn ? "off" : "on", locale });
             toggleSound();
           }}
           aria-label={soundOn ? "Desactivar sonido" : "Activar sonido"}
@@ -61,7 +60,7 @@ export default function TopBar({ locale }: { locale: Locale }) {
           href={nextHref}
           onClick={(event) => {
             event.preventDefault();
-            portfolioTrack("Language Toggle", { to: nextLocale, locale });
+            portfolioTrack("language_change", { from: locale, to: targetLocale });
             window.location.assign(nextHref);
           }}
           className="border border-white/14 px-2 py-1.5 font-mono text-[11px] text-white/50 no-underline transition-colors hover:border-cyan/55 hover:text-cyan"

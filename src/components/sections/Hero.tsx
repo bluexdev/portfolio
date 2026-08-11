@@ -42,28 +42,24 @@ export default function Hero({ dict }: { dict: Dict }) {
         <div className="mt-[clamp(22px,4vh,42px)] flex flex-wrap justify-center gap-3.5">
           <GoButton
             section={dict.names.servicios}
-            eventLabel="services"
             className={`${CTA_BASE} border border-cyan bg-cyan font-bold text-ink shadow-[0_0_24px_rgba(0,255,255,.42)] hover:bg-white hover:shadow-[0_0_34px_rgba(0,255,255,.62)]`}
           >
             {dict.hero.ctaServices}
           </GoButton>
           <GoButton
             section={dict.names.proyectos}
-            eventLabel="projects"
             className={`${CTA_BASE} border border-white/18 bg-transparent text-white/60 hover:border-cyan hover:text-cyan hover:shadow-glow`}
           >
             {dict.hero.ctaProjects}
           </GoButton>
           <GoButton
             section={dict.names.arcade}
-            eventLabel="arcade"
             className={`${CTA_BASE} border border-white/18 bg-transparent text-white/60 hover:border-cyan hover:text-cyan hover:shadow-glow`}
           >
             {dict.hero.ctaArcade}
           </GoButton>
           <GoButton
             section={dict.names.contacto}
-            eventLabel="contact"
             className={`${CTA_BASE} border border-white/18 bg-transparent text-white/60 hover:border-cyan hover:text-cyan hover:shadow-glow`}
           >
             {dict.hero.ctaContact}

@@ -86,6 +86,7 @@ describe("Contacto compact summary and details dialog", () => {
     root = createRoot(container);
     const props = {
       index: 0,
+      locale: "es" as const,
       settings,
       dict: legacyDict,
       copy,
@@ -128,7 +129,7 @@ describe("Contacto compact summary and details dialog", () => {
     expect(container.querySelector(`a[href='${settings.linkedin}']`)).not.toBeNull();
 
     act(() =>
-      root.render(<Contacto index={0} settings={{ ...settings, linkedin: "linkedin.com/in/carlos" }} copy={copy} />)
+      root.render(<Contacto index={0} locale="es" settings={{ ...settings, linkedin: "linkedin.com/in/carlos" }} copy={copy} />)
     );
     expect(container.textContent).not.toContain("LINKEDIN");
   });

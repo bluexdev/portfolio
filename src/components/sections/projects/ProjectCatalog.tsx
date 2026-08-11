@@ -20,6 +20,7 @@ import {
   type ProjectCatalogCopy,
 } from "../../../lib/projectCatalog";
 import type { Project, ProjectCategory } from "../../../lib/types";
+import type { Locale } from "../../../lib/portfolioConfig";
 import ProjectCard from "./ProjectCard";
 import ProjectDetailDialog from "./ProjectDetailDialog";
 import ProjectFilters from "./ProjectFilters";
@@ -29,6 +30,7 @@ export type OpenProjectDetail = (project: Project, trigger: HTMLButtonElement) =
 export type ProjectCatalogProps = {
   projects: Project[];
   dict: ProjectCatalogCopy;
+  locale: Locale;
   onOpenDetail?: OpenProjectDetail;
 };
 
@@ -57,7 +59,7 @@ function getCompactViewportSnapshot() {
   return window.innerWidth <= 767;
 }
 
-export default function ProjectCatalog({ projects, dict, onOpenDetail }: ProjectCatalogProps) {
+export default function ProjectCatalog({ projects, dict, locale, onOpenDetail }: ProjectCatalogProps) {
   const { playBlip } = useTrack();
   const [category, setCategory] = useState<ProjectCategory>("featured");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -93,13 +95,7 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
     const nextIndex = stepProjectIndex(currentIndex, direction, filtered.length);
     if (nextIndex === currentIndex) return;
 
-    const project = filtered[nextIndex];
     setActiveIndex(nextIndex);
-    portfolioTrack("Project Navigate", {
-      category,
-      direction: direction === -1 ? "previous" : "next",
-      project: project.id,
-    });
     playBlip("nav");
   };
 
@@ -111,7 +107,7 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
     isClosingDetailRef.current = false;
     setSelectedProject(project);
     triggerRef.current = trigger;
-    portfolioTrack("Project Detail", { project: project.id, action: "open" });
+    portfolioTrack("project_open", { project: project.id, category, locale });
     playBlip("ok");
     onOpenDetail?.(project, trigger);
   };
@@ -120,7 +116,6 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
     if (!selectedProject || isClosingDetailRef.current) return;
 
     isClosingDetailRef.current = true;
-    portfolioTrack("Project Detail", { project: selectedProject.id, action: "close" });
     playBlip("nav");
     setSelectedProject(null);
     focusRestoreFrameRef.current = requestAnimationFrame(() => {
@@ -140,7 +135,6 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
     if (selectedProject) closeDetail();
     setCategory(nextCategory);
     setActiveIndex(0);
-    portfolioTrack("Project Category", { category: nextCategory });
     playBlip("nav");
   };
 
@@ -225,7 +219,7 @@ export default function ProjectCatalog({ projects, dict, onOpenDetail }: Project
         </button>
       </div>
 
-      <ProjectDetailDialog project={selectedProject} dict={dict} onClose={closeDetail} />
+      <ProjectDetailDialog project={selectedProject} dict={dict} locale={locale} onClose={closeDetail} />
     </div>
   );
 }

@@ -3,20 +3,21 @@
 import Link from "next/link";
 import type { ComponentProps, MouseEvent, ReactNode } from "react";
 import { portfolioTrack } from "@/lib/analytics";
+import type { PortfolioEventMap, PortfolioEventName } from "@/lib/analyticsEvents";
 
 type AnchorProps = Omit<ComponentProps<"a">, "href" | "onClick">;
 type LinkProps = Omit<ComponentProps<typeof Link>, "href" | "onClick">;
 
-type AnalyticsLinkProps = (AnchorProps | LinkProps) & {
+type AnalyticsLinkProps<N extends PortfolioEventName> = (AnchorProps | LinkProps) & {
   href: string;
-  event: string;
-  eventProps?: Record<string, string | number | boolean>;
+  event: N;
+  eventProps: PortfolioEventMap[N];
   children: ReactNode;
   useNextLink?: boolean;
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 };
 
-export default function AnalyticsLink({
+export default function AnalyticsLink<N extends PortfolioEventName>({
   href,
   event,
   eventProps,
@@ -24,7 +25,7 @@ export default function AnalyticsLink({
   useNextLink = false,
   onClick,
   ...props
-}: AnalyticsLinkProps) {
+}: AnalyticsLinkProps<N>) {
   const handleClick = (clickEvent: MouseEvent<HTMLAnchorElement>) => {
     portfolioTrack(event, eventProps);
     onClick?.(clickEvent);

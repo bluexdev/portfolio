@@ -134,11 +134,11 @@ export default function Servicios({
                   {...(service.primaryChannel === "whatsapp"
                     ? { target: "_blank", rel: "noreferrer" }
                     : {})}
-                  event="Service CTA"
+                  event="service_cta_click"
                   eventProps={{
                     service: service.id,
-                    target: service.primaryChannel,
-                    place: "services",
+                    channel: service.primaryChannel,
+                    placement: "services",
                     locale,
                   }}
                   className="services-section__cta"

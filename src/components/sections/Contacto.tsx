@@ -6,7 +6,7 @@ import AnalyticsLink from "../analytics/AnalyticsLink";
 import RevealStagger from "../fx/RevealStagger";
 import { useTrack } from "../layout/HorizontalTrack";
 import type { ContactSectionCopy } from "../../lib/i18n";
-import { whatsappUrl } from "../../lib/portfolioConfig";
+import { whatsappUrl, type Locale } from "../../lib/portfolioConfig";
 import type { SiteSettings } from "../../lib/types";
 
 const CTA_CLASS =
@@ -24,10 +24,12 @@ function validLinkedInUrl(value: string) {
 
 export default function Contacto({
   index,
+  locale,
   settings,
   copy,
 }: {
   index: number;
+  locale: Locale;
   settings: SiteSettings;
   copy: ContactSectionCopy;
 }) {
@@ -80,8 +82,8 @@ export default function Contacto({
           <div className="contact-section__identity">
             <AnalyticsLink
               href={`mailto:${settings.email}`}
-              event="Contact Link"
-              eventProps={{ target: "email", place: "contact_summary" }}
+              event="contact_click"
+              eventProps={{ channel: "email", placement: "summary", locale }}
             >
               {settings.email}
             </AnalyticsLink>
@@ -91,8 +93,8 @@ export default function Contacto({
           <div className="contact-section__ctas">
             <AnalyticsLink
               href={`mailto:${settings.email}`}
-              event="Contact CTA"
-              eventProps={{ target: "email", place: "contact" }}
+              event="contact_click"
+              eventProps={{ channel: "email", placement: "actions", locale }}
               className="contact-section__cta contact-section__cta--primary"
             >
               {copy.write}
@@ -101,8 +103,8 @@ export default function Contacto({
               href={waUrl}
               target="_blank"
               rel="noreferrer"
-              event="Contact CTA"
-              eventProps={{ target: "whatsapp", place: "contact" }}
+              event="contact_click"
+              eventProps={{ channel: "whatsapp", placement: "actions", locale }}
               className="contact-section__cta contact-section__cta--whatsapp"
             >
               {copy.whatsapp}
@@ -112,8 +114,8 @@ export default function Contacto({
                 href={linkedInUrl}
                 target="_blank"
                 rel="noreferrer"
-                event="External Link"
-                eventProps={{ target: "linkedin", place: "contact" }}
+                event="contact_click"
+                eventProps={{ channel: "linkedin", placement: "actions", locale }}
                 className={CTA_CLASS}
               >
                 {copy.linkedin}
@@ -123,8 +125,8 @@ export default function Contacto({
               href={settings.github}
               target="_blank"
               rel="noreferrer"
-              event="External Link"
-              eventProps={{ target: "github", place: "contact" }}
+              event="contact_click"
+              eventProps={{ channel: "github", placement: "actions", locale }}
               className={CTA_CLASS}
             >
               {copy.github}
@@ -195,14 +197,14 @@ export default function Contacto({
               <span>{"{"}</span>
               <div className="contact-dialog__row">
                 <span>&quot;email&quot;:</span>
-                <AnalyticsLink href={`mailto:${settings.email}`} event="Contact Link" eventProps={{ target: "email", place: "dialog" }} className={DIALOG_LINK_CLASS}>
+                <AnalyticsLink href={`mailto:${settings.email}`} event="contact_click" eventProps={{ channel: "email", placement: "details", locale }} className={DIALOG_LINK_CLASS}>
                   &quot;{settings.email}&quot;
                 </AnalyticsLink>
                 <span>,</span>
               </div>
               <div className="contact-dialog__row">
                 <span>&quot;phone&quot;:</span>
-                <AnalyticsLink href={waUrl} target="_blank" rel="noreferrer" event="Contact Link" eventProps={{ target: "whatsapp", place: "dialog_phone" }} className={DIALOG_LINK_CLASS}>
+                <AnalyticsLink href={waUrl} target="_blank" rel="noreferrer" event="contact_click" eventProps={{ channel: "whatsapp", placement: "details", locale }} className={DIALOG_LINK_CLASS}>
                   &quot;{settings.phoneDisplay}&quot;
                 </AnalyticsLink>
                 <span>,</span>
@@ -210,7 +212,7 @@ export default function Contacto({
               {linkedInUrl && (
                 <div className="contact-dialog__row">
                   <span>&quot;linkedin&quot;:</span>
-                  <AnalyticsLink href={linkedInUrl} target="_blank" rel="noreferrer" event="External Link" eventProps={{ target: "linkedin", place: "dialog" }} className={DIALOG_LINK_CLASS}>
+                  <AnalyticsLink href={linkedInUrl} target="_blank" rel="noreferrer" event="contact_click" eventProps={{ channel: "linkedin", placement: "details", locale }} className={DIALOG_LINK_CLASS}>
                     &quot;{linkedInUrl}&quot;
                   </AnalyticsLink>
                   <span>,</span>
@@ -218,14 +220,14 @@ export default function Contacto({
               )}
               <div className="contact-dialog__row">
                 <span>&quot;github&quot;:</span>
-                <AnalyticsLink href={settings.github} target="_blank" rel="noreferrer" event="External Link" eventProps={{ target: "github", place: "dialog" }} className={DIALOG_LINK_CLASS}>
+                <AnalyticsLink href={settings.github} target="_blank" rel="noreferrer" event="contact_click" eventProps={{ channel: "github", placement: "details", locale }} className={DIALOG_LINK_CLASS}>
                   &quot;{settings.github}&quot;
                 </AnalyticsLink>
                 <span>,</span>
               </div>
               <div className="contact-dialog__row">
                 <span>&quot;whatsapp&quot;:</span>
-                <AnalyticsLink href={waUrl} target="_blank" rel="noreferrer" event="Contact Link" eventProps={{ target: "whatsapp", place: "dialog_url" }} className={DIALOG_LINK_CLASS}>
+                <AnalyticsLink href={waUrl} target="_blank" rel="noreferrer" event="contact_click" eventProps={{ channel: "whatsapp", placement: "details", locale }} className={DIALOG_LINK_CLASS}>
                   &quot;{waDisplay}&quot;
                 </AnalyticsLink>
                 <span>,</span>

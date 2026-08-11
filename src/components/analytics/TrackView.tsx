@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { portfolioTrack } from "@/lib/analytics";
+import { portfolioTrack } from "../../lib/analytics";
+import { normalizePortfolioRoute, normalizePortfolioSection } from "../../lib/analyticsEvents";
+import type { Locale } from "../../lib/portfolioConfig";
 
 export default function TrackView({
   activeIdx,
@@ -10,33 +12,29 @@ export default function TrackView({
 }: {
   activeIdx: number;
   names: string[];
-  locale: string;
+  locale: Locale;
 }) {
   const seen = useRef(new Set<string>());
+  const viewedRoute = useRef<string | null>(null);
+
+  useEffect(() => {
+    const route = normalizePortfolioRoute(window.location.pathname);
+    if (viewedRoute.current === route) return;
+    viewedRoute.current = route;
+    portfolioTrack("portfolio_view", { locale, route });
+  }, [locale]);
 
   useEffect(() => {
     const section = names[activeIdx];
-    if (!section || seen.current.has(section)) return;
+    const sectionId = section ? normalizePortfolioSection(section) : null;
+    if (!sectionId || seen.current.has(sectionId)) return;
 
-    seen.current.add(section);
-    portfolioTrack("Section Viewed", {
-      section,
+    seen.current.add(sectionId);
+    portfolioTrack("section_view", {
+      section: sectionId,
       locale,
     });
   }, [activeIdx, locale, names]);
-
-  useEffect(() => {
-    const timers = [30, 60, 120].map((seconds) =>
-      window.setTimeout(() => {
-        portfolioTrack("Engaged Visit", {
-          seconds,
-          locale,
-        });
-      }, seconds * 1000)
-    );
-
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [locale]);
 
   return null;
 }

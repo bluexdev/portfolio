@@ -116,7 +116,7 @@ describe("ProjectCatalog responsive behavior", () => {
   });
 
   it("uses one mobile category control and resets the pager when the category changes", async () => {
-    await act(async () => root.render(<ProjectCatalog projects={projects} dict={copy} />));
+    await act(async () => root.render(<ProjectCatalog projects={projects} dict={copy} locale="es" />));
 
     const select = container.querySelector<HTMLSelectElement>("select");
     const tabs = container.querySelector<HTMLElement>("[role='tablist']");
@@ -145,7 +145,7 @@ describe("ProjectCatalog responsive behavior", () => {
 
   it("keeps desktop tabs as the semantic controller for project results", async () => {
     Object.defineProperty(window, "innerWidth", { configurable: true, value: 1440 });
-    await act(async () => root.render(<ProjectCatalog projects={projects} dict={copy} />));
+    await act(async () => root.render(<ProjectCatalog projects={projects} dict={copy} locale="es" />));
 
     const select = container.querySelector<HTMLSelectElement>("select");
     const tabs = container.querySelector<HTMLElement>("[role='tablist']");
@@ -166,7 +166,7 @@ describe("ProjectCatalog responsive behavior", () => {
   });
 
   it("reaches all eight projects through the compact category control and pager", async () => {
-    await act(async () => root.render(<ProjectCatalog projects={projects} dict={copy} />));
+    await act(async () => root.render(<ProjectCatalog projects={projects} dict={copy} locale="es" />));
 
     const select = container.querySelector<HTMLSelectElement>("select")!;
     const reached = new Set<string>();
