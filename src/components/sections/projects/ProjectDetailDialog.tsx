@@ -236,6 +236,29 @@ export default function ProjectDetailDialog({
                   </div>
                 </section>
               ) : null}
+
+              {project.id === "blue-ios" ? (
+                <section
+                  className="project-detail-dialog__walkthrough-section"
+                  aria-labelledby={`${headingId}-walkthrough`}
+                >
+                  <h3
+                    id={`${headingId}-walkthrough`}
+                    className="project-detail-dialog__section-title"
+                  >
+                    {"// RECORRIDO BLUE iOS"}
+                  </h3>
+                  <video
+                    className="project-detail-dialog__walkthrough"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={`${project.name} — recorrido visual`}
+                  >
+                    <source src="/projects/blue-ios/walkthrough.mp4" type="video/mp4" />
+                  </video>
+                </section>
+              ) : null}
             </div>
           </div>
         </>

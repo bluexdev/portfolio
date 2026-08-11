@@ -1089,8 +1089,21 @@ button:active {
   }
 
   .project-detail-dialog__main,
-  .project-detail-dialog__gallery-section {
+  .project-detail-dialog__gallery-section,
+  .project-detail-dialog__walkthrough-section {
     min-width: 0;
+  }
+
+  .project-detail-dialog__walkthrough-section {
+    margin-top: clamp(20px, 2.5vw, 30px);
+  }
+
+  .project-detail-dialog__walkthrough {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgb(0 128 255 / 0.35);
+    background: #030711;
   }
 
   .project-detail-dialog__description {
