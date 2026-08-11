@@ -97,6 +97,9 @@ export interface Dict {
     press: string;
     overTitle: ReactNode;
     retry: string;
+    help: string;
+    helpTitle: string;
+    closeHelp: string;
     up: string;
     down: string;
     left: string;
@@ -303,6 +306,9 @@ const es: Dict = {
       </>
     ),
     retry: "↻ REINTENTAR",
+    help: "? CÓMO JUGAR",
+    helpTitle: "CÓMO JUGAR",
+    closeHelp: "CERRAR AYUDA",
     up: "Arriba",
     down: "Abajo",
     left: "Izquierda",
@@ -493,6 +499,9 @@ const en: Dict = {
       </>
     ),
     retry: "↻ RETRY",
+    help: "? HOW TO PLAY",
+    helpTitle: "HOW TO PLAY",
+    closeHelp: "CLOSE HELP",
     up: "Up",
     down: "Down",
     left: "Left",

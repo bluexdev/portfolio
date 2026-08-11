@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useTrack } from "@/components/layout/HorizontalTrack";
-import type { Dict } from "@/lib/i18n";
+import { useTrack } from "../layout/HorizontalTrack";
+import type { Dict } from "../../lib/i18n";
 
 const COLS = 22;
 const ROWS = 16;
@@ -39,10 +39,13 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
+  const helpTriggerRef = useRef<HTMLButtonElement>(null);
+  const helpDialogRef = useRef<HTMLDialogElement>(null);
 
   const [status, setStatus] = useState<Status>("idle");
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
+  const [helpOpen, setHelpOpen] = useState(false);
 
   const game = useRef<GameState | null>(null);
   const grid = useRef({ cols: COLS, rows: ROWS, cell: 20 });
@@ -51,9 +54,11 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
   const statusRef = useRef<Status>("idle");
   const xblueRef = useRef(false);
   const activeRef = useRef(activeIdx);
+  const helpOpenRef = useRef(false);
   statusRef.current = status;
   xblueRef.current = xblue;
   activeRef.current = activeIdx;
+  helpOpenRef.current = helpOpen;
 
   const draw = useCallback(() => {
     const c = canvasRef.current;
@@ -237,15 +242,18 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
     }
   }, []);
 
-  // dimensionar el tablero
+  // Dimensionar desde la caja de contenido observada. El canvas nunca participa
+  // en el cálculo, evitando el ciclo de min-content tras desktop → móvil.
   useEffect(() => {
-    const size = () => {
+    const box = boardRef.current;
+    if (!box) return;
+
+    const size = (boxWidth: number, boxHeight: number) => {
       const c = canvasRef.current;
-      const box = boardRef.current;
-      if (!c || !box) return;
-      const cw = box.clientWidth - 40;
-      const ch = box.clientHeight - 130;
-      const cell = Math.max(11, Math.floor(Math.min(cw / COLS, ch / ROWS)));
+      if (!c) return;
+      const canvasWidth = Math.max(1, boxWidth - 30);
+      const canvasHeight = Math.max(1, boxHeight - 150);
+      const cell = Math.max(1, Math.floor(Math.min(canvasWidth / COLS, canvasHeight / ROWS)));
       grid.current = { cols: COLS, rows: ROWS, cell };
       c.width = COLS * cell;
       c.height = ROWS * cell;
@@ -253,18 +261,52 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
       c.style.height = `${ROWS * cell}px`;
       draw();
     };
-    const raf = requestAnimationFrame(size);
-    window.addEventListener("resize", size);
+
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry) return;
+      const contentBox = Array.isArray(entry.contentBoxSize)
+        ? entry.contentBoxSize[0]
+        : entry.contentBoxSize;
+      size(
+        contentBox?.inlineSize ?? entry.contentRect.width,
+        contentBox?.blockSize ?? entry.contentRect.height
+      );
+    });
+    observer.observe(box);
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", size);
+      observer.disconnect();
     };
   }, [draw]);
+
+  // El modal de ayuda comparte el bloqueo del track y restaura el foco exacto.
+  useEffect(() => {
+    if (!helpOpen) return;
+    const trigger = helpTriggerRef.current;
+    const dialog = helpDialogRef.current;
+    if (!dialog) return;
+    if (!dialog.open && typeof dialog.showModal === "function") dialog.showModal();
+    setNavigationLocked(true);
+    dialog.querySelector<HTMLElement>("button:not([disabled]), a[href]")?.focus();
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setHelpOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (dialog.open && typeof dialog.close === "function") dialog.close();
+      setNavigationLocked(statusRef.current === "playing");
+      trigger?.focus();
+    };
+  }, [helpOpen, setNavigationLocked]);
 
   // teclado
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (activeRef.current !== index) return;
+      if (helpOpenRef.current) return;
       const k = e.key;
       if (statusRef.current === "playing") {
         if (k === "ArrowUp" || k === "w" || k === "W") {
@@ -285,6 +327,13 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
         return;
       }
       if (k === " " || k === "Enter") {
+        const target = e.target;
+        if (
+          target instanceof HTMLElement &&
+          target.closest("button, a[href], input, select, textarea, [role='button']")
+        ) {
+          return;
+        }
         start();
         e.preventDefault();
       }
@@ -302,18 +351,15 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
   }, [setNavigationLocked]);
 
   return (
-    <div className="m-auto flex w-full max-w-[1160px] flex-wrap items-center justify-center gap-[clamp(28px,5vw,70px)]">
+    <div className="arcade-game">
       {/* columna de info */}
-      <div className="min-w-0 max-w-[400px] flex-[1_1_300px]">
-        <div className="cx-label mb-4">{dict.label}</div>
-        <h2 className="mb-[22px] mt-0 font-display text-[clamp(18px,3vw,34px)] leading-normal text-white">
+      <div className="arcade-game__info">
+        <div className="cx-label arcade-game__label">{dict.label}</div>
+        <h2 className="arcade-game__title">
           {dict.title}
         </h2>
-        <p className="mb-[26px] mt-0 text-[15px] leading-[1.8] text-white/60">
-          {dict.copy}
-        </p>
-        <div className="mb-6 flex gap-3.5">
-          <div className="flex-1 border border-blue/25 bg-panel-2 px-4 py-3.5">
+        <div className="arcade-game__stats">
+          <div className="arcade-game__stat">
             <div className="mb-2 font-mono text-[10px] tracking-[.16em] text-white/40">
               {dict.score}
             </div>
@@ -321,29 +367,32 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
               {score}
             </div>
           </div>
-          <div className="flex-1 border border-blue/25 bg-panel-2 px-4 py-3.5">
+          <div className="arcade-game__stat">
             <div className="mb-2 font-mono text-[10px] tracking-[.16em] text-white/40">
               {dict.best}
             </div>
             <div className="font-display text-xl text-blue">{best}</div>
           </div>
         </div>
-        <div className="font-mono text-[11px] leading-loose tracking-[.08em] text-white/40">
-          <div>{dict.controls1}</div>
-          <div>{dict.controls2}</div>
-        </div>
+        <button
+          ref={helpTriggerRef}
+          type="button"
+          data-arcade-help
+          disabled={status === "playing"}
+          onClick={() => setHelpOpen(true)}
+          className="arcade-game__help"
+        >
+          {dict.help}
+        </button>
       </div>
 
       {/* tablero */}
-      <div
-        ref={boardRef}
-        className="flex min-h-[54vh] flex-[1_1_360px] flex-col items-center justify-center gap-[18px]"
-      >
+      <div ref={boardRef} className="arcade-game__board">
         <div
           ref={frameRef}
-          className="relative border border-blue/30 bg-ink p-3.5 shadow-[8px_8px_0_rgba(0,0,0,.5),0_0_40px_rgba(0,128,255,.12)]"
+          className="arcade-game__frame"
         >
-          <canvas ref={canvasRef} className="block [image-rendering:pixelated]" />
+          <canvas ref={canvasRef} className="arcade-game__canvas" />
           {status === "idle" && (
             <div className="absolute inset-3.5 flex flex-col items-center justify-center gap-[22px] bg-ink/82 text-center">
               <div className="font-display text-[13px] leading-[1.7] text-sky">
@@ -377,7 +426,7 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
           )}
         </div>
 
-        {/* D-pad táctil (48px, touch target AA) */}
+        {/* D-pad táctil (44px mínimo, touch target AA) */}
         <div className="grid grid-cols-[repeat(3,48px)] grid-rows-[repeat(2,48px)] gap-1.5">
           <span />
           <button onClick={() => setDir(0, -1)} aria-label={dict.up} className={DPAD_BTN}>
@@ -395,6 +444,59 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
           </button>
         </div>
       </div>
+
+      {helpOpen && (
+        <dialog
+          ref={helpDialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="arcade-help-title"
+          className="arcade-help-dialog"
+          onCancel={(event) => {
+            event.preventDefault();
+            setHelpOpen(false);
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== "Tab") return;
+            const dialog = helpDialogRef.current;
+            if (!dialog) return;
+            const focusable = Array.from(
+              dialog.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]")
+            );
+            if (focusable.length === 0) return;
+            const current = focusable.indexOf(document.activeElement as HTMLElement);
+            const next = event.shiftKey
+              ? current <= 0
+                ? focusable.length - 1
+                : current - 1
+              : current < 0 || current >= focusable.length - 1
+                ? 0
+                : current + 1;
+            event.preventDefault();
+            focusable[next]?.focus();
+          }}
+        >
+          <div className="arcade-help-dialog__panel">
+            <button
+              type="button"
+              aria-label={dict.closeHelp}
+              onClick={() => setHelpOpen(false)}
+              className="arcade-help-dialog__close"
+            >
+              ✕
+            </button>
+            <div className="cx-label">{dict.label}</div>
+            <h3 id="arcade-help-title" className="arcade-help-dialog__title">
+              {dict.helpTitle}
+            </h3>
+            <p className="arcade-help-dialog__copy">{dict.copy}</p>
+            <div className="arcade-help-dialog__controls">
+              <div>{dict.controls1}</div>
+              <div>{dict.controls2}</div>
+            </div>
+          </div>
+        </dialog>
+      )}
     </div>
   );
 }
