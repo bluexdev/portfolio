@@ -253,7 +253,7 @@ export default function SnakeGame({ index, dict }: { index: number; dict: Dict["
       if (!c) return;
       const canvasWidth = Math.max(1, boxWidth - 30);
       const canvasHeight = Math.max(1, boxHeight - 150);
-      const cell = Math.max(1, Math.floor(Math.min(canvasWidth / COLS, canvasHeight / ROWS)));
+      const cell = Math.max(11, Math.floor(Math.min(canvasWidth / COLS, canvasHeight / ROWS)));
       grid.current = { cols: COLS, rows: ROWS, cell };
       c.width = COLS * cell;
       c.height = ROWS * cell;

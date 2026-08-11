@@ -106,6 +106,18 @@ describe("SnakeGame responsive board", () => {
     expect(canvas.width).toBe(desktopWidth);
   });
 
+  it("preserves a usable board instead of collapsing inside a constrained-height box", async () => {
+    await act(async () => root.render(<SnakeGame index={0} dict={dict} />));
+
+    const observer = ResizeObserverHarness.instances[0];
+    const canvas = container.querySelector("canvas")!;
+    act(() => observer.emit(660, 160));
+
+    expect(canvas.width).toBeGreaterThanOrEqual(242);
+    expect(canvas.height).toBeGreaterThanOrEqual(176);
+    expect(canvas.width).toBeLessThanOrEqual(660);
+  });
+
   it("opens an accessible help dialog, traps focus, closes on Escape, and restores focus", async () => {
     await act(async () => root.render(<SnakeGame index={0} dict={dict} />));
 

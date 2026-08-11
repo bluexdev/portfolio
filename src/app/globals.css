@@ -1469,6 +1469,16 @@ button:active {
     overflow-y: auto;
   }
 
+  .arcade-section {
+    align-items: flex-start;
+  }
+
+  .arcade-section__content,
+  .arcade-game {
+    height: 500px;
+    min-height: 500px;
+  }
+
   .profile-section__shell,
   .journey-section__shell,
   .stack-section__shell,
